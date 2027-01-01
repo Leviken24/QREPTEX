@@ -74,7 +74,8 @@ def key(view):
 
 
 def _sni(n):
-    if n.startswith("~") or n in ("_", "") or TEMPLATE.search(n):
+    # nginx drops a trailing dot from the client's name, so a server_name ending in one never matches
+    if n.startswith("~") or n in ("_", "") or n.endswith(".") or TEMPLATE.search(n):
         return None
     n = n.lstrip(".") if n.startswith(".") else n
     n = n.replace("*", "wild")

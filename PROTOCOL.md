@@ -55,3 +55,31 @@ Same question, edit definition, ground truth and floor (100 distinct edits) as a
 - The general sample was meant to measure the nginx skew. It is too small to do so.
 - The replay exposed a fault in the HAProxy model: `force-tlsv12` followed by `ssl-max-ver TLSv1.3` allows TLS 1.3, because the later option
   wins. Model, parser and validation were corrected and everything was rerun: 0 disagreements. The nginx results do not use this code.
+
+---
+# General nginx sample (rules written 2027-01-01 09:30 UTC, before any of its history was read)
+**Question.** The first nginx sample was found by searching for group settings, so it over-represents files that touch them. How often does an
+edit to an *ordinary* TLS-serving nginx file cost a client post-quantum key exchange?
+- **Sample.** Public, non-fork repositories from code search for nginx files with a TLS server. No query mentions groups, curves or
+  `ssl_conf_command`. The query list is fixed in `experiments/find_repos.py` (`nginx-general`). If more than 2,500 repositories are found,
+  the first 2,500 by SHA-256 of the name are read. The list is not extended afterwards, whatever the result.
+- **Overlap.** Repositories that are also in the group sample are kept, because removing them would bias this sample the other way. The overlap is reported.
+- Edit definition, exclusions, replay, clients, ground truth and the 8 April 2025 split are unchanged.
+- **Primary number.** Share of distinct edits since 8 April 2025 that cost at least one default client its post-quantum group.
+- **Secondary.** The same for all clients and for all dates; and among only the edits that change a TLS setting, not just names or ports.
+- **Intervals.** 95% bootstrap over repositories (10,000 draws, seed 1), since edits cluster by repository.
+- **Floor.** 100 distinct edits for each rate, otherwise counts only.
+- This is still public GitHub, not production. Files are still replayed without their includes, so a group list in an included file is not seen.
+
+## Outcome of the general nginx sample
+- 2,500 of the 4,216 repositories found were read, all without error; 98 are also in the group sample. 659 distinct edits, 629 replayed, from 348 repositories.
+- **Primary: 0 of 280 edits** since 8 April 2025 (158 repositories) cost a default client its post-quantum group. The group sample gave 62 of 388
+  (16%, 95% interval over repositories 12-20%).
+- *Deviation:* the bootstrap planned above gives a zero-width interval when there are no events. Instead: no repository out of 158 had a loss, so
+  at 95% confidence fewer than 1.9% of such repositories do. The Wilson interval over edits is 0-1.4%.
+- Secondary: 1 of 280 with the configured clients (a flat list naming the hybrid). For all dates 15 of 629 (2.4%, 1.3-3.6%), of which 12 switch
+  TLS 1.3 off and 3 write a classical-only list; all 15 predate OpenSSL 3.5.
+- Only 75 recent edits change a TLS setting. That is below the floor, so counts only: 0 with default clients, 1 with configured ones.
+- Added after seeing the result: only 11 of the 280 recent edits have a group list on either side, and 5 change it. That is the likely reason for the gap.
+- Two faults in the static predictor were found and fixed: a `server_name` ending in a dot never matches, and nginx ignores case in
+  `ssl_protocols`. Both samples were rerun and every count above stayed the same.

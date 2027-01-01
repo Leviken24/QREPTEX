@@ -24,6 +24,15 @@ on the same (`QRYPTEX_HAPROXY`).
 - `experiments/` every measurement, `data/` its output, `PROTOCOL.md` the replay rules fixed before the data was seen.
 - `docs/example-workflow.yml` a GitHub Actions check to copy. `docs/theory.md` the soundness theorem and its proof.
 
+## What the edit histories show
+| Public nginx edits since OpenSSL 3.5 | Edits | Cost an out-of-the-box client its post-quantum group |
+|---|---|---|
+| Ordinary TLS files | 280 | 0 |
+| Files that set a TLS group list | 388 | 62 (16%) |
+
+So the risk sits with people who write a group list, often to harden a site. It is not a property of nginx edits in general. Rules and
+intervals are in `PROTOCOL.md`.
+
 ## Limits
 nginx and HAProxy on OpenSSL 3.5+ only. HAProxy `crt-list` and conditional blocks are reported as undecided. QUIC listeners, `stream` servers and session resumption are not modelled. An endpoint that exists only
 before the change is printed as GONE but does not fail the check. Safari was not recorded.

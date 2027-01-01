@@ -3,8 +3,8 @@ import collections, hashlib, json, os, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); sys.path.insert(0, R)
 from qryptex import haproxy, view
-KIND = sys.argv[1] if len(sys.argv) > 1 else None   # None = nginx, else haproxy-group | haproxy-general
-extract = haproxy.extract if KIND else view.extract
+KIND = sys.argv[1] if len(sys.argv) > 1 else None   # None = nginx group sample, else nginx-general | haproxy-group | haproxy-general
+extract = haproxy.extract if (KIND or "").startswith("haproxy") else view.extract
 SRC = R + "/data/%s.json" % (KIND or "repos"); OUT = R + "/data/%s.jsonl" % (KIND + "-mined" if KIND else "mined"); MAXF = 15
 env = dict(os.environ, GIT_TERMINAL_PROMPT="0", GIT_LFS_SKIP_SMUDGE="1")
 def git(d, *a, inp=None, t=60):
@@ -49,8 +49,10 @@ def one(job):
     finally: shutil.rmtree(d, ignore_errors=True)
 if __name__ == "__main__":
     done = {json.loads(l)["repo"] for l in open(OUT)} if os.path.exists(OUT) else set()
-    jobs = [(r, p) for r, p in json.load(open(SRC))["repos"].items() if r not in done]
+    jobs = list(json.load(open(SRC))["repos"].items())
     jobs.sort(key=lambda j: hashlib.sha256(j[0].encode()).hexdigest())   # fixed pseudo-random order
+    if KIND == "nginx-general": jobs = jobs[:2500]   # PROTOCOL.md
+    jobs = [j for j in jobs if j[0] not in done]
     with open(OUT, "a") as f, ThreadPoolExecutor(8) as ex:
         for k, r in enumerate(ex.map(one, jobs)):
             f.write(json.dumps(r) + "\n"); f.flush()

@@ -1,11 +1,13 @@
 """Replay mined edits on live nginx and score cheaper checks (see PROTOCOL.md)."""
-import collections, json, math, os, sys, subprocess, time
+import collections, json, math, os, random, sys, subprocess, time
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); sys.path.insert(0, R)
 from concurrent.futures import ThreadPoolExecutor
 from qryptex import clients, guard, static, view, wire
 from qryptex.nginx import Nginx, NGINX, free_ports, make_cert
 C = clients.everyone(); DEF = list(clients.default()); ALL = list(C)
-rows = [json.loads(l) for l in open(R + "/data/mined.jsonl")]
+G = sys.argv[1] + "-" if len(sys.argv) > 1 else ""   # "" = group sample, or nginx-general
+O = (G[:-1].replace("-", "_") + "_") if G else ""
+rows = [json.loads(l) for l in open(R + "/data/%smined.jsonl" % G)]
 skip = collections.Counter(); err = collections.Counter(); edits = {}
 for r in rows:
     skip.update(r["skip"]); err[r.get("error", "ok")] += 1
@@ -53,12 +55,24 @@ for (a, b), es in edits.items():
     res.append({"repo": e["repo"], "sha": e["sha"], "date": e["date"], "latest": max(x["date"] for x in es), "path": e["path"], "msg": e["msg"], "copies": len(es), "comparable": bool(common), "had_pq": had,
         "lost": sorted({r["client"] for r in d["lost"]}), "gained": bool([r for r in d["gained"] if r["client"] in DEF]), "text_lost": txt[0] and not txt[1], "static": st(False), "naive": st(True), "before": views[a], "after": views[b]})
 res = [r for r in res if r["comparable"]]
-json.dump(res, open(R + "/data/replay.json", "w"), indent=0)
+json.dump(res, open(R + "/data/%sreplay.json" % O, "w"), indent=0)
 def wilson(k, n):
     if not n: return None
     z = 1.96; p = k / n; c = (p + z * z / 2 / n) / (1 + z * z / n); h = z * math.sqrt(p * (1 - p) / n + z * z / 4 / n / n) / (1 + z * z / n); return [round(c - h, 3), round(c + h, 3)]
+def boot(S, pop, n=10000):
+    """95% interval resampling whole repositories, since their edits are not independent."""
+    by = collections.defaultdict(lambda: [0, 0])
+    for r in S: by[r["repo"]][0] += bool(set(r["lost"]) & set(pop)); by[r["repo"]][1] += 1
+    by = list(by.values()); rnd = random.Random(1)
+    if not by: return None
+    q = sorted(sum(a for a, _ in d) / sum(b for _, b in d) for d in (rnd.choices(by, k=len(by)) for _ in range(n)))
+    return [round(q[int(.025 * n)], 3), round(q[int(.975 * n)], 3)]
+TLS = ("ssl_protocols", "ssl_ecdh_curve", "ssl_conf_command", "ssl_prefer_server_ciphers")
+def sets_tls(r):   # the edit changes a TLS value, not just names, ports or the number of identical servers
+    f = lambda v: {json.dumps({k: s["tls"].get(k) for k in TLS}, sort_keys=True) for s in v}
+    return f(r["before"]) != f(r["after"])
 def score(S, pop):
-    truth = [bool(set(r["lost"]) & set(pop)) for r in S]; n, L = len(S), sum(truth); out = {"edits": n, "losses": L, "loss_rate": round(L / n, 3) if n else None, "ci95": wilson(L, n), "had_pq_before": sum(r["had_pq"] for r in S), "partial_losses": sum(bool(set(r["lost"]) & set(pop)) and not {c for c in pop if c in PQC} <= set(r["lost"]) for r in S), "repos": len({r["repo"] for r in S}), "checks": {}}
+    truth = [bool(set(r["lost"]) & set(pop)) for r in S]; n, L = len(S), sum(truth); out = {"edits": n, "losses": L, "loss_rate": round(L / n, 3) if n else None, "ci95": wilson(L, n), "ci95_by_repo": boot(S, pop), "had_pq_before": sum(r["had_pq"] for r in S), "partial_losses": sum(bool(set(r["lost"]) & set(pop)) and not {c for c in pop if c in PQC} <= set(r["lost"]) for r in S), "repos": len({r["repo"] for r in S}), "checks": {}}
     chk = {"text search for MLKEM": lambda r: r["text_lost"], "alert on every TLS change": lambda r: True, "static model, default-server aware": lambda r: bool(set(r["static"] or []) & set(pop)), "static model, block by block": lambda r: bool(set(r["naive"] or []) & set(pop)), "witness set": lambda r: bool(set(r["lost"]) & set(W["witness" if pop is DEF else "witness-all"]))}
     for c in pop:
         if c in PQC: chk["only " + c] = lambda r, c=c: c in r["lost"]
@@ -69,8 +83,8 @@ PQC = {c for c in ALL if any(g in wire.PQ for g in C[c]["groups"])}
 new = [r for r in res if r["latest"] >= "2025-04-08"]; old = [r for r in res if r["latest"] < "2025-04-08"]
 S = {"repos_read": len(rows), "repo_status": dict(err), "not_edits": dict(skip), "raw_edits": sum(map(len, edits.values())), "distinct_edits": len(edits), "views": len(views), "views_accepted": len(ok), "rejected_reasons": why.most_common(8),
      "probes": probes, "probe_wall_s": round(wall, 1), "replayed_edits": len(res)}
-for n, s in (("all", res), ("since_openssl_3.5", new), ("before_openssl_3.5", old)): S[n] = {"default": score(s, DEF), "everyone": score(s, ALL)}
-json.dump(S, open(R + "/data/replay_summary.json", "w"), indent=1)
+for n, s in (("all", res), ("since_openssl_3.5", new), ("before_openssl_3.5", old), ("since_tls_setting_changed", [r for r in new if sets_tls(r)]), ("all_tls_setting_changed", [r for r in res if sets_tls(r)])): S[n] = {"default": score(s, DEF), "everyone": score(s, ALL)}
+json.dump(S, open(R + "/data/%sreplay_summary.json" % O, "w"), indent=1)
 print(json.dumps({k: v for k, v in S.items() if not isinstance(v, dict) or "default" not in v}, indent=0))
 bad = []; npred = 0
 for k in M:
@@ -81,9 +95,9 @@ for k in M:
             npred += 1
             if (v["outcome"] == "pq") != (q[t] == "pq"): bad.append((k, t, v, q[t]))
 S["static_vs_live"] = {"endpoint_client_pairs": npred, "pq_disagreements": len(bad), "views": len({b[0] for b in bad})}
-json.dump(S, open(R + "/data/replay_summary.json", "w"), indent=1)
+json.dump(S, open(R + "/data/%sreplay_summary.json" % O, "w"), indent=1)
 print(S["static_vs_live"]); [print(b) for b in bad[:3]]
-for n in ("all", "since_openssl_3.5", "before_openssl_3.5"):
+for n in ("all", "since_openssl_3.5", "before_openssl_3.5", "since_tls_setting_changed", "all_tls_setting_changed"):
     for p in ("default", "everyone"):
         x = S[n][p]; print("\n", n, p, {k: v for k, v in x.items() if k != "checks"})
         for c, v in x["checks"].items(): print("   ", c, v)

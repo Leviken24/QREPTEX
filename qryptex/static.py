@@ -11,7 +11,7 @@ def _server(tls, proto_from):
     for args in tls.get("ssl_conf_command", []):
         groups = args[1]
     return (model.parse_groups(groups), tls.get("ssl_prefer_server_ciphers", ["off"])[0].lower() == "on",
-            "TLSv1.3" in proto_from.get("ssl_protocols", ["TLSv1.2", "TLSv1.3"]))
+            "tlsv1.3" in [p.lower() for p in proto_from.get("ssl_protocols", ["TLSv1.2", "TLSv1.3"])])   # nginx ignores case
 
 
 def predict(view, clients, naive=False):

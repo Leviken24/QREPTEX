@@ -46,7 +46,7 @@
   ]
  ],
  "probes": 71324,
- "probe_wall_s": 51.5,
+ "probe_wall_s": 49.9,
  "replayed_edits": 787,
  "all": {
   "default": {
@@ -56,6 +56,10 @@
    "ci95": [
     0.124,
     0.174
+   ],
+   "ci95_by_repo": [
+    0.121,
+    0.176
    ],
    "had_pq_before": 423,
    "partial_losses": 2,
@@ -145,6 +149,10 @@
    "ci95": [
     0.18,
     0.237
+   ],
+   "ci95_by_repo": [
+    0.175,
+    0.241
    ],
    "had_pq_before": 423,
    "partial_losses": 163,
@@ -272,6 +280,10 @@
     0.127,
     0.2
    ],
+   "ci95_by_repo": [
+    0.122,
+    0.202
+   ],
    "had_pq_before": 254,
    "partial_losses": 2,
    "repos": 238,
@@ -360,6 +372,10 @@
    "ci95": [
     0.239,
     0.328
+   ],
+   "ci95_by_repo": [
+    0.236,
+    0.329
    ],
    "had_pq_before": 254,
    "partial_losses": 109,
@@ -487,6 +503,10 @@
     0.105,
     0.172
    ],
+   "ci95_by_repo": [
+    0.102,
+    0.173
+   ],
    "had_pq_before": 169,
    "partial_losses": 0,
    "repos": 177,
@@ -575,6 +595,10 @@
    "ci95": [
     0.105,
     0.172
+   ],
+   "ci95_by_repo": [
+    0.102,
+    0.173
    ],
    "had_pq_before": 169,
    "partial_losses": 54,
@@ -688,6 +712,452 @@
     "only Go X25519 family only": {
      "caught": 54,
      "missed": 0,
+     "false_alarms": 0
+    }
+   }
+  }
+ },
+ "since_tls_setting_changed": {
+  "default": {
+   "edits": 308,
+   "losses": 62,
+   "loss_rate": 0.201,
+   "ci95": [
+    0.16,
+    0.25
+   ],
+   "ci95_by_repo": [
+    0.154,
+    0.254
+   ],
+   "had_pq_before": 213,
+   "partial_losses": 2,
+   "repos": 210,
+   "checks": {
+    "text search for MLKEM": {
+     "caught": 1,
+     "missed": 61,
+     "false_alarms": 0
+    },
+    "alert on every TLS change": {
+     "caught": 62,
+     "missed": 0,
+     "false_alarms": 246
+    },
+    "static model, default-server aware": {
+     "caught": 61,
+     "missed": 1,
+     "false_alarms": 0
+    },
+    "static model, block by block": {
+     "caught": 61,
+     "missed": 1,
+     "false_alarms": 4
+    },
+    "witness set": {
+     "caught": 62,
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only OpenSSL 3.5 s_client": {
+     "caught": 62,
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only curl 8.5 (OpenSSL 3.5)": {
+     "caught": 60,
+     "missed": 2,
+     "false_alarms": 0
+    },
+    "only Python 3.13 (OpenSSL 3.5)": {
+     "caught": 62,
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Node 22": {
+     "caught": 62,
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Go 1.27 crypto/tls": {
+     "caught": 60,
+     "missed": 2,
+     "false_alarms": 0
+    },
+    "only Java default": {
+     "caught": 62,
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Chromium": {
+     "caught": 62,
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Java 25": {
+     "caught": 62,
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only rustls (default provider)": {
+     "caught": 62,
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Firefox 162": {
+     "caught": 62,
+     "missed": 0,
+     "false_alarms": 0
+    }
+   }
+  },
+  "everyone": {
+   "edits": 308,
+   "losses": 109,
+   "loss_rate": 0.354,
+   "ci95": [
+    0.303,
+    0.409
+   ],
+   "ci95_by_repo": [
+    0.298,
+    0.415
+   ],
+   "had_pq_before": 213,
+   "partial_losses": 109,
+   "repos": 210,
+   "checks": {
+    "text search for MLKEM": {
+     "caught": 1,
+     "missed": 108,
+     "false_alarms": 0
+    },
+    "alert on every TLS change": {
+     "caught": 109,
+     "missed": 0,
+     "false_alarms": 199
+    },
+    "static model, default-server aware": {
+     "caught": 108,
+     "missed": 1,
+     "false_alarms": 0
+    },
+    "static model, block by block": {
+     "caught": 108,
+     "missed": 1,
+     "false_alarms": 5
+    },
+    "witness set": {
+     "caught": 109,
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only OpenSSL 3.5 s_client": {
+     "caught": 62,
+     "missed": 47,
+     "false_alarms": 0
+    },
+    "only curl 8.5 (OpenSSL 3.5)": {
+     "caught": 60,
+     "missed": 49,
+     "false_alarms": 0
+    },
+    "only Python 3.13 (OpenSSL 3.5)": {
+     "caught": 62,
+     "missed": 47,
+     "false_alarms": 0
+    },
+    "only Node 22": {
+     "caught": 62,
+     "missed": 47,
+     "false_alarms": 0
+    },
+    "only Go 1.27 crypto/tls": {
+     "caught": 60,
+     "missed": 49,
+     "false_alarms": 0
+    },
+    "only Java default": {
+     "caught": 62,
+     "missed": 47,
+     "false_alarms": 0
+    },
+    "only Chromium": {
+     "caught": 62,
+     "missed": 47,
+     "false_alarms": 0
+    },
+    "only Java 25": {
+     "caught": 62,
+     "missed": 47,
+     "false_alarms": 0
+    },
+    "only rustls (default provider)": {
+     "caught": 62,
+     "missed": 47,
+     "false_alarms": 0
+    },
+    "only Firefox 162": {
+     "caught": 62,
+     "missed": 47,
+     "false_alarms": 0
+    },
+    "only OpenSSL retry (X25519 share only)": {
+     "caught": 103,
+     "missed": 6,
+     "false_alarms": 0
+    },
+    "only OpenSSL classical-first": {
+     "caught": 103,
+     "missed": 6,
+     "false_alarms": 0
+    },
+    "only OpenSSL hybrid-only": {
+     "caught": 62,
+     "missed": 47,
+     "false_alarms": 0
+    },
+    "only OpenSSL P-256 share, hybrid by retry": {
+     "caught": 104,
+     "missed": 5,
+     "false_alarms": 0
+    },
+    "only Go CNSA (P-384 hybrid)": {
+     "caught": 2,
+     "missed": 107,
+     "false_alarms": 0
+    },
+    "only Go FIPS (P-256 hybrid)": {
+     "caught": 2,
+     "missed": 107,
+     "false_alarms": 0
+    },
+    "only Go X25519 family only": {
+     "caught": 62,
+     "missed": 47,
+     "false_alarms": 0
+    }
+   }
+  }
+ },
+ "all_tls_setting_changed": {
+  "default": {
+   "edits": 557,
+   "losses": 116,
+   "loss_rate": 0.208,
+   "ci95": [
+    0.177,
+    0.244
+   ],
+   "ci95_by_repo": [
+    0.174,
+    0.245
+   ],
+   "had_pq_before": 307,
+   "partial_losses": 2,
+   "repos": 326,
+   "checks": {
+    "text search for MLKEM": {
+     "caught": 1,
+     "missed": 115,
+     "false_alarms": 0
+    },
+    "alert on every TLS change": {
+     "caught": 116,
+     "missed": 0,
+     "false_alarms": 441
+    },
+    "static model, default-server aware": {
+     "caught": 113,
+     "missed": 3,
+     "false_alarms": 0
+    },
+    "static model, block by block": {
+     "caught": 113,
+     "missed": 3,
+     "false_alarms": 8
+    },
+    "witness set": {
+     "caught": 116,
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only OpenSSL 3.5 s_client": {
+     "caught": 116,
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only curl 8.5 (OpenSSL 3.5)": {
+     "caught": 114,
+     "missed": 2,
+     "false_alarms": 0
+    },
+    "only Python 3.13 (OpenSSL 3.5)": {
+     "caught": 116,
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Node 22": {
+     "caught": 116,
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Go 1.27 crypto/tls": {
+     "caught": 114,
+     "missed": 2,
+     "false_alarms": 0
+    },
+    "only Java default": {
+     "caught": 116,
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Chromium": {
+     "caught": 116,
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Java 25": {
+     "caught": 116,
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only rustls (default provider)": {
+     "caught": 116,
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Firefox 162": {
+     "caught": 116,
+     "missed": 0,
+     "false_alarms": 0
+    }
+   }
+  },
+  "everyone": {
+   "edits": 557,
+   "losses": 163,
+   "loss_rate": 0.293,
+   "ci95": [
+    0.256,
+    0.332
+   ],
+   "ci95_by_repo": [
+    0.254,
+    0.334
+   ],
+   "had_pq_before": 307,
+   "partial_losses": 163,
+   "repos": 326,
+   "checks": {
+    "text search for MLKEM": {
+     "caught": 1,
+     "missed": 162,
+     "false_alarms": 0
+    },
+    "alert on every TLS change": {
+     "caught": 163,
+     "missed": 0,
+     "false_alarms": 394
+    },
+    "static model, default-server aware": {
+     "caught": 160,
+     "missed": 3,
+     "false_alarms": 0
+    },
+    "static model, block by block": {
+     "caught": 160,
+     "missed": 3,
+     "false_alarms": 9
+    },
+    "witness set": {
+     "caught": 163,
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only OpenSSL 3.5 s_client": {
+     "caught": 116,
+     "missed": 47,
+     "false_alarms": 0
+    },
+    "only curl 8.5 (OpenSSL 3.5)": {
+     "caught": 114,
+     "missed": 49,
+     "false_alarms": 0
+    },
+    "only Python 3.13 (OpenSSL 3.5)": {
+     "caught": 116,
+     "missed": 47,
+     "false_alarms": 0
+    },
+    "only Node 22": {
+     "caught": 116,
+     "missed": 47,
+     "false_alarms": 0
+    },
+    "only Go 1.27 crypto/tls": {
+     "caught": 114,
+     "missed": 49,
+     "false_alarms": 0
+    },
+    "only Java default": {
+     "caught": 116,
+     "missed": 47,
+     "false_alarms": 0
+    },
+    "only Chromium": {
+     "caught": 116,
+     "missed": 47,
+     "false_alarms": 0
+    },
+    "only Java 25": {
+     "caught": 116,
+     "missed": 47,
+     "false_alarms": 0
+    },
+    "only rustls (default provider)": {
+     "caught": 116,
+     "missed": 47,
+     "false_alarms": 0
+    },
+    "only Firefox 162": {
+     "caught": 116,
+     "missed": 47,
+     "false_alarms": 0
+    },
+    "only OpenSSL retry (X25519 share only)": {
+     "caught": 157,
+     "missed": 6,
+     "false_alarms": 0
+    },
+    "only OpenSSL classical-first": {
+     "caught": 157,
+     "missed": 6,
+     "false_alarms": 0
+    },
+    "only OpenSSL hybrid-only": {
+     "caught": 116,
+     "missed": 47,
+     "false_alarms": 0
+    },
+    "only OpenSSL P-256 share, hybrid by retry": {
+     "caught": 158,
+     "missed": 5,
+     "false_alarms": 0
+    },
+    "only Go CNSA (P-384 hybrid)": {
+     "caught": 2,
+     "missed": 161,
+     "false_alarms": 0
+    },
+    "only Go FIPS (P-256 hybrid)": {
+     "caught": 2,
+     "missed": 161,
+     "false_alarms": 0
+    },
+    "only Go X25519 family only": {
+     "caught": 116,
+     "missed": 47,
      "false_alarms": 0
     }
    }

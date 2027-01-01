@@ -76,6 +76,16 @@ def test_default_server_decides_for_other_names(tmp_path):
 
 
 @live
+@pytest.mark.parametrize("text", ["server{listen 443 ssl;server_name www.;}server{listen 443 ssl default_server;ssl_protocols TLSv1.2;}",   # never matches
+                                  "server{listen 443 ssl;ssl_protocols TLSv1.2 TLSV1.3;}"])                                                 # case is ignored
+def test_static_matches_live_on_oddities_from_real_files(tmp_path, text):
+    from qryptex import static
+    (tmp_path / "a").write_text("http{%s}" % text)
+    v = view.extract(str(tmp_path / "a")); c = clients.default()
+    assert {k: r["outcome"] for k, r in guard.measure_view(v, c).items()} == static.predict(v, c)
+
+
+@live
 def test_git_mode(tmp_path, monkeypatch):
     g = lambda *a: subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@example.com", *a], check=True, capture_output=True)
     g("init", "-q"); conf(tmp_path, "nginx.conf", "include tls.inc;"); (tmp_path / "tls.inc").write_text("ssl_ecdh_curve auto;")

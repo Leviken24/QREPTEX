@@ -1,0 +1,22 @@
+{
+ "all": {
+  "TLS 1.3 switched off": {
+   "edits": 12,
+   "hits_default_clients": 12
+  },
+  "classical-only group list written over a default that had PQ": {
+   "edits": 3,
+   "hits_default_clients": 3
+  },
+  "hybrid named, but in a flat ':' list": {
+   "edits": 1,
+   "hits_default_clients": 0
+  }
+ },
+ "since_openssl_3.5": {
+  "hybrid named, but in a flat ':' list": {
+   "edits": 1,
+   "hits_default_clients": 0
+  }
+ }
+}
