@@ -1,7 +1,8 @@
 """qryptex: block configuration changes that silently cost clients post-quantum TLS.
 
-  qryptex scan [PATH]                 check every nginx, Apache and HAProxy file in a folder
+  qryptex scan [PATH]                 check every web server settings file in a folder
   qryptex fix [PATH] [--write]        show, or make, the repairs
+  qryptex report [PATH] -o FILE       write a web page to share with others
   qryptex files OLD NEW               compare two configurations
   qryptex git BASE [HEAD]             compare every changed configuration between two commits
   qryptex snapshot HOST:PORT -o FILE  record a server you operate
@@ -11,7 +12,7 @@
 Exit status: 0 no loss, 1 some client lost post-quantum key exchange, 2 could not decide.
 """
 import argparse, difflib, json, os, shutil, subprocess, sys, tempfile
-from . import clients as C, formats, guard, lint, view
+from . import clients as C, formats, guard, lint, report as out_report, view
 
 
 def probe_set(name):
@@ -81,6 +82,8 @@ def do_scan(a):
     if not os.path.exists(a.path):
         raise view.Unusable("no such file or folder: " + a.path)
     n, found, skipped = lint.scan(a.path)
+    if a.sarif:
+        with open(a.sarif, "w") as f: json.dump(out_report.sarif(found, a.path), f, indent=1)
     if a.json:
         print(json.dumps({"files": n, "findings": found, "undecided": skipped}, indent=1))
     else:
@@ -93,9 +96,18 @@ def do_scan(a):
             print("%s  %s: %s" % (paint("PARTLY ", "33"), r["file"], r["reason"]))
         e = sum(r["level"] == "error" for r in found)
         print("%s  %d file%s read, %d error%s, %d warning%s" % (paint("RISK", "1;31") if e else paint("OK", "1;32"), n, "s" * (n != 1), e, "s" * (e != 1), len(found) - e, "s" * (len(found) - e != 1)))
-        if any(r["fixed"] for r in found): print("Run `qryptex fix %s` to see the repairs. They need OpenSSL 3.5 or later on the server." % a.path)
+        if any(r["fixed"] for r in found): print("Run `qryptex fix %s` to see the repairs. They need a recent server: OpenSSL 3.5, Caddy 2.10 or Traefik 3.5, or later." % a.path)
         summary("### Qryptex scan\n%d files read.\n" % n + ("\n| | File | Problem |\n|---|---|---|\n" + "\n".join("| %s | `%s:%d` | %s |" % (r["level"], cell(r["file"]), r["line"], cell(r["problem"])) for r in found) if found else "\nNothing risky found."))
     return 1 if any(r["level"] == "error" for r in found) else 0 if n else 2
+
+
+def do_report(a):
+    if not os.path.exists(a.path):
+        raise view.Unusable("no such file or folder: " + a.path)
+    text, bad, n = out_report.page(a.path)
+    with open(a.out, "w", encoding="utf-8") as f: f.write(text)
+    print("Wrote %s: %d file%s, %d problem%s." % (a.out, n, "s" * (n != 1), bad, "s" * (bad != 1)))
+    return 0
 
 
 def do_fix(a):
@@ -112,7 +124,7 @@ def do_fix(a):
         if a.write:
             with open(p, "w", newline="") as f: f.write(new)
     print("%d file%s %s." % (n, "s" * (n != 1), "changed" if a.write else "would change. Add --write to change them") if n else "Nothing to fix.")
-    if n: print("The server needs OpenSSL 3.5 or later: older versions refuse these lists. Test with `nginx -t`, `apachectl configtest` or `haproxy -c` first.")
+    if n: print("The server must be recent (OpenSSL 3.5, Caddy 2.10 or Traefik 3.5, or later): older versions refuse these lists. Check the file with your server first, for example `nginx -t`.")
     return 0
 
 
@@ -133,7 +145,7 @@ def compare_files(old, new, a, cl, includes=True):
     if a.static:
         m = [{t: {"outcome": o, "group": {"pq": "quantum-safe", "classical": "older", "fail": "no connection"}[o]} for t, o in formats.predict(k, v, cl).items()} for v in vs]
     else:
-        m = [formats.measure(k, v, cl, {formats.NGINX: a.nginx, formats.HAPROXY: a.haproxy, formats.APACHE: a.httpd}[k]) for v in vs]
+        m = [formats.measure(k, v, cl, {formats.NGINX: a.nginx, formats.HAPROXY: a.haproxy, formats.APACHE: a.httpd, formats.CADDY: a.caddy, formats.TRAEFIK: a.traefik}[k]) for v in vs]
     return guard.compare(*m)
 
 
@@ -166,7 +178,7 @@ def do_git(a, cl):
     finally:
         shutil.rmtree(tmp)
     if a.json: print(json.dumps(every[a.path] if a.path else every, indent=1))
-    elif not codes: print("No changed nginx, Apache or HAProxy file.")
+    elif not codes: print("No changed web server settings.")
     summary("### Qryptex: does this change cost anyone quantum-safe encryption?\n" + ("| File | Result |\n|---|---|\n" + "\n".join(rows) if rows else "No changed server settings."))
     return 1 if 1 in codes else 2 if 2 in codes else 0
 
@@ -177,7 +189,7 @@ def main(argv=None):
     def common(x):
         x.add_argument("--clients", default="default", help="default | witness | witness-all | all | cloudflare")
         x.add_argument("--static", action="store_true", help="predict with the OpenSSL model instead of running the server")
-        x.add_argument("--json", action="store_true"); x.add_argument("--nginx", help="nginx binary to replay on"); x.add_argument("--haproxy", help="haproxy binary to replay on"); x.add_argument("--httpd", help="Apache binary to replay on")
+        x.add_argument("--json", action="store_true"); x.add_argument("--nginx", help="nginx binary to replay on"); x.add_argument("--haproxy", help="haproxy binary to replay on"); x.add_argument("--httpd", help="Apache binary to replay on"); x.add_argument("--caddy", help="Caddy binary to replay on"); x.add_argument("--traefik", help="Traefik binary to replay on")
         return x
     f = common(s.add_parser("files")); f.add_argument("old"); f.add_argument("new")
     g = common(s.add_parser("git")); g.add_argument("base"); g.add_argument("head", nargs="?", default="HEAD"); g.add_argument("--path", help="one file, with the files it includes; default: every changed configuration"); g.add_argument("--allow-undecided", action="store_true", help="do not fail for a file that cannot be decided"); g.add_argument("--github", action="store_true", help="mark the lines in the pull request")
@@ -185,6 +197,8 @@ def main(argv=None):
     d = s.add_parser("diff"); d.add_argument("old"); d.add_argument("new"); d.add_argument("--json", action="store_true")
     s.add_parser("clients")
     sc = s.add_parser("scan"); sc.add_argument("path", nargs="?", default="."); sc.add_argument("--json", action="store_true"); sc.add_argument("--github", action="store_true", help="mark the lines in the pull request")
+    sc.add_argument("--sarif", metavar="FILE", help="also write the results for GitHub's Security tab")
+    rp = s.add_parser("report"); rp.add_argument("path", nargs="?", default="."); rp.add_argument("-o", "--out", default="qryptex-report.html")
     fx = s.add_parser("fix"); fx.add_argument("path", nargs="?", default="."); fx.add_argument("--write", action="store_true", help="change the files")
     a = p.parse_args(argv)
     try:
@@ -194,6 +208,8 @@ def main(argv=None):
             return 0
         if a.cmd == "scan":
             return do_scan(a)
+        if a.cmd == "report":
+            return do_report(a)
         if a.cmd == "fix":
             return do_fix(a)
         if a.cmd == "diff":

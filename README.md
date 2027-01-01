@@ -20,7 +20,7 @@ A real Chromium browser opened the same test shop on a real nginx server, before
 | Key exchange: `X25519MLKEM768`, quantum-safe | Key exchange: `P-384`, the older kind |
 
 ## Use it
-Needs Python 3.10 or later. Works with **nginx, Apache and HAProxy**.
+Needs Python 3.10 or later. Works with **nginx, Apache, HAProxy, Caddy and Traefik**.
 
 ```console
 $ pip install git+https://github.com/Leviken24/QREPTEX
@@ -48,6 +48,15 @@ jobs:
       - uses: Leviken24/QREPTEX@main
 ```
 
+**While you type:** the [VS Code add-on](editor/vscode) underlines a risky line and repairs it with one click. [Download it](https://leviken24.github.io/QREPTEX/qryptex.vsix), then choose
+"Install from VSIX" in the Extensions menu.
+
+![VS Code underlines the risky line and offers to repair it](docs/editor.png)
+
+**To share with others:** `qryptex report . -o report.html` writes a web page. [Here is a sample](https://leviken24.github.io/QREPTEX/sample-report.html).
+
+**Before each commit:** with [pre-commit](https://pre-commit.com), add this repository and the hook `qryptex`. **In GitHub's Security tab:** upload the file from `qryptex scan . --sarif out.sarif`.
+
 ## The mistake it catches
 | The line someone adds | What happens on OpenSSL 3.5 |
 |---|---|
@@ -55,6 +64,7 @@ jobs:
 | `ssl_prefer_server_ciphers on;` | With `X25519` listed first, Chrome and Firefox lose it, while Go and curl keep it. |
 | `ssl_ecdh_curve X25519MLKEM768:X25519;` | Looks right and works in browsers. Clients that first send only an X25519 key, as Cloudflare's documentation describes, lose it. |
 | `SSLProtocol all -TLSv1.3` (Apache) | Quantum-safe encryption only exists in TLS 1.3, so everyone loses it. |
+| `curves x25519 secp256r1` (Caddy), `curvePreferences: [X25519]` (Traefik) | The list leaves out the quantum-safe group, so everyone loses it. Here the order never matters: servers written in Go always prefer that group if it is listed. |
 | `ssl_ecdh_curve X25519MLKEM768/X25519:P-256:P-384;` | **Safe.** The `/` makes the server ask for the quantum-safe group first. Writing no line at all is also safe on nginx. |
 
 ## How it works
@@ -68,7 +78,7 @@ flowchart LR
 ```
 
 - **Recorded clients.** Each client's real first message was captured, because clients that support the same encryption can still get different results.
-- **Two ways to check.** `--static` predicts the result without a server. Without it, Qryptex starts your settings on a local nginx, Apache or HAProxy and performs real TLS handshakes.
+- **Two ways to check.** `--static` predicts the result without a server. Without it, Qryptex starts your settings on a local copy of the server and performs real TLS handshakes.
 - **A proven shortlist.** No single client is enough to test with. [A short proof](docs/theory.md) shows when a set of clients is, and the smallest
   set for the 15 recorded ones has five.
 
@@ -82,8 +92,8 @@ We replayed real nginx changes from public repositories, made after OpenSSL 3.5 
 
 So the danger is for people who write their own list, often to make a site safer. The rules were fixed before the data was read: see [PROTOCOL.md](PROTOCOL.md).
 
-**How far to trust it.** The predictor matched live servers in all 70,708 test connections: 22,000 on nginx, 37,708 on Apache and 11,000 on HAProxy.
-The website's checker is tested against the Python tool on 1,800 generated settings files. `fix` is tested on 1,500 random lists: no client ends up worse off.
+**How far to trust it.** The predictor matched live servers in all 80,388 test connections: 22,000 on nginx, 37,708 on Apache, 11,000 on HAProxy, and 4,840 each on Caddy and Traefik.
+The website's checker is tested against the Python tool on 2,800 generated settings files. `fix` is tested on 1,500 random lists: no client ends up worse off.
 
 ## More commands
 ```
@@ -95,10 +105,11 @@ qryptex snapshot host:443 -o before.json         # record a server you operate
 qryptex diff before.json after.json
 ```
 Exit status is 0 for no loss, 1 for a loss and 2 for "could not decide". `--clients` takes `default`, `all` (adds custom setups), `cloudflare`,
-or `witness` (the shortlist). Real handshakes need the server built with OpenSSL 3.5 or later; set `QRYPTEX_NGINX`, `QRYPTEX_HTTPD` or `QRYPTEX_HAPROXY` to its path.
+or `witness` (the shortlist). Real handshakes need the server itself (OpenSSL 3.5, Caddy 2.10, Traefik 3.5, or later); set `QRYPTEX_NGINX`, `QRYPTEX_HTTPD`, `QRYPTEX_HAPROXY`, `QRYPTEX_CADDY` or `QRYPTEX_TRAEFIK` to its path.
 
 ## Limits
-- Only servers on OpenSSL 3.5 or later. HAProxy `crt-list` and conditional blocks are reported as undecided.
+- Only recent servers: OpenSSL 3.5, Caddy 2.10, Traefik 3.5, or later. HAProxy `crt-list` and conditional blocks are reported as undecided.
+- Caddy's JSON format and imported files, and Traefik settings given as command-line flags, are not read.
 - Apache `<IfDefine>`, macros and included files are not followed.
 - `scan` and `fix` read one line at a time, so they can miss a setting that comes from an included file. Use `files` or `git --path` for the full picture.
 - `git` compares files that exist on both sides. Use `scan` for new ones.
@@ -107,7 +118,7 @@ or `witness` (the shortlist). Real handshakes need the server built with OpenSSL
 - An address that exists only before the change is printed as GONE, and clients that can no longer connect as LOCKED OUT. Neither fails the check.
 
 ## What is where
-`qryptex/` the tool · `docs/` the website and the proof · `examples/` · `tests/` · `experiments/` every measurement, with results in `data/`
+`qryptex/` the tool · `docs/` the website and the proof · `editor/vscode/` the add-on · `examples/` · `tests/` · `experiments/` every measurement, with results in `data/`
 
 ## Related work
 [Han, *Nothing Breaks*](https://arxiv.org/abs/2609.07849) named this problem and showed that no single client can check for it.

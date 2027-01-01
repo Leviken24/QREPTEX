@@ -1,5 +1,5 @@
 name: Qryptex quantum-safe encryption check
-description: Blocks a change to nginx, Apache or HAProxy settings that would take quantum-safe encryption away from some visitor, and marks the line.
+description: Blocks a change to web server settings that would take quantum-safe encryption away from some visitor, and marks the line.
 inputs:
   path: { description: "One settings file to check, with the files it includes. Leave it out to check every changed settings file.", default: "" }
   base: { description: "Commit or branch to compare with", default: "origin/${{ github.base_ref }}" }

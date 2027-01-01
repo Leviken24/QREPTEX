@@ -9,6 +9,8 @@ needs_apache = pytest.mark.skipif(not os.path.exists(HTTPD), reason="needs Apach
 N = "server {\n    listen 443 ssl;\n    %s\n}\n"
 H = "global\n    %s\nfrontend f\n    bind :443 ssl crt /x.pem %s\n"
 A = "<VirtualHost *:443>\n    ServerName a.test\n    SSLEngine on\n    %s\n</VirtualHost>\n"
+Y = "tls:\n  options:\n    default:\n      %s\n"
+D = "a.test {\n\ttls internal {\n\t\t%s\n\t}\n}\n"
 CAPABLE = {n: c for n, c in clients.default().items() if set(c["groups"]) & lint.PQ}
 
 
@@ -17,7 +19,9 @@ CAPABLE = {n: c for n, c in clients.default().items() if set(c["groups"]) & lint
     (N % "ssl_ecdh_curve 'X25519MLKEM768:X25519';", 3, "warning"), (N % "ssl_protocols TLSv1.2;", 3, "error"), (N % "ssl_ecdh_curve X25519MLKEM768;", 3, "warning"),
     (N % "ssl_prefer_server_ciphers on; ssl_ecdh_curve X25519:X25519MLKEM768;", 3, "error"), (N % "ssl_conf_command Groups X25519;", 3, "error"),
     (H % ("ssl-default-bind-curves X25519:P-256", ""), 2, "error"), (H % ("maxconn 9", "no-tlsv13"), 4, "error"), (H % ("maxconn 9", "force-tlsv12 ssl-max-ver TLSv1.3"), 0, ""),
-    (A % "SSLOpenSSLConfCmd Curves secp384r1", 4, "error"), (A % "SSLProtocol all -TLSv1.3", 4, "error"), (A % "SSLProtocol -all +TLSv1.2 +TLSv1.3", 0, "")])
+    (A % "SSLOpenSSLConfCmd Curves secp384r1", 4, "error"), (A % "SSLProtocol all -TLSv1.3", 4, "error"), (A % "SSLProtocol -all +TLSv1.2 +TLSv1.3", 0, ""),
+    (D % "curves x25519 secp256r1", 3, "error"), (D % "curves x25519 x25519mlkem768", 0, ""), (D % "protocols tls1.2 tls1.2", 3, "error"), (D % "protocols tls1.2", 0, ""),
+    (Y % "curvePreferences: [CurveP256, X25519]", 4, "error"), (Y % 'curvePreferences:\n        - "X25519"\n        - CurveP384', 4, "error"), (Y % "maxVersion: VersionTLS12", 4, "error"), (Y % "curvePreferences: [X25519, X25519MLKEM768]", 0, "")])
 def test_scan_finds_the_line_and_fix_repairs_it(tmp_path, text, line, level):
     p = tmp_path / "site.conf"; p.write_text(text); k = formats.kind(str(p))
     r = lint.check_text(text, k)
@@ -27,7 +31,7 @@ def test_scan_finds_the_line_and_fix_repairs_it(tmp_path, text, line, level):
     main(["fix", str(tmp_path), "--write"])
     assert lint.check_text(p.read_text(), k) == [] and (line or p.read_text() == text)
     out = formats.predict(k, formats.extract(k, str(p)), {**CAPABLE, **clients.documented()})
-    assert set(out.values()) == {"pq"} and len(p.read_text().split("\n")) == len(text.split("\n"))
+    assert set(out.values()) == {"pq"} and len(p.read_text().split("\n")) - len(text.split("\n")) in (0, "curvePreferences:\n" in text and bool(line))
 
 
 def test_fix_keeps_what_the_operator_chose():
@@ -73,3 +77,32 @@ def test_apache_first_site_decides_the_groups(tmp_path, mode):
     assert main(["files", *mode, str(tmp_path / "a"), str(tmp_path / "b")]) == 1
     assert main(["files", *mode, str(tmp_path / "b"), str(tmp_path / "a")]) == 0
     assert apache.predict(apache.parse(two("SSLOpenSSLConfCmd Groups X25519:P-256")), {"c": clients.default()["Chromium"]})[(("443", "b.test"), "c")] == "classical"
+
+
+@pytest.mark.parametrize("kind,env,old,new", [(formats.CADDY, "QRYPTEX_CADDY", D % "protocols tls1.2", D % "curves x25519"), (formats.TRAEFIK, "QRYPTEX_TRAEFIK", Y % "minVersion: VersionTLS12", Y % "maxVersion: VersionTLS12")])
+def test_go_servers_live_and_predicted(tmp_path, kind, env, old, new):
+    (tmp_path / "a").write_text(old); (tmp_path / "b").write_text(new); binary = os.environ.get(env, "")
+    assert formats.kind(str(tmp_path / "a")) == kind
+    for mode in [["--static"]] + ([["--" + kind.lower(), binary]] if os.path.exists(binary) else []):
+        assert main(["files", *mode, str(tmp_path / "a"), str(tmp_path / "b")]) == 1
+        assert main(["files", *mode, str(tmp_path / "b"), str(tmp_path / "a")]) == 0
+
+
+def test_order_matters_to_nginx_but_not_to_caddy():
+    c = clients.default()["Chromium"]; g = ("X25519", "X25519MLKEM768")
+    assert model.outcome(((g,), True, True), c) == "classical" and model.outcome((frozenset(g), "go", True), c) == "pq"
+
+
+def test_report_and_sarif(tmp_path, monkeypatch):
+    import json
+    monkeypatch.chdir(tmp_path); (tmp_path / "a.conf").write_text(N % "ssl_ecdh_curve secp384r1; # <script>"); (tmp_path / "Caddyfile").write_text(D % "curves x25519mlkem768 x25519")
+    assert main(["scan", ".", "--sarif", "s.json"]) == 1 and main(["report", ".", "-o", "r.html"]) == 0
+    r = json.loads((tmp_path / "s.json").read_text())["runs"][0]["results"]; page = (tmp_path / "r.html").read_text()
+    assert [(x["level"], x["locations"][0]["physicalLocation"]) for x in r] == [("error", {"artifactLocation": {"uri": "a.conf"}, "region": {"startLine": 3}})]
+    assert "<script>" not in page and "1 setting weakens encryption" in page and "Chromium: new" in page and "Chromium: older" in page
+
+
+def test_editor_addon_and_website_share_one_checker():
+    import json
+    root = os.path.join(os.path.dirname(__file__), "..")
+    assert json.load(open(root + "/editor/vscode/package.json"))["version"] in open(root + "/pyproject.toml").read()

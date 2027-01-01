@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Qryptex</title>
-<meta name="claude:search" content="The showcase site of Qryptex, a tool that catches web server settings changes that quietly remove quantum-safe encryption. Has a demo video, a real browser test before and after one changed line, a live checker for nginx, Apache and HAProxy settings with a step-by-step explanation, the measured evidence and install steps. Green and white, with padlock pictures.">
+<meta name="claude:search" content="The showcase site of Qryptex, a tool that catches web server settings changes that quietly remove quantum-safe encryption. Has a demo video, a real browser test before and after one changed line, a live checker for nginx, Apache, HAProxy, Caddy and Traefik settings with a step-by-step explanation, the measured evidence and install steps. Green and white, with padlock pictures.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Qryptex catches the one-line server change that quietly removes quantum-safe encryption. Watch it work, then try it on your own settings.">
 <meta property="og:title" content="Qryptex"><meta property="og:description" content="Catches the one-line server change that quietly removes quantum-safe encryption."><meta property="og:image" content="https://leviken24.github.io/QREPTEX/poster.jpg">
@@ -25,6 +25,7 @@ video{display:block;width:100%;aspect-ratio:16/9;background:#04140d;border:3px s
 #why{margin-top:26px;border:2px solid var(--line);border-radius:6px;padding:clamp(16px,3vw,28px)}#why h3{font-size:24px;line-height:1.2;margin-bottom:14px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}.cols h4{font-size:17px;margin:0 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}.chips span{border:2px solid var(--line);border-radius:5px;padding:3px 9px;font-size:15px;background:var(--bg)}.chips .new{background:#00a86b;color:#04140d}.chips .pick{outline:4px solid var(--ink);outline-offset:2px}
 .round{display:flex;gap:12px;align-items:baseline;padding:10px;border-top:1px solid var(--line)}.round.dim{opacity:.55}.round b{flex:none;width:5.2em;font-size:15px}.round .chips{margin:0}
+.ed{display:grid;grid-template-columns:7fr 4fr;gap:clamp(20px,3vw,40px);align-items:center}.ed img{display:block;width:100%;height:auto;border:2px solid var(--line);border-radius:6px}
 footer{background:#04140d;color:#eef7f2}footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}footer b{font-size:20px;margin-right:auto}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 button,.btn{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;padding:10px 16px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
@@ -46,7 +47,7 @@ textarea{width:100%;height:176px;resize:vertical;font:16px/1.5 "Spline Sans Mono
 pre{background:var(--code);border:2px solid var(--line);border-radius:6px;padding:14px;overflow-x:auto;font:15px/1.55 "Spline Sans Mono",ui-monospace,monospace;margin:0 0 18px}
 code{font-family:"Spline Sans Mono",ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}small{font-size:14px;color:var(--soft)}.pink small{color:inherit}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}}
-@media(max-width:760px){.eds,.three,.pair,.cols{grid-template-columns:1fr}textarea{height:190px}#who{grid-template-columns:1fr 1fr}#who button{padding:12px}#who svg{width:40px;height:48px}}
+@media(max-width:760px){.eds,.three,.pair,.cols,.ed{grid-template-columns:1fr}textarea{height:190px}#who{grid-template-columns:1fr 1fr}#who button{padding:12px}#who svg{width:40px;height:48px}}
 </style></head><body>
 <header class="band top"><div class="in"><nav aria-label="Main"><b>Qryptex</b><a href="#try">Try it</a><a href="#proof">Evidence</a><a href="#use">Use it</a><a href="https://github.com/Leviken24/QREPTEX">Code on GitHub</a></nav>
 <div class="hero"><div><h1>One line can quietly weaken a website’s encryption. Qryptex catches it.</h1>
@@ -64,7 +65,7 @@ code{font-family:"Spline Sans Mono",ui-monospace,monospace;font-size:.92em;overf
 <div class="eds"><label><b>Before the change</b><textarea id="before" spellcheck="false" autocapitalize="off"></textarea></label>
 <label><b>After the change</b><textarea id="after" spellcheck="false" autocapitalize="off"></textarea></label></div>
 <label class="chk"><input type="checkbox" id="cf"> My website is behind Cloudflare</label>
-<small>Everything runs in your browser. Your settings are not sent anywhere. Works with nginx, Apache and HAProxy.</small></div></section>
+<small>Everything runs in your browser. Your settings are not sent anywhere. Works with nginx, Apache, HAProxy, Caddy and Traefik.</small></div></section>
 <section id="verdict" aria-live="polite"><div class="in" id="v"></div></section>
 <section class="band"><div class="in"><h2>Each visitor’s lock, before and after</h2><p>Choose a visitor to see how its lock was picked.</p><ul id="who"></ul><p style="margin-top:14px"><small id="note"></small></p><div id="why" aria-live="polite"></div></div></section>
 <section class="band" style="padding-top:0"><div class="in"><h2>Why this happens</h2><div class="three">
@@ -72,14 +73,16 @@ code{font-family:"Spline Sans Mono",ui-monospace,monospace;font-size:.92em;overf
 <div><h3>New servers already have it</h3><p>A server using OpenSSL 3.5 offers the new lock without any settings. Writing your own list of locks replaces that safe default, so an old “hardening” line can make things worse.</p></div>
 <div><h3>Visitors differ</h3><p>Each browser introduces itself differently, so the same line can protect one and not another. Testing with your own browser isn’t always enough.</p></div></div></div></section>
 <section class="band" id="proof" style="padding-top:0"><div class="in"><h2>Checked against real servers, not guessed</h2>
-<ul class="nums"><li><b>70,708</b>test connections to live servers, and the tool predicted every one correctly</li><li><b>3</b>servers covered: nginx, Apache and HAProxy</li><li><b>15</b>ordinary visitor setups, each recorded from the real program</li><li><b>5</b>of those are enough to catch any loss among the 15, with a written proof</li></ul>
+<ul class="nums"><li><b>80,388</b>test connections to live servers, and the tool predicted every one correctly</li><li><b>5</b>web servers covered: nginx, Apache, HAProxy, Caddy and Traefik</li><li><b>15</b>ordinary visitor setups, each recorded from the real program</li><li><b>5</b>of those setups are enough to catch any loss among the 15, with a written proof</li></ul>
 <p><a href="https://github.com/Leviken24/QREPTEX/tree/main/experiments">Every measurement can be rerun from the code</a>, and the <a href="https://github.com/Leviken24/QREPTEX/blob/main/docs/theory.md">proof</a> is one page.</p></div></section>
 <section class="band pink"><div class="in"><h2>It happens to people who write their own list</h2>
 <p>We replayed real changes from public projects, made since OpenSSL 3.5 came out. These are the shares that took the new lock away from at least one ordinary visitor.</p>
 <div class="bar"><b>62 of 388 changes, in projects with their own list of locks</b><div><i style="width:16%"></i></div></div>
 <div class="bar"><b>0 of 280 changes, in ordinary projects</b><div><i style="width:0"></i></div></div>
 <small>Public nginx files on GitHub, not live websites. The method and its limits are in the project’s <a href="https://github.com/Leviken24/QREPTEX/blob/main/PROTOCOL.md">PROTOCOL.md</a>.</small></div></section>
-<section class="band" id="use"><div class="in"><h2>Use it on your own project</h2><div class="three">
+<section class="band" id="editor"><div class="in"><h2>It warns you while you type</h2>
+<div class="ed"><img src="editor.png" width="1600" height="763" alt="VS Code with a risky line underlined in red, and the choice Make this line quantum-safe"><div><p>The add-on for VS Code underlines a risky line the moment you write it, says why, and repairs it with one click. It works offline.</p><p>To install it, download the file. In VS Code, open Extensions, press the … menu and choose “Install from VSIX”.</p><div class="row"><a class="btn main" href="qryptex.vsix" download>Download the add-on</a><a class="btn" href="sample-report.html">See a sample report</a></div></div></div></div></section>
+<section class="band" id="use" style="padding-top:0"><div class="in"><h2>Use it on your own project</h2><div class="three">
 <div><h3>Find the risky lines</h3><p>Checks every server settings file in a folder and points to the line.</p><pre>pip install git+https://github.com/Leviken24/QREPTEX
 qryptex scan .</pre></div>
 <div><h3>Repair them</h3><p>Shows each repair first. It changes files only when you add <code>--write</code>.</p><pre>qryptex fix .
@@ -87,10 +90,10 @@ qryptex fix . --write</pre></div>
 <div><h3>Stop new ones</h3><p>On GitHub it blocks the change and puts a note on the line. <a href="https://github.com/Leviken24/QREPTEX/commit/af482286a9b6dc5be00628f37746b3b56c488ee5">See a blocked change</a>.</p><pre>- uses: actions/checkout@v5
   with: { fetch-depth: 0 }
 - uses: Leviken24/QREPTEX@main</pre></div></div>
-<p><small>The tool predicts what servers on OpenSSL 3.5 or later do. This page doesn’t read included files, and it knows only the visitors listed. Safari was not recorded. Cloudflare’s behaviour is taken from its documentation.</small></p></div></section>
+<p><small>The tool predicts what recent servers do: OpenSSL 3.5, Caddy 2.10, Traefik 3.5, or later. This page doesn’t read included files, and it knows only the visitors listed. Safari was not recorded. Cloudflare’s behaviour is taken from its documentation.</small></p></div></section>
 </main>
 <footer class="band"><div class="in"><b>Qryptex</b><a href="https://github.com/Leviken24">Built by Leviken24</a><a href="https://github.com/Leviken24/QREPTEX/blob/main/LICENSE">Free to use, MIT licence</a><a href="https://github.com/Leviken24/QREPTEX#related-work">Related research</a></div></footer>
-<script src="clients.js"></script><script src="qryptex.js"></script>
+<script src="js-yaml.min.js"></script><script src="clients.js"></script><script src="qryptex.js"></script><script src="lint.js"></script>
 <script>{
 const $=i=>document.getElementById(i),Q=Qryptex,esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
 const SHOW=[["Chrome","Chromium"],["Firefox","Firefox 162"],["Java 25","Java 25"],["Node.js","Node 22"],["Python","Python 3.13 (OpenSSL 3.5)"],["Go","Go 1.27 crypto/tls"],["Rust (rustls)","rustls (default provider)"],["curl","curl 8.5 (OpenSSL 3.5)"],["OpenSSL","OpenSSL 3.5 s_client"]];
@@ -98,12 +101,14 @@ const CF=Object.keys(CLIENTS).filter(k=>k.startsWith("Cloudflare origin, not yet
 const OLD=[["Java 17 and 21","Java 21"],["older OpenSSL","OpenSSL 3.0 s_client"],["GnuTLS","GnuTLS 3.8.3"]];
 const ng=(x="")=>`server {\n    listen 443 ssl;\n    server_name shop.example;\n${x}}\n`,ha=(x="")=>`global\n    maxconn 2000\n${x}\nfrontend web\n    bind :443 ssl crt /etc/ssl/site.pem\n`;
 const ap=(x="")=>`<VirtualHost *:443>\n    ServerName shop.example\n    SSLEngine on\n${x}</VirtualHost>\n`;
+const ca=(x="")=>`shop.example {\n    tls {\n        protocols tls1.2 tls1.3\n${x}    }\n    respond "Hello"\n}\n`,tr=(x="")=>`tls:\n  options:\n    default:\n      minVersion: VersionTLS12\n${x}`;
 const SAFE="X25519MLKEM768/X25519:P-256:P-384";
 const P=[["Old hardening advice",ng(),ng("    ssl_ecdh_curve secp384r1;\n")],
 ["New lock, listed badly",ng(),ng("    ssl_ecdh_curve X25519MLKEM768:X25519:P-256;\n"),1],
 ["One harmless-looking switch",ng("    ssl_ecdh_curve X25519:X25519MLKEM768;\n"),ng("    ssl_ecdh_curve X25519:X25519MLKEM768;\n    ssl_prefer_server_ciphers on;\n")],
 ["HAProxy",ha(),ha("    ssl-default-bind-curves X25519:P-256\n")],
 ["Apache",ap(),ap("    SSLProtocol all -TLSv1.3\n")],
+["Caddy",ca(),ca("        curves x25519 secp256r1\n")],["Traefik",tr(),tr("      curvePreferences: [X25519, CurveP256]\n")],
 ["New lock only",ng(),ng("    ssl_ecdh_curve X25519MLKEM768;\n")],
 ["A safe change",ng(),ng("    ssl_ecdh_curve "+SAFE+";\n")]];
 $("presets").innerHTML="<b>Try an example:</b>"+P.map((p,i)=>`<button type="button" data-i="${i}">${esc(p[0])}</button>`).join("");
@@ -112,8 +117,8 @@ const NAME={X25519MLKEM768:"X25519MLKEM768",P256MLKEM768:"SecP256r1MLKEM768",P38
 let seen=[];
 function side(title,s,c){
   if(!s.tls13||c.tls13===false)return `<div><h4>${title}</h4><p>${s.tls13?"This visitor":"The server"} doesn’t use TLS 1.3, so the new lock is never considered. ${c.tls12===false?"They can’t connect.":"They use an older one."}</p></div>`;
-  const g=Q.select(s.tuples,s.serverOrder,c),hit=g===null?-1:s.tuples.findIndex(t=>t.includes(g)),shared=hit<0?[]:s.tuples[hit].filter(x=>c.groups.includes(x));
-  const why=g===null?"They have no lock in common, so the visitor can’t connect.":shared.length<2?`${esc(NAME[g]||g)} is the first lock they have in common, so the server stops there.`:c.shares.includes(g)&&!shared.every(x=>c.shares.includes(x))?`Several match. The server takes one whose key was already sent, to save a round trip: ${esc(NAME[g]||g)}.`:`Several match in this round. The ${s.serverOrder?"server’s":"visitor’s"} order decides: ${esc(NAME[g]||g)}.`;
+  const g=Q.pick(s,c),hit=g===null?-1:s.tuples.findIndex(t=>t.includes(g)),shared=hit<0?[]:s.tuples[hit].filter(x=>c.groups.includes(x));
+  const why=s.go&&g!==null?`${Q.PQ.has(g)?"This server ignores the order and always prefers a new lock that both sides know":"They share no new lock, so the server falls back to an older one"}: ${esc(NAME[g]||g)}.`:g===null?"They have no lock in common, so the visitor can’t connect.":shared.length<2?`${esc(NAME[g]||g)} is the first lock they have in common, so the server stops there.`:c.shares.includes(g)&&!shared.every(x=>c.shares.includes(x))?`Several match. The server takes one whose key was already sent, to save a round trip: ${esc(NAME[g]||g)}.`:`Several match in this round. The ${s.serverOrder?"server’s":"visitor’s"} order decides: ${esc(NAME[g]||g)}.`;
   return `<div><h4>${title}</h4>${s.tuples.map((t,i)=>`<div class="round ${hit>=0&&i>hit?"dim":""}"><b>${s.tuples.length>1?"Choice "+(i+1):"The list"}</b><div class="chips">${t.map(x=>chip(x,x===g?"pick":"")).join("")}</div></div>`).join("")}<p style="margin-top:12px">${why}</p></div>`}
 function explain(i){
   document.querySelectorAll("#who button").forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
@@ -124,15 +129,13 @@ function compare(a,b,keys){ // worst change across every endpoint the two versio
   let worst=null;
   for(const [e,s] of a)if(b.has(e))for(const k of keys){const x=[Q.outcome(s,CLIENTS[k]),Q.outcome(b.get(e),CLIENTS[k])],d=x=>(x[0]==="pq"&&x[1]!=="pq"?100:0)+(rank[x[0]]-rank[x[1]])*10+(2-rank[x[1]]);if(!worst||d(x)>d(worst)){worst=x;x.s=[s,b.get(e)];x.k=k}}
   return worst}
-function fix(t,kind){
-  if(kind==="Apache")return t.replace(/(SSLOpenSSLConfCmd\s+"?(?:groups|curves)"?\s+)\S+/gi,"$1"+SAFE).replace(/^(\s*SSLProtocol\s+)(.+)$/gim,(m,a,v)=>/tlsv1\.3/i.test(v.replace(/-tlsv1\.3/gi,""))||(/\ball\b/i.test(v)&&!/-all|-tlsv1\.3/i.test(v))?m:a+v.trim()+" +TLSv1.3");
-  if(kind==="nginx")return t.replace(/(ssl_ecdh_curve\s+)[^;]+;/g,"$1"+SAFE+";").replace(/(ssl_conf_command\s+(?:groups|curves)\s+)[^;]+;/gi,"$1"+SAFE+";").replace(/(ssl_protocols\s+)([^;]+);/g,(m,a,v)=>/tlsv1\.3/i.test(v)?m:a+v.trim()+" TLSv1.3;");
-  return t.replace(/(ssl-default-bind-curves\s+|\scurves\s+|\secdhe\s+)\S+/g,(m,a)=>a.replace("ecdhe","curves")+SAFE).replace(/\s(no-tlsv13|force-tlsv1[012]|ssl-max-ver\s+TLSv1\.[012])(?=\s|$)/gm,"")}
+const fix=(t,kind)=>Q.fix(t,kind);
 function cause(b){
   for(const s of b.values()){if(!s.tls13)return "The new setting switches off TLS 1.3, and the new lock only works with it."}
   for(const s of b.values()){if(!s.tuples.flat().some(g=>Q.PQ.has(g)))return "The new setting lists only older locks. That list replaces the safe default."}
-  return "The new lock is still in the list, but some visitors are now given an older one first. The order, and the / or : between names, decide this."}
+  return "The new lock is still in the list, but some visitors are now given an older one first. The order of the list, and the / or : between names, decide this."}
 function list(n){return n.length<2?n.join(""):n.slice(0,-1).join(", ")+" and "+n.at(-1)}
+const where=k=>{const r=Q.check($("after").value,k);return r.length?` Look at line ${[...new Set(r.map(x=>x.line))].join(" and ")} of the new settings.`:""};
 let good=null;
 function run(){
   const v=$("verdict"),out=(c,h,p,btn)=>{v.className=c;$("v").innerHTML=`<strong>${esc(h)}</strong><p>${esc(p)}</p>${btn?'<button type="button" id="fix">Show me a safe version</button>':""}`};
@@ -148,8 +151,8 @@ function run(){
   const shut=OLD.filter(([n,k])=>{const r=compare(a.map,b.map,[k]);return r[0]!=="fail"&&r[1]==="fail"}).map(o=>o[0]);
   if(lost.length||shut.length){const t=fix($("after").value,b.kind);try{const c=Q.endpoints(t);if(c.kind===b.kind&&!W.some(([n],i)=>{const r=compare(a.map,c.map,i<SHOW.length?[SHOW[i][1]]:CF);return r&&r[0]==="pq"&&r[1]!=="pq"})&&!OLD.some(([n,k])=>{const r=compare(a.map,c.map,[k]);return r[0]!=="fail"&&r[1]==="fail"}))good=t}catch(e){if(!(e instanceof Q.Unusable))throw e}
     const g=good!==null&&good!==$("after").value,also=shut.length?" Older visitors such as "+list(shut)+" could no longer connect at all.":"";
-    if(!lost.length)out("bad","Don’t ship this. Some older visitors could no longer connect.","No one listed below loses the new lock, but "+list(shut)+" don’t know it, and the new setting leaves them nothing else.",g);
-    else out("bad",lost.length===W.length?"Don’t ship this. Every visitor here loses the new lock.":`Don’t ship this. ${list(lost.map(l=>l[0]))} ${lost.length>1?"lose":"loses"} the new lock.`,cause(b.map)+also,g)}
+    if(!lost.length)out("bad","Don’t ship this. Some older visitors could no longer connect.","No one listed below loses the new lock, but "+list(shut)+" don’t know it, and the new setting leaves them nothing else."+where(b.kind),g);
+    else out("bad",lost.length===W.length?"Don’t ship this. Every visitor here loses the new lock.":`Don’t ship this. ${list(lost.map(l=>l[0]))} ${lost.length>1?"lose":"loses"} the new lock.`,cause(b.map)+also+where(b.kind),g)}
   else if(!W.some(w=>w[2]==="pq"))out("","No one loses anything, but no one has the new lock","These settings didn’t give any of these visitors the new lock before the change either.");
   else out("ok","Safe to ship. No one here loses the new lock.",W.some(w=>w[1]!=="pq"&&w[2]==="pq")?"Some visitors even gain it.":"Every visitor who had it still does.")}
 const mark=i=>document.querySelectorAll("#presets button").forEach((b,j)=>b.setAttribute("aria-pressed",i===j));

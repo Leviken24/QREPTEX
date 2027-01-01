@@ -1,0 +1,17 @@
+{
+  "name": "qryptex",
+  "displayName": "Qryptex: quantum-safe web server settings",
+  "description": "Underlines the line in an nginx, Apache, HAProxy, Caddy or Traefik file that costs visitors quantum-safe encryption, and repairs it in one click.",
+  "version": "0.3.0",
+  "publisher": "leviken24",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": { "type": "git", "url": "https://github.com/Leviken24/QREPTEX.git" },
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Linters"],
+  "keywords": ["nginx", "tls", "post-quantum", "security", "haproxy"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "contributes": { "commands": [{ "command": "qryptex.fixAll", "title": "Repair every risky line in this file", "category": "Qryptex" }] },
+  "capabilities": { "untrustedWorkspaces": { "supported": true }, "virtualWorkspaces": true }
+}

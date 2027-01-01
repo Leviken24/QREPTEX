@@ -1,0 +1,7 @@
+- id: qryptex
+  name: Qryptex, quantum-safe encryption check
+  description: Stops a commit that adds a web server setting which costs visitors quantum-safe encryption.
+  entry: qryptex scan
+  language: python
+  pass_filenames: false
+  files: '(\.(conf|cfg|vhost|nginx|ya?ml|toml|caddyfile)$)|[Cc]addyfile|nginx|haproxy|apache|httpd'

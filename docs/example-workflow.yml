@@ -1,4 +1,4 @@
-# Copy to .github/workflows/ in your own repository. It checks every changed nginx, Apache or HAProxy file.
+# Copy to .github/workflows/ in your own repository. It checks every changed web server settings file.
 name: quantum-safe encryption check
 on: pull_request
 permissions: { contents: read }

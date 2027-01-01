@@ -63,9 +63,26 @@ def select(tuples, server_pref, client):
     return None, False
 
 
+# Go's crypto/tls, used by Caddy and Traefik. The order of a configured list is ignored: a post-quantum group both sides know
+# always wins, even at the cost of a retry. Read from handshake_server_tls13.go (Go 1.27), checked by experiments/validate_go.py.
+GO_ORDER = ("X25519MLKEM768", "P256MLKEM768", "P384MLKEM1024", "MLKEM1024", "P-384", "P-521", "X25519", "P-256")
+GO_DEFAULT = frozenset(GO_ORDER) - {"MLKEM1024"}
+
+
+def select_go(groups, client):
+    both = [g for g in GO_ORDER if g in groups and g in client["groups"]]
+    both.sort(key=lambda g: (g not in PQ, g not in client["shares"]))
+    return (both[0], both[0] not in client["shares"]) if both else (None, False)
+
+
 def outcome(server, client):
-    """server = (tuples, server_pref, tls13)."""
+    """server = (tuples, server_pref, tls13) for OpenSSL, or (set of groups, "go", tls13) for a server written in Go."""
     tuples, pref, tls13 = server
+    if pref == "go":
+        if tls13 and client.get("tls13", True):
+            g, _ = select_go(tuples, client)
+            return "fail" if g is None else "pq" if g in PQ else "classical"
+        return "classical" if client.get("tls12", True) and (set(tuples) - PQ) & set(client["groups"]) else "fail"
     if not (tls13 and client.get("tls13", True)):
         return "classical" if client.get("tls12", True) else "fail"
     g, _ = select(tuples, pref, client)

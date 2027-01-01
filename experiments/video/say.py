@@ -18,8 +18,9 @@ S = [  # scene, caption, [what is spoken if it differs]
  ("scan", "It points to the exact line, and says what is wrong."),
  ("fix", "It repairs the line."),
  ("pass", "Then it tests again. Nobody loses anything."),
+ ("code", "In the VS Code editor, it warns you while you type, and repairs the line with one click.", "In the V S Code editor, it warns you while you type, and repairs the line with one click."),
  ("hub", "On GitHub, it runs by itself. A risky change is stopped before it goes live.", "On Git Hub, it runs by itself. A risky change is stopped before it goes live."),
- ("proof", "We compared its predictions with more than 70,000 real test connections. Every one matched.", "We compared its predictions with more than seventy thousand real test connections. Every one matched."),
+ ("proof", "We compared its predictions with more than 80,000 real test connections. Every one matched.", "We compared its predictions with more than eighty thousand real test connections. Every one matched."),
  ("site", "You can try it on the website, with your own settings. Nothing to install."),
  ("end", "One line can weaken a website. Qryptex catches it.", "One line can weaken a website. Kriptex catches it."),
 ]

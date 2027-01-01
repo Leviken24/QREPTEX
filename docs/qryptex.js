@@ -1,5 +1,5 @@
-/* Browser version of Qryptex's predictor: nginx, Apache and HAProxy settings in, post-quantum outcome per client out.
-   Ported from qryptex/model.py, view.py, static.py, apache.py and haproxy.py; tests/test_demo.py checks that the two agree. */
+/* Browser version of Qryptex's predictor: nginx, Apache, HAProxy, Caddy and Traefik settings in, post-quantum outcome per client out.
+   Ported from qryptex/model.py, view.py, static.py, apache.py, haproxy.py and goservers.py; tests/test_demo.py checks that the two agree. */
 (function (root) {
   const DEFAULT = "X25519MLKEM768/X25519:P-256/X448:P-384:P-521/ffdhe2048:ffdhe3072";
   const PQ = new Set(CODES.pq), ALIAS = CODES.alias;
@@ -32,9 +32,17 @@
       }
     return null;
   }
+  /* Go's TLS library (Caddy, Traefik) ignores the order of the list: a shared post-quantum group always wins. */
+  const GO = ["X25519MLKEM768", "P256MLKEM768", "P384MLKEM1024", "MLKEM1024", "P-384", "P-521", "X25519", "P-256"];
+  function selectGo(groups, c) {
+    const both = GO.filter(g => groups.includes(g) && c.groups.includes(g)), rank = g => (PQ.has(g) ? 0 : 2) + (c.shares.includes(g) ? 0 : 1);
+    return both.length ? both.reduce((a, b) => rank(b) < rank(a) ? b : a) : null;
+  }
+  const pick = (s, c) => s.go ? selectGo(s.tuples[0], c) : select(s.tuples, s.serverOrder, c);
   function outcome(s, c) {
+    if (s.go && !(s.tls13 && c.tls13 !== false)) return c.tls12 !== false && s.tuples[0].some(g => !PQ.has(g) && c.groups.includes(g)) ? "classical" : "fail";
     if (!(s.tls13 && c.tls13 !== false)) return c.tls12 !== false ? "classical" : "fail";
-    const g = select(s.tuples, s.serverOrder, c);
+    const g = pick(s, c);
     return g === null ? "fail" : PQ.has(g) ? "pq" : "classical";
   }
 
@@ -287,11 +295,120 @@
     return out;
   }
 
-  function endpoints(text) {
-    const kind = isHaproxy(text) ? "HAProxy" : isApache(text) ? "Apache" : "nginx";
-    const [read, map] = { HAProxy: [extractHaproxy, haproxyEndpoints], Apache: [extractApache, apacheEndpoints], nginx: [extractNginx, nginxEndpoints] }[kind], view = read(text);
+  // ---- Caddy and Traefik
+  const CADDY = ["x25519mlkem768", "x25519", "secp256r1", "secp384r1", "secp521r1"], HOLE = /\{\{|\{%|<%|\{\$|\{env\.|\$\{/;
+  const NGINX_WORDS = ["server", "http", "events", "stream", "upstream", "location", "map", "geo", "types", "mail", "if", "split_clients"];
+  function goGroup(n) {
+    const g = { curvep256: "P-256", curvep384: "P-384", curvep521: "P-521" }[n.toLowerCase()] || (Object.hasOwn(ALIAS, n.toLowerCase()) ? ALIAS[n.toLowerCase()] : null);
+    if (!GO.includes(g)) throw new Unusable("unknown curve “" + n + "”");
+    return g;
+  }
+  const goServer = (groups, tls13) => ({ go: true, tuples: [GO.filter(g => groups.includes(g))], serverOrder: true, tls13 });
+  function isCaddy(text) {
+    for (let l of text.split("\n")) {
+      l = l.replace(/(^|\s)#.*/, "").trim();
+      if (l) return !l.endsWith(";") && !l.startsWith("<") && (l === "{" || (l.endsWith("{") && !NGINX_WORDS.includes(l.split(/\s+/)[0].replace(/\{+$/, ""))) ||
+        (/^(https?:\/\/)?(\*\.)?[\w.-]*(:\d+)?(\s*,\s*\S+)*$/.test(l) && (/[.:]/.test(l) || l === "localhost")));
+    }
+    return false;
+  }
+  function caddyWords(line) {
+    const out = []; let cur = null, q = null;
+    for (const c of line) {
+      if (q) { if (c === q) q = null; else cur += c; }
+      else if ((c === '"' || c === "`") && cur === null) { q = c; cur = ""; }
+      else if (/\s/.test(c)) { if (cur !== null) out.push(cur); cur = null; }
+      else if (c === "#" && cur === null) break;
+      else cur = (cur || "") + c;
+    }
+    if (q) throw new Unusable("a quoted text over several lines is not supported");
+    if (cur !== null) out.push(cur);
+    return out;
+  }
+  function caddyBlocks(text) {
+    const top = [], stack = [top];
+    for (const l of text.split("\n")) {
+      const w = caddyWords(l); if (!w.length) continue;
+      if (w.some(x => x.startsWith("<<"))) throw new Unusable("a heredoc is not supported");
+      if (w.length === 1 && w[0] === "}") { if (stack.length === 1) throw new Unusable("there is a } too many"); stack.pop(); continue; }
+      const kids = w.at(-1) === "{" ? [] : null;
+      stack.at(-1).push([kids ? w.slice(0, -1) : w, kids]); if (kids) stack.push(kids);
+    }
+    if (stack.length > 1) throw new Unusable("a { is never closed");
+    return top;
+  }
+  function caddySites(text) {
+    let top = caddyBlocks(text); const snip = w => w.length === 1 && /^\(.+\)$/.test(w[0]);
+    if (top.length && !top[0][0].length) top = top.slice(1);
+    const snippets = new Map(top.filter(([w, k]) => k && snip(w)).map(([w, k]) => [w[0].slice(1, -1), k]));
+    let sites = top.filter(([w, k]) => k && !snip(w)), loose = top.filter(([w, k]) => !k && w[0] !== "import");
+    if (loose.length && (!sites.length || top[0] === loose[0])) { sites = [[top[0][0], top.slice(1)]]; loose = []; }
+    if (loose.length) throw new Unusable("“" + loose[0][0].join(" ").slice(0, 40) + "” is outside a site");
+    const expand = (ds, depth = 0) => ds.flatMap(([w, k]) => {
+      if (w[0] !== "import") return [[w, k]];
+      if (w.length !== 2 || !snippets.has(w[1]) || depth > 8) { if (w.length > 1 && snippets.has(w[1])) throw new Unusable("import with arguments is not supported"); return []; }
+      return expand(snippets.get(w[1]), depth + 1);
+    });
+    const out = [];
+    for (const [w, kids] of sites) {
+      let curves = null, max = null;
+      for (const [d, sub] of expand(kids)) if (d[0] === "tls" && sub && sub.length) for (const [x] of expand(sub)) {
+        if (["curves", "protocols"].includes(x[0]) && x.some(y => HOLE.test(y))) throw new Unusable("template value in " + x[0]);
+        if (x[0] === "curves" && x.length > 1) curves = (curves || []).concat(x.slice(1)); else if (x[0] === "protocols" && x.length > 2) max = x[2];
+      }
+      for (const a of w.join(" ").replaceAll(",", " ").split(/\s+/).filter(Boolean)) {
+        if (HOLE.test(a)) throw new Unusable("template value in a site address");
+        const m = /^(?:(https?):\/\/)?([^:/]*)(?::(\d+))?(\/.*)?$/.exec(a.toLowerCase());
+        if (!m) throw new Unusable("site address “" + a + "” is not supported");
+        if (m[1] !== "http" && m[3] !== "80") out.push({ port: m[3] || "443", host: m[2], curves, max });
+      }
+    }
+    return out;
+  }
+  function caddyEndpoints(view) {
+    const out = new Map();
+    for (const o of view) {
+      const k = JSON.stringify([o.port, o.host.replaceAll("*", "wild") || null]); if (out.has(k)) continue;
+      for (const c of o.curves || []) if (!CADDY.includes(c)) throw new Unusable("Caddy does not know the curve “" + c + "”");
+      out.set(k, goServer(o.curves ? o.curves.map(goGroup) : ["X25519MLKEM768", "X25519", "P-256"], o.max !== "tls1.2"));
+    }
+    return out;
+  }
+  const isTraefik = text => /curvePreferences|VersionTLS1|kind:\s*["']?TLSOption\b|^\s*(entryPoints|routers)\s*:|^\s*\[+(tls|http)\./m.test(text);
+  const dict = x => x && typeof x === "object" && !Array.isArray(x) ? x : {};
+  function traefikOptions(text) {
+    if (HOLE.test(text)) throw new Unusable("template logic");
+    if (/^\s*\[/m.test(text) && !/^\s*[\w-]+:(\s|$)/m.test(text)) throw new Unusable("Traefik’s TOML format works only in the command-line tool");
+    let docs; try { docs = jsyaml.loadAll(text); } catch (e) { throw new Unusable("the YAML can’t be read: " + String(e.reason || e.message)); }
+    const opts = new Map(), use = new Map(), add = (n, o) => {
+      o = dict(o); const c = o.curvePreferences ?? null;
+      if (c !== null && !(Array.isArray(c) && c.every(x => typeof x === "string"))) throw new Unusable("curvePreferences is not a list of names");
+      opts.set(n, { curves: c && c.length ? c : null, max: o.maxVersion });
+    };
+    for (const d of docs.map(dict)) {
+      if (d.kind === "TLSOption") { add(String(dict(d.metadata).name ?? "default"), d.spec); continue; }
+      if ("kind" in d) continue;
+      for (const [n, o] of Object.entries(dict(dict(d.tls).options))) add(n, o);
+      for (const [n, r] of Object.entries(dict(dict(d.http).routers))) { const t = dict(r).tls; if (t) use.set("router " + n, String(dict(t).options ?? "default").split("@")[0]); }
+    }
+    const out = new Map(); if (!opts.size && !use.size) return out;
+    if (!opts.has("default")) opts.set("default", { curves: null });
+    for (const [r, o] of use) if (!opts.has(o)) throw new Unusable("the TLS options “" + o + "” are in another file");
+    for (const [n, o] of [...[...opts].map(([n, o]) => ["options " + n, o]), ...[...use].map(([r, o]) => [r, opts.get(o)])])
+      out.set(JSON.stringify(["443", n]), goServer(o.curves ? o.curves.map(goGroup) : GO.filter(g => g !== "MLKEM1024"), !["VersionTLS10", "VersionTLS11", "VersionTLS12"].includes(o.max)));
+    return out;
+  }
+
+  function kindOf(text, name = "") {
+    name = name.toLowerCase();
+    return isHaproxy(text) ? "HAProxy" : name.includes("caddyfile") ? "Caddy" : isApache(text) ? "Apache" : isTraefik(text) || /\.(ya?ml|toml)$/.test(name) ? "Traefik" : isCaddy(text) ? "Caddy" : "nginx";
+  }
+  function endpoints(text, name) {
+    const kind = kindOf(text, name);
+    if (kind === "Traefik") { const map = traefikOptions(text); if (!map.size) throw new Unusable("no TLS options found"); return { kind, map }; }
+    const [read, map] = { HAProxy: [extractHaproxy, haproxyEndpoints], Apache: [extractApache, apacheEndpoints], Caddy: [caddySites, caddyEndpoints], nginx: [extractNginx, nginxEndpoints] }[kind], view = read(text);
     if (!view.length) throw new Unusable("no HTTPS server found");
     return { kind, map: map(view) };
   }
-  root.Qryptex = { Unusable, parseGroups, select, outcome, endpoints, PQ };
+  root.Qryptex = { Unusable, parseGroups, select, pick, outcome, endpoints, kindOf, goGroup, goServer, protocols, CADDY, HOLE, TEMPLATE, ALIAS, PQ };
 })(globalThis);
