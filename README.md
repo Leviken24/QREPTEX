@@ -34,6 +34,7 @@ $ qryptex fix . --write
 ```
 
 **On every pull request:** it checks each changed settings file, blocks a change that costs someone protection, and marks the line.
+[Here is a change it blocked](https://github.com/Leviken24/QREPTEX/commit/af482286a9b6dc5be00628f37746b3b56c488ee5).
 
 ```yaml
 # .github/workflows/qryptex.yml
@@ -42,7 +43,7 @@ jobs:
   qryptex:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with: { fetch-depth: 0 }
       - uses: Leviken24/QREPTEX@main
 ```
