@@ -1,0 +1,7018 @@
+{
+"haproxy-group": [
+{
+"repo": "repo-b17c0578e9",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "8443"
+},
+{
+"opts": {},
+"port": "2053"
+},
+{
+"opts": {},
+"port": "2083"
+},
+{
+"opts": {},
+"port": "2087"
+},
+{
+"opts": {},
+"port": "2096"
+}
+]
+},
+{
+"repo": "repo-d544cddc98",
+"year": "2025",
+"since_openssl_3.5": true,
+"had_pq": false,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"curves": "X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"curves": "X25519:prime256v1:secp384r1",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-2ac32982e1",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": false,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"curves": "X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {
+"curves": "X25519MLKEM768:X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-ffd461d124",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8010"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8011"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8012"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8020"
+}
+]
+},
+{
+"repo": "repo-ffd461d124",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-09c3993fab",
+"year": "2015",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "9696"
+},
+{
+"opts": {},
+"port": "8776"
+},
+{
+"opts": {},
+"port": "8000"
+},
+{
+"opts": {},
+"port": "8774"
+},
+{
+"opts": {},
+"port": "8777"
+},
+{
+"opts": {},
+"port": "8773"
+},
+{
+"opts": {},
+"port": "9292"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "9696"
+},
+{
+"opts": {},
+"port": "8776"
+},
+{
+"opts": {},
+"port": "8080"
+},
+{
+"opts": {},
+"port": "8774"
+},
+{
+"opts": {},
+"port": "8777"
+},
+{
+"opts": {},
+"port": "8773"
+},
+{
+"opts": {},
+"port": "9292"
+}
+]
+},
+{
+"repo": "repo-09c3993fab",
+"year": "2015",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "9696"
+},
+{
+"opts": {},
+"port": "8776"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "9696"
+},
+{
+"opts": {},
+"port": "8776"
+},
+{
+"opts": {},
+"port": "8000"
+},
+{
+"opts": {},
+"port": "8774"
+},
+{
+"opts": {},
+"port": "8777"
+},
+{
+"opts": {},
+"port": "8773"
+},
+{
+"opts": {},
+"port": "9292"
+}
+]
+},
+{
+"repo": "repo-09c3993fab",
+"year": "2015",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "9696"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "9696"
+},
+{
+"opts": {},
+"port": "8776"
+}
+]
+},
+{
+"repo": "repo-39a626fbb3",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"curves": "MLKEM1024:MLKEM768:MLKEM512:X25519MLKEM768:X25519:P-256:P-384",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "443"
+},
+{
+"opts": {
+"curves": "MLKEM1024:MLKEM768:MLKEM512:X25519MLKEM768:X25519:P-256:P-384",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"curves": "X25519MLKEM768:X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+},
+{
+"opts": {
+"curves": "X25519MLKEM768:X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-6592916d95",
+"year": "2025",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [
+"Chromium",
+"Firefox 162",
+"Go 1.27 crypto/tls",
+"Go X25519 family only",
+"Java 25",
+"Java default",
+"Node 22",
+"OpenSSL 3.5 s_client",
+"OpenSSL P-256 share, hybrid by retry",
+"OpenSSL classical-first",
+"OpenSSL hybrid-only",
+"OpenSSL retry (X25519 share only)",
+"Python 3.13 (OpenSSL 3.5)",
+"curl 8.5 (OpenSSL 3.5)",
+"rustls (default provider)"
+],
+"text": false,
+"static": [
+"Chromium",
+"Firefox 162",
+"Go 1.27 crypto/tls",
+"Go X25519 family only",
+"Java 25",
+"Java default",
+"Node 22",
+"OpenSSL 3.5 s_client",
+"OpenSSL P-256 share, hybrid by retry",
+"OpenSSL classical-first",
+"OpenSSL hybrid-only",
+"OpenSSL retry (X25519 share only)",
+"Python 3.13 (OpenSSL 3.5)",
+"curl 8.5 (OpenSSL 3.5)",
+"rustls (default provider)"
+],
+"before": [
+{
+"opts": {
+"no-tlsv12": true,
+"prefer-client-ciphers": true
+},
+"port": "10443"
+}
+],
+"after": [
+{
+"opts": {
+"curves": "X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "10443"
+}
+]
+},
+{
+"repo": "repo-97236f395c",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "8443"
+},
+{
+"opts": {},
+"port": "2096"
+},
+{
+"opts": {},
+"port": "2087"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "8443"
+},
+{
+"opts": {},
+"port": "2096"
+},
+{
+"opts": {},
+"port": "2087"
+},
+{
+"opts": {},
+"port": "2053"
+},
+{
+"opts": {},
+"port": "2083"
+}
+]
+},
+{
+"repo": "repo-97236f395c",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "8443"
+},
+{
+"opts": {},
+"port": "2096"
+},
+{
+"opts": {},
+"port": "2087"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "8443"
+},
+{
+"opts": {},
+"port": "2096"
+},
+{
+"opts": {},
+"port": "2087"
+},
+{
+"opts": {},
+"port": "2053"
+},
+{
+"opts": {},
+"port": "2083"
+}
+]
+},
+{
+"repo": "repo-717f153f43",
+"year": "2020",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "8404"
+},
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "8404"
+}
+]
+},
+{
+"repo": "repo-eb44f7f0e4",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"no-tlsv12": true
+},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {
+"curves": "X25519MLKEM768",
+"no-tlsv12": true
+},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-4a8c533fde",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"curves": "X25519MLKEM768:X25519:P-256",
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"curves": "X25519MLKEM768:X25519:P-256",
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "443"
+},
+{
+"opts": {
+"curves": "X25519MLKEM768:X25519:P-256",
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-4a8c533fde",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [
+"OpenSSL P-256 share, hybrid by retry",
+"OpenSSL retry (X25519 share only)"
+],
+"text": false,
+"static": [
+"OpenSSL P-256 share, hybrid by retry",
+"OpenSSL retry (X25519 share only)"
+],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"curves": "X25519MLKEM768:X25519:P-256",
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-4319108b48",
+"year": "2022",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "8883"
+}
+],
+"after": [
+{
+"opts": {
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+},
+{
+"opts": {
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8883"
+}
+]
+},
+{
+"repo": "repo-bac5c1dbde",
+"year": "2024",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8480"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-bac5c1dbde",
+"year": "2024",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8480"
+}
+]
+},
+{
+"repo": "repo-cabb861148",
+"year": "2016",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "9000"
+}
+]
+},
+{
+"repo": "repo-54cb97ec13",
+"year": "2027",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-5abe51e14d",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": false,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9091"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9091"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9091"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-5abe51e14d",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": false,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9091"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "19243"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9091"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-5abe51e14d",
+"year": "2021",
+"since_openssl_3.5": false,
+"had_pq": false,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "19243"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9091"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "19243"
+}
+]
+},
+{
+"repo": "repo-47e0e13f6b",
+"year": "2023",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "4500"
+},
+{
+"opts": {},
+"port": "4600"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "4500"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "4600"
+}
+]
+},
+{
+"repo": "repo-6f64f228bc",
+"year": "2025",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8443"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8443"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8444"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8444"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "1884"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "1884"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8904"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8904"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8906"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8906"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8908"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8908"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8951"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8951"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8443"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8444"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "1884"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8904"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8906"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8908"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8951"
+}
+]
+},
+{
+"repo": "repo-6f64f228bc",
+"year": "2025",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8443"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8444"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "1884"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8904"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8906"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8908"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8951"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8443"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8443"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8444"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8444"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "1884"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "1884"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8904"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8904"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8906"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8906"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8908"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8908"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8951"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.0"
+},
+"port": "8951"
+}
+]
+},
+{
+"repo": "repo-175d1a491c",
+"year": "2025",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "4443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "2222"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "4443"
+}
+]
+},
+{
+"repo": "repo-cc0be0f5fb",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-03d353d14c",
+"year": "2023",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "1935"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-03d353d14c",
+"year": "2023",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "1935"
+}
+]
+},
+{
+"repo": "repo-6fb6e959b9",
+"year": "2024",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "6379"
+},
+{
+"opts": {},
+"port": "8901"
+}
+],
+"after": [
+{
+"opts": {
+"prefer-client-ciphers": true
+},
+"port": "443"
+},
+{
+"opts": {
+"prefer-client-ciphers": true
+},
+"port": "8901"
+},
+{
+"opts": {
+"prefer-client-ciphers": true
+},
+"port": "6379"
+}
+]
+},
+{
+"repo": "repo-6fb6e959b9",
+"year": "2022",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "6379"
+},
+{
+"opts": {},
+"port": "8901"
+},
+{
+"opts": {},
+"port": "11311"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "6379"
+},
+{
+"opts": {},
+"port": "8901"
+}
+]
+},
+{
+"repo": "repo-6fb6e959b9",
+"year": "2022",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "6379"
+},
+{
+"opts": {},
+"port": "8901"
+},
+{
+"opts": {},
+"port": "11411"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "6379"
+},
+{
+"opts": {},
+"port": "8901"
+},
+{
+"opts": {},
+"port": "11311"
+}
+]
+},
+{
+"repo": "repo-6fb6e959b9",
+"year": "2022",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "6379"
+},
+{
+"opts": {},
+"port": "8901"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "6379"
+},
+{
+"opts": {},
+"port": "8901"
+},
+{
+"opts": {},
+"port": "11411"
+}
+]
+},
+{
+"repo": "repo-6fb6e959b9",
+"year": "2022",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "6379"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "6379"
+},
+{
+"opts": {},
+"port": "8901"
+},
+{
+"opts": {},
+"port": "11411"
+}
+]
+},
+{
+"repo": "repo-6fb6e959b9",
+"year": "2022",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "6379"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "6379"
+},
+{
+"opts": {},
+"port": "8901"
+}
+]
+},
+{
+"repo": "repo-6fb6e959b9",
+"year": "2022",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "6379"
+},
+{
+"opts": {},
+"port": "8901"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "6379"
+}
+]
+},
+{
+"repo": "repo-6fb6e959b9",
+"year": "2022",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "6379"
+},
+{
+"opts": {},
+"port": "8443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "6379"
+}
+]
+},
+{
+"repo": "repo-929a466e4d",
+"year": "2017",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "444"
+}
+]
+},
+{
+"repo": "repo-098488b806",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": false,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"curves": "X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"curves": "prime256v1:X25519:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-098488b806",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [
+"Chromium",
+"Firefox 162",
+"Go 1.27 crypto/tls",
+"Go X25519 family only",
+"Java 25",
+"Java default",
+"Node 22",
+"OpenSSL 3.5 s_client",
+"OpenSSL P-256 share, hybrid by retry",
+"OpenSSL classical-first",
+"OpenSSL hybrid-only",
+"OpenSSL retry (X25519 share only)",
+"Python 3.13 (OpenSSL 3.5)",
+"curl 8.5 (OpenSSL 3.5)",
+"rustls (default provider)"
+],
+"text": false,
+"static": [
+"Chromium",
+"Firefox 162",
+"Go 1.27 crypto/tls",
+"Go X25519 family only",
+"Java 25",
+"Java default",
+"Node 22",
+"OpenSSL 3.5 s_client",
+"OpenSSL P-256 share, hybrid by retry",
+"OpenSSL classical-first",
+"OpenSSL hybrid-only",
+"OpenSSL retry (X25519 share only)",
+"Python 3.13 (OpenSSL 3.5)",
+"curl 8.5 (OpenSSL 3.5)",
+"rustls (default provider)"
+],
+"before": [
+{
+"opts": {
+"prefer-client-ciphers": true
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"curves": "X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-f85523ce75",
+"year": "2025",
+"since_openssl_3.5": true,
+"had_pq": false,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"curves": "X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+},
+{
+"opts": {
+"curves": "X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"curves": "X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-f85523ce75",
+"year": "2025",
+"since_openssl_3.5": true,
+"had_pq": false,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"curves": "X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"curves": "X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+},
+{
+"opts": {
+"curves": "X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-f85523ce75",
+"year": "2025",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [
+"Chromium",
+"Firefox 162",
+"Go 1.27 crypto/tls",
+"Go X25519 family only",
+"Java 25",
+"Java default",
+"Node 22",
+"OpenSSL 3.5 s_client",
+"OpenSSL P-256 share, hybrid by retry",
+"OpenSSL classical-first",
+"OpenSSL hybrid-only",
+"OpenSSL retry (X25519 share only)",
+"Python 3.13 (OpenSSL 3.5)",
+"curl 8.5 (OpenSSL 3.5)",
+"rustls (default provider)"
+],
+"text": false,
+"static": [
+"Chromium",
+"Firefox 162",
+"Go 1.27 crypto/tls",
+"Go X25519 family only",
+"Java 25",
+"Java default",
+"Node 22",
+"OpenSSL 3.5 s_client",
+"OpenSSL P-256 share, hybrid by retry",
+"OpenSSL classical-first",
+"OpenSSL hybrid-only",
+"OpenSSL retry (X25519 share only)",
+"Python 3.13 (OpenSSL 3.5)",
+"curl 8.5 (OpenSSL 3.5)",
+"rustls (default provider)"
+],
+"before": [
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"curves": "X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-023f18c4ef",
+"year": "2015",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "1936"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "1936"
+},
+{
+"opts": {},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-3574ee01d5",
+"year": "2015",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [
+"Chromium",
+"Firefox 162",
+"Go 1.27 crypto/tls",
+"Go X25519 family only",
+"Java 25",
+"Java default",
+"Node 22",
+"OpenSSL 3.5 s_client",
+"OpenSSL P-256 share, hybrid by retry",
+"OpenSSL classical-first",
+"OpenSSL hybrid-only",
+"OpenSSL retry (X25519 share only)",
+"Python 3.13 (OpenSSL 3.5)",
+"curl 8.5 (OpenSSL 3.5)",
+"rustls (default provider)"
+],
+"text": false,
+"static": [
+"Chromium",
+"Firefox 162",
+"Go 1.27 crypto/tls",
+"Go X25519 family only",
+"Java 25",
+"Java default",
+"Node 22",
+"OpenSSL 3.5 s_client",
+"OpenSSL P-256 share, hybrid by retry",
+"OpenSSL classical-first",
+"OpenSSL hybrid-only",
+"OpenSSL retry (X25519 share only)",
+"Python 3.13 (OpenSSL 3.5)",
+"curl 8.5 (OpenSSL 3.5)",
+"rustls (default provider)"
+],
+"before": [
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9000"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-ec5b10a942",
+"year": "2023",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-ec5b10a942",
+"year": "2022",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-ec5b10a942",
+"year": "2019",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-ec5b10a942",
+"year": "2019",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-ec5b10a942",
+"year": "2019",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-ec5b10a942",
+"year": "2019",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-ec5b10a942",
+"year": "2019",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-ec5b10a942",
+"year": "2019",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-ec5b10a942",
+"year": "2019",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-ec5b10a942",
+"year": "2019",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-ec5b10a942",
+"year": "2019",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-ec5b10a942",
+"year": "2019",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-ec5b10a942",
+"year": "2019",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-ec5b10a942",
+"year": "2019",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-ec5b10a942",
+"year": "2019",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-ec5b10a942",
+"year": "2019",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-ec5b10a942",
+"year": "2019",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-ec5b10a942",
+"year": "2019",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-ec5b10a942",
+"year": "2018",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-ec5b10a942",
+"year": "2018",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-ec5b10a942",
+"year": "2018",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-786a8c29a6",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "8053"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8053"
+}
+]
+},
+{
+"repo": "repo-ae9ee35680",
+"year": "2024",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "4500"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "4700"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "4500"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "4700"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9101"
+}
+]
+},
+{
+"repo": "repo-5bd783f9ac",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": false,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"curves": "X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+},
+{
+"opts": {
+"curves": "X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "2083"
+}
+],
+"after": [
+{
+"opts": {
+"curves": "X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+},
+{
+"opts": {
+"curves": "X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "2087"
+}
+]
+},
+{
+"repo": "repo-63ecf9a774",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"curves": "X25519MLKEM768:X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "853"
+},
+{
+"opts": {
+"curves": "X25519MLKEM768:X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "853"
+},
+{
+"opts": {
+"curves": "X25519MLKEM768:X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+},
+{
+"opts": {
+"curves": "X25519MLKEM768:X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"curves": "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "853"
+},
+{
+"opts": {
+"curves": "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "853"
+},
+{
+"opts": {
+"curves": "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+},
+{
+"opts": {
+"curves": "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-63ecf9a774",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [
+"OpenSSL P-256 share, hybrid by retry",
+"OpenSSL classical-first",
+"OpenSSL retry (X25519 share only)"
+],
+"text": false,
+"static": [
+"OpenSSL P-256 share, hybrid by retry",
+"OpenSSL classical-first",
+"OpenSSL retry (X25519 share only)"
+],
+"before": [
+{
+"opts": {},
+"port": "853"
+},
+{
+"opts": {},
+"port": "853"
+},
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"curves": "X25519MLKEM768:X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "853"
+},
+{
+"opts": {
+"curves": "X25519MLKEM768:X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "853"
+},
+{
+"opts": {
+"curves": "X25519MLKEM768:X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+},
+{
+"opts": {
+"curves": "X25519MLKEM768:X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-63ecf9a774",
+"year": "2019",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "853"
+},
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "853"
+},
+{
+"opts": {},
+"port": "853"
+},
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-63ecf9a774",
+"year": "2018",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "853"
+},
+{
+"opts": {},
+"port": "453"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "853"
+},
+{
+"opts": {},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-11f54e0ac0",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "8443"
+}
+]
+},
+{
+"repo": "repo-ce6cdda16b",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [
+"OpenSSL P-256 share, hybrid by retry",
+"OpenSSL classical-first",
+"OpenSSL retry (X25519 share only)"
+],
+"text": false,
+"static": [
+"OpenSSL P-256 share, hybrid by retry",
+"OpenSSL classical-first",
+"OpenSSL retry (X25519 share only)"
+],
+"before": [
+{
+"opts": {
+"no-tlsv12": true,
+"prefer-client-ciphers": true
+},
+"port": "other"
+},
+{
+"opts": {
+"no-tlsv12": true,
+"prefer-client-ciphers": true
+},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {
+"curves": "X25519MLKEM768:X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "other"
+},
+{
+"opts": {
+"curves": "X25519MLKEM768:X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-ce6cdda16b",
+"year": "2022",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {
+"no-tlsv12": true,
+"prefer-client-ciphers": true
+},
+"port": "other"
+},
+{
+"opts": {
+"no-tlsv12": true,
+"prefer-client-ciphers": true
+},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-c46a74adb6",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [
+"OpenSSL P-256 share, hybrid by retry",
+"OpenSSL classical-first",
+"OpenSSL retry (X25519 share only)"
+],
+"text": false,
+"static": [
+"OpenSSL P-256 share, hybrid by retry",
+"OpenSSL classical-first",
+"OpenSSL retry (X25519 share only)"
+],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"curves": "X25519MLKEM768:X25519:prime256v1:secp384r1",
+"prefer-client-ciphers": true,
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-71f36c075f",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "8000"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "8000"
+}
+]
+},
+{
+"repo": "repo-9f140d012f",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": false,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8181"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9600"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "18443"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "61613"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "61616"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-max-ver": "TLSv1.3",
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "8181"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.3",
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "9600"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.3",
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "18443"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.3",
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "61613"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.3",
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "61616"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.3",
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "8443"
+}
+]
+},
+{
+"repo": "repo-9f140d012f",
+"year": "2025",
+"since_openssl_3.5": true,
+"had_pq": false,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8181"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9600"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "18443"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "61616"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8181"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9600"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "18443"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "61613"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "61616"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8443"
+}
+]
+},
+{
+"repo": "repo-9f140d012f",
+"year": "2025",
+"since_openssl_3.5": true,
+"had_pq": false,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8181"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9600"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "18443"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8181"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9600"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "18443"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "61616"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8443"
+}
+]
+},
+{
+"repo": "repo-9f140d012f",
+"year": "2025",
+"since_openssl_3.5": true,
+"had_pq": false,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8181"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9600"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "18443"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8443"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9999"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8181"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9600"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "18443"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8443"
+}
+]
+},
+{
+"repo": "repo-9f140d012f",
+"year": "2025",
+"since_openssl_3.5": true,
+"had_pq": false,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "18443"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8443"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9999"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8181"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9600"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "18443"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8443"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9999"
+}
+]
+},
+{
+"repo": "repo-9f140d012f",
+"year": "2025",
+"since_openssl_3.5": true,
+"had_pq": false,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "18443"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "18443"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8443"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9999"
+}
+]
+}
+],
+"haproxy-general": [
+{
+"repo": "repo-b0c2266c47",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "8443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "8443"
+},
+{
+"opts": {},
+"port": "4443"
+}
+]
+},
+{
+"repo": "repo-b0c2266c47",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "8080"
+},
+{
+"opts": {},
+"port": "8443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "8443"
+}
+]
+},
+{
+"repo": "repo-4d11162fad",
+"year": "2018",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [
+"Chromium",
+"Firefox 162",
+"Go 1.27 crypto/tls",
+"Go X25519 family only",
+"Java 25",
+"Java default",
+"Node 22",
+"OpenSSL 3.5 s_client",
+"OpenSSL P-256 share, hybrid by retry",
+"OpenSSL classical-first",
+"OpenSSL hybrid-only",
+"OpenSSL retry (X25519 share only)",
+"Python 3.13 (OpenSSL 3.5)",
+"curl 8.5 (OpenSSL 3.5)",
+"rustls (default provider)"
+],
+"text": false,
+"static": [
+"Chromium",
+"Firefox 162",
+"Go 1.27 crypto/tls",
+"Go X25519 family only",
+"Java 25",
+"Java default",
+"Node 22",
+"OpenSSL 3.5 s_client",
+"OpenSSL P-256 share, hybrid by retry",
+"OpenSSL classical-first",
+"OpenSSL hybrid-only",
+"OpenSSL retry (X25519 share only)",
+"Python 3.13 (OpenSSL 3.5)",
+"curl 8.5 (OpenSSL 3.5)",
+"rustls (default provider)"
+],
+"before": [
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-8410cb6de5",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-77a6b7ad44",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8443"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8543"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9743"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8443"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8543"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9743"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9843"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9853"
+}
+]
+},
+{
+"repo": "repo-77a6b7ad44",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8443"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8543"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8443"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8543"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9743"
+}
+]
+},
+{
+"repo": "repo-77a6b7ad44",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8443"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8543"
+}
+]
+},
+{
+"repo": "repo-617de96bea",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"prefer-client-ciphers": true
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-f392561593",
+"year": "2024",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "18800"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "18800"
+}
+]
+},
+{
+"repo": "repo-f392561593",
+"year": "2023",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "18800"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "18800"
+}
+]
+},
+{
+"repo": "repo-e2d6521873",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "443"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-e2d6521873",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "443"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-e2d6521873",
+"year": "2025",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-e2d6521873",
+"year": "2025",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-8361b8342f",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "7000"
+},
+{
+"opts": {},
+"port": "5000"
+},
+{
+"opts": {},
+"port": "5001"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "7000"
+}
+]
+},
+{
+"repo": "repo-b7f9b6dd49",
+"year": "2025",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-f017d0c3cb",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "8443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "8443"
+},
+{
+"opts": {},
+"port": "8444"
+}
+]
+},
+{
+"repo": "repo-476c85cfb6",
+"year": "2025",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "8080"
+}
+]
+},
+{
+"repo": "repo-71f085951d",
+"year": "2014",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "10001"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-7e084a788a",
+"year": "2015",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "8883"
+}
+]
+},
+{
+"repo": "repo-7e084a788a",
+"year": "2023",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-10315141de",
+"year": "2019",
+"since_openssl_3.5": false,
+"had_pq": false,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "3001"
+},
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-bdbe77c1ec",
+"year": "2025",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "444"
+},
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "8448"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "444"
+},
+{
+"opts": {},
+"port": "444"
+},
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "8448"
+},
+{
+"opts": {},
+"port": "8448"
+}
+]
+},
+{
+"repo": "repo-bdbe77c1ec",
+"year": "2025",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "444"
+},
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "444"
+},
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "8448"
+}
+]
+},
+{
+"repo": "repo-bdbe77c1ec",
+"year": "2025",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "444"
+},
+{
+"opts": {},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-db50d97bce",
+"year": "2020",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "18443"
+},
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "8040"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "18443"
+},
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "8040"
+},
+{
+"opts": {},
+"port": "13000"
+}
+]
+},
+{
+"repo": "repo-db50d97bce",
+"year": "2020",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "18443"
+},
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "84040"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "18443"
+},
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "8040"
+}
+]
+},
+{
+"repo": "repo-db50d97bce",
+"year": "2020",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "18443"
+},
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "18443"
+},
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "84040"
+}
+]
+},
+{
+"repo": "repo-ceb69f4de6",
+"year": "2019",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-d3a28892c4",
+"year": "2025",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-9f8c6aa152",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8404"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9999"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "8404"
+}
+]
+},
+{
+"repo": "repo-98458480cd",
+"year": "2024",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.1"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-6cae923d67",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "6380"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "6380"
+}
+]
+},
+{
+"repo": "repo-7e136d6056",
+"year": "2022",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"no-tlsv12": true,
+"prefer-client-ciphers": true
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-a16756443d",
+"year": "2024",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "444"
+},
+{
+"opts": {},
+"port": "3129"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "1936"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "3129"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "444"
+}
+]
+},
+{
+"repo": "repo-a16756443d",
+"year": "2021",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "444"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "444"
+},
+{
+"opts": {},
+"port": "3129"
+}
+]
+},
+{
+"repo": "repo-63c209e474",
+"year": "2023",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "8443"
+}
+]
+},
+{
+"repo": "repo-3513b8ad2e",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "8443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "8443"
+},
+{
+"opts": {},
+"port": "8446"
+},
+{
+"opts": {},
+"port": "8447"
+}
+]
+},
+{
+"repo": "repo-781f0089f6",
+"year": "2017",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "15672"
+},
+{
+"opts": {},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-5ad812cda7",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "10993"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "10995"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "10993"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "10995"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "10465"
+}
+]
+},
+{
+"repo": "repo-3fdc056147",
+"year": "2024",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "8100"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "10000"
+},
+{
+"opts": {},
+"port": "8100"
+}
+]
+},
+{
+"repo": "repo-3fdc056147",
+"year": "2024",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "10000"
+},
+{
+"opts": {},
+"port": "8100"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "8100"
+}
+]
+},
+{
+"repo": "repo-1c5dcb8ed1",
+"year": "2023",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-74b584fea7",
+"year": "2025",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [
+"Chromium",
+"Firefox 162",
+"Go 1.27 crypto/tls",
+"Go X25519 family only",
+"Java 25",
+"Java default",
+"Node 22",
+"OpenSSL 3.5 s_client",
+"OpenSSL P-256 share, hybrid by retry",
+"OpenSSL classical-first",
+"OpenSSL hybrid-only",
+"OpenSSL retry (X25519 share only)",
+"Python 3.13 (OpenSSL 3.5)",
+"curl 8.5 (OpenSSL 3.5)",
+"rustls (default provider)"
+],
+"text": false,
+"static": [
+"Chromium",
+"Firefox 162",
+"Go 1.27 crypto/tls",
+"Go X25519 family only",
+"Java 25",
+"Java default",
+"Node 22",
+"OpenSSL 3.5 s_client",
+"OpenSSL P-256 share, hybrid by retry",
+"OpenSSL classical-first",
+"OpenSSL hybrid-only",
+"OpenSSL retry (X25519 share only)",
+"Python 3.13 (OpenSSL 3.5)",
+"curl 8.5 (OpenSSL 3.5)",
+"rustls (default provider)"
+],
+"before": [
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {
+"no-tlsv13": true
+},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-9e7cd0273f",
+"year": "2025",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-070bce6a77",
+"year": "2025",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "1443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "1443"
+},
+{
+"opts": {},
+"port": "1444"
+}
+]
+},
+{
+"repo": "repo-8091ac32b8",
+"year": "2022",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "1936"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "1936"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-6bbeddf047",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "444"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-6bbeddf047",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "444"
+}
+]
+},
+{
+"repo": "repo-4c03c61333",
+"year": "2018",
+"since_openssl_3.5": false,
+"had_pq": false,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-max-ver": "TLSv1.2",
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-ff0556812b",
+"year": "2021",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"prefer-client-ciphers": true
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-10233a376b",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "443"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.2"
+},
+"port": "9982"
+}
+]
+},
+{
+"repo": "repo-5103d30f85",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "8443"
+},
+{
+"opts": {},
+"port": "2087"
+},
+{
+"opts": {},
+"port": "2096"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "8443"
+},
+{
+"opts": {},
+"port": "2087"
+},
+{
+"opts": {},
+"port": "2096"
+},
+{
+"opts": {},
+"port": "2443"
+}
+]
+},
+{
+"repo": "repo-509f48d293",
+"year": "2017",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "other"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "other"
+},
+{
+"opts": {},
+"port": "other"
+}
+]
+},
+{
+"repo": "repo-3fd84438a9",
+"year": "2024",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "55100"
+}
+]
+},
+{
+"repo": "repo-08765961f7",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "443"
+},
+{
+"opts": {
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "9443"
+}
+],
+"after": [
+{
+"opts": {
+"ssl-min-ver": "TLSv1.3"
+},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-37b19bbff4",
+"year": "2017",
+"since_openssl_3.5": false,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "443"
+},
+{
+"opts": {},
+"port": "8443"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "443"
+}
+]
+},
+{
+"repo": "repo-71ec19662d",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "8883"
+},
+{
+"opts": {},
+"port": "18883"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "8883"
+}
+]
+},
+{
+"repo": "repo-71ec19662d",
+"year": "2026",
+"since_openssl_3.5": true,
+"had_pq": true,
+"lost": [],
+"text": false,
+"static": [],
+"before": [
+{
+"opts": {},
+"port": "8883"
+}
+],
+"after": [
+{
+"opts": {},
+"port": "8883"
+},
+{
+"opts": {},
+"port": "18883"
+}
+]
+}
+]
+}

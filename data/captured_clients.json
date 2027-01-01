@@ -1,0 +1,272 @@
+{
+ "OpenSSL 3.5 s_client": {
+  "shares": [
+   "X25519MLKEM768",
+   "X25519"
+  ],
+  "groups": [
+   "X25519MLKEM768",
+   "X25519",
+   "P-256",
+   "X448",
+   "P-384",
+   "P-521",
+   "ffdhe2048",
+   "ffdhe3072"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "OpenSSL 3.0 s_client": {
+  "shares": [
+   "X25519"
+  ],
+  "groups": [
+   "X25519",
+   "P-256",
+   "X448",
+   "P-521",
+   "P-384",
+   "ffdhe2048",
+   "ffdhe3072",
+   "0x102",
+   "0x103",
+   "0x104"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "curl 8.5 (OpenSSL 3.5)": {
+  "shares": [
+   "X25519MLKEM768",
+   "P-256"
+  ],
+  "groups": [
+   "X25519MLKEM768",
+   "P-256",
+   "P384MLKEM1024",
+   "P-521",
+   "P-384",
+   "ffdhe2048",
+   "ffdhe3072",
+   "0x102",
+   "0x103",
+   "0x104",
+   "X25519"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Python 3.13 (OpenSSL 3.5)": {
+  "shares": [
+   "X25519MLKEM768",
+   "X25519"
+  ],
+  "groups": [
+   "X25519MLKEM768",
+   "X25519",
+   "P-256",
+   "X448",
+   "P-384",
+   "P-521",
+   "ffdhe2048",
+   "ffdhe3072"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Node 22": {
+  "shares": [
+   "X25519MLKEM768",
+   "X25519"
+  ],
+  "groups": [
+   "X25519MLKEM768",
+   "X25519",
+   "P-256",
+   "X448",
+   "P-384",
+   "P-521",
+   "ffdhe2048",
+   "ffdhe3072"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Go 1.27 crypto/tls": {
+  "shares": [
+   "X25519MLKEM768",
+   "P-384"
+  ],
+  "groups": [
+   "X25519MLKEM768",
+   "P256MLKEM768",
+   "P384MLKEM1024",
+   "P-384",
+   "P-521",
+   "X25519",
+   "P-256"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Go 1.27 tlsmlkem=0": {
+  "shares": [
+   "P-384"
+  ],
+  "groups": [
+   "P-384",
+   "P-521",
+   "X25519",
+   "P-256"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Java default": {
+  "shares": [
+   "X25519MLKEM768",
+   "X25519"
+  ],
+  "groups": [
+   "X25519MLKEM768",
+   "X25519",
+   "P-256",
+   "P-384",
+   "P-521",
+   "X448",
+   "ffdhe2048",
+   "ffdhe3072",
+   "0x102",
+   "0x103",
+   "0x104"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Chromium": {
+  "shares": [
+   "X25519MLKEM768",
+   "X25519"
+  ],
+  "groups": [
+   "X25519MLKEM768",
+   "X25519",
+   "P-256",
+   "P-384"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Java 17": {
+  "shares": [
+   "X25519",
+   "P-256"
+  ],
+  "groups": [
+   "X25519",
+   "P-256",
+   "P-384",
+   "P-521",
+   "X448",
+   "ffdhe2048",
+   "ffdhe3072",
+   "0x102",
+   "0x103",
+   "0x104"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Java 21": {
+  "shares": [
+   "X25519",
+   "P-256"
+  ],
+  "groups": [
+   "X25519",
+   "P-256",
+   "P-384",
+   "P-521",
+   "X448",
+   "ffdhe2048",
+   "ffdhe3072",
+   "0x102",
+   "0x103",
+   "0x104"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Java 25": {
+  "shares": [
+   "X25519MLKEM768",
+   "X25519"
+  ],
+  "groups": [
+   "X25519MLKEM768",
+   "X25519",
+   "P-256",
+   "P-384",
+   "P-521",
+   "X448",
+   "ffdhe2048",
+   "ffdhe3072",
+   "0x102",
+   "0x103",
+   "0x104"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "GnuTLS 3.8.3": {
+  "shares": [
+   "P-256",
+   "X25519"
+  ],
+  "groups": [
+   "P-256",
+   "P-384",
+   "P-521",
+   "X25519",
+   "X448",
+   "ffdhe2048",
+   "ffdhe3072",
+   "0x102",
+   "0x103",
+   "0x104"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "rustls (default provider)": {
+  "shares": [
+   "X25519MLKEM768",
+   "P-384"
+  ],
+  "groups": [
+   "X25519MLKEM768",
+   "P-384",
+   "X25519",
+   "P-256"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Firefox 162": {
+  "shares": [
+   "X25519MLKEM768",
+   "X25519",
+   "P-256"
+  ],
+  "groups": [
+   "X25519MLKEM768",
+   "X25519",
+   "P-256",
+   "P-384",
+   "P-521"
+  ],
+  "tls13": true,
+  "tls12": true
+ }
+}

@@ -1,0 +1,12 @@
+# Example: fail a pull request that costs clients post-quantum key exchange. Adjust --path.
+name: post-quantum downgrade check
+on: { pull_request: { paths: ["**/*.conf"] } }
+permissions: { contents: read }
+jobs:
+  qryptex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: pip install crossplane
+      - run: python -m qryptex git "origin/${{ github.base_ref }}" HEAD --path nginx.conf --static --clients all

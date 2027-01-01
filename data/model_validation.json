@@ -1,0 +1,13 @@
+{
+ "configs": 1000,
+ "clients": 22,
+ "probes": 22000,
+ "mismatches": 0,
+ "hrr_cases": 5807,
+ "outcomes": {
+  "pq": 7044,
+  "classical": 14833,
+  "fail": 123
+ },
+ "wall_s": 13.38
+}

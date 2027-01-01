@@ -1,0 +1,670 @@
+{
+ "haproxy-group": {
+  "repos_read": 1099,
+  "status": {
+   "ok": 1099
+  },
+  "not_edits": {
+   "created/deleted": 1601,
+   "parse": 1252,
+   "TLS view unchanged": 1207,
+   "template": 695,
+   "no TLS server on one side": 783,
+   "conditional": 46,
+   "crt-list": 209
+  },
+  "distinct_edits": 98,
+  "views": 114,
+  "views_accepted": 110,
+  "replayed": 86,
+  "repos_with_edits": 37,
+  "static_pairs": 4994,
+  "static_pq_disagreements": 0,
+  "all/default": {
+   "edits": 86,
+   "had_pq": 71,
+   "losses": 4,
+   "lost_by_some_not_all_default": 0,
+   "checks": {
+    "text search": {
+     "missed": 4,
+     "false_alarms": 0
+    },
+    "every change": {
+     "missed": 0,
+     "false_alarms": 82
+    },
+    "static": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "12-client set": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only OpenSSL 3.5 s_client": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only curl 8.5 (OpenSSL 3.5)": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Python 3.13 (OpenSSL 3.5)": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Node 22": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Go 1.27 crypto/tls": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Java default": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Chromium": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Java 25": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only rustls (default provider)": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Firefox 162": {
+     "missed": 0,
+     "false_alarms": 0
+    }
+   }
+  },
+  "all/everyone": {
+   "edits": 86,
+   "had_pq": 71,
+   "losses": 8,
+   "lost_by_some_not_all_default": 0,
+   "checks": {
+    "text search": {
+     "missed": 8,
+     "false_alarms": 0
+    },
+    "every change": {
+     "missed": 0,
+     "false_alarms": 78
+    },
+    "static": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "12-client set": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only OpenSSL 3.5 s_client": {
+     "missed": 4,
+     "false_alarms": 0
+    },
+    "only curl 8.5 (OpenSSL 3.5)": {
+     "missed": 4,
+     "false_alarms": 0
+    },
+    "only Python 3.13 (OpenSSL 3.5)": {
+     "missed": 4,
+     "false_alarms": 0
+    },
+    "only Node 22": {
+     "missed": 4,
+     "false_alarms": 0
+    },
+    "only Go 1.27 crypto/tls": {
+     "missed": 4,
+     "false_alarms": 0
+    },
+    "only Java default": {
+     "missed": 4,
+     "false_alarms": 0
+    },
+    "only Chromium": {
+     "missed": 4,
+     "false_alarms": 0
+    },
+    "only Java 25": {
+     "missed": 4,
+     "false_alarms": 0
+    },
+    "only rustls (default provider)": {
+     "missed": 4,
+     "false_alarms": 0
+    },
+    "only Firefox 162": {
+     "missed": 4,
+     "false_alarms": 0
+    },
+    "only OpenSSL retry (X25519 share only)": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only OpenSSL classical-first": {
+     "missed": 1,
+     "false_alarms": 0
+    },
+    "only OpenSSL hybrid-only": {
+     "missed": 4,
+     "false_alarms": 0
+    },
+    "only OpenSSL P-256 share, hybrid by retry": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Go CNSA (P-384 hybrid)": {
+     "missed": 8,
+     "false_alarms": 0
+    },
+    "only Go FIPS (P-256 hybrid)": {
+     "missed": 8,
+     "false_alarms": 0
+    },
+    "only Go X25519 family only": {
+     "missed": 4,
+     "false_alarms": 0
+    }
+   }
+  },
+  "since_openssl_3.5/default": {
+   "edits": 37,
+   "had_pq": 23,
+   "losses": 2,
+   "lost_by_some_not_all_default": 0,
+   "checks": {
+    "text search": {
+     "missed": 2,
+     "false_alarms": 0
+    },
+    "every change": {
+     "missed": 0,
+     "false_alarms": 35
+    },
+    "static": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "12-client set": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only OpenSSL 3.5 s_client": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only curl 8.5 (OpenSSL 3.5)": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Python 3.13 (OpenSSL 3.5)": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Node 22": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Go 1.27 crypto/tls": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Java default": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Chromium": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Java 25": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only rustls (default provider)": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Firefox 162": {
+     "missed": 0,
+     "false_alarms": 0
+    }
+   }
+  },
+  "since_openssl_3.5/everyone": {
+   "edits": 37,
+   "had_pq": 23,
+   "losses": 6,
+   "lost_by_some_not_all_default": 0,
+   "checks": {
+    "text search": {
+     "missed": 6,
+     "false_alarms": 0
+    },
+    "every change": {
+     "missed": 0,
+     "false_alarms": 31
+    },
+    "static": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "12-client set": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only OpenSSL 3.5 s_client": {
+     "missed": 4,
+     "false_alarms": 0
+    },
+    "only curl 8.5 (OpenSSL 3.5)": {
+     "missed": 4,
+     "false_alarms": 0
+    },
+    "only Python 3.13 (OpenSSL 3.5)": {
+     "missed": 4,
+     "false_alarms": 0
+    },
+    "only Node 22": {
+     "missed": 4,
+     "false_alarms": 0
+    },
+    "only Go 1.27 crypto/tls": {
+     "missed": 4,
+     "false_alarms": 0
+    },
+    "only Java default": {
+     "missed": 4,
+     "false_alarms": 0
+    },
+    "only Chromium": {
+     "missed": 4,
+     "false_alarms": 0
+    },
+    "only Java 25": {
+     "missed": 4,
+     "false_alarms": 0
+    },
+    "only rustls (default provider)": {
+     "missed": 4,
+     "false_alarms": 0
+    },
+    "only Firefox 162": {
+     "missed": 4,
+     "false_alarms": 0
+    },
+    "only OpenSSL retry (X25519 share only)": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only OpenSSL classical-first": {
+     "missed": 1,
+     "false_alarms": 0
+    },
+    "only OpenSSL hybrid-only": {
+     "missed": 4,
+     "false_alarms": 0
+    },
+    "only OpenSSL P-256 share, hybrid by retry": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Go CNSA (P-384 hybrid)": {
+     "missed": 6,
+     "false_alarms": 0
+    },
+    "only Go FIPS (P-256 hybrid)": {
+     "missed": 6,
+     "false_alarms": 0
+    },
+    "only Go X25519 family only": {
+     "missed": 4,
+     "false_alarms": 0
+    }
+   }
+  }
+ },
+ "haproxy-general": {
+  "repos_read": 1518,
+  "status": {
+   "ok": 1518
+  },
+  "not_edits": {
+   "created/deleted": 1826,
+   "TLS view unchanged": 1157,
+   "template": 1585,
+   "no TLS server on one side": 719,
+   "crt-list": 66,
+   "conditional": 15,
+   "parse": 6
+  },
+  "distinct_edits": 71,
+  "views": 77,
+  "views_accepted": 77,
+  "replayed": 59,
+  "repos_with_edits": 43,
+  "static_pairs": 3190,
+  "static_pq_disagreements": 0,
+  "all/default": {
+   "edits": 59,
+   "had_pq": 57,
+   "losses": 2,
+   "lost_by_some_not_all_default": 0,
+   "checks": {
+    "text search": {
+     "missed": 2,
+     "false_alarms": 0
+    },
+    "every change": {
+     "missed": 0,
+     "false_alarms": 57
+    },
+    "static": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "12-client set": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only OpenSSL 3.5 s_client": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only curl 8.5 (OpenSSL 3.5)": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Python 3.13 (OpenSSL 3.5)": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Node 22": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Go 1.27 crypto/tls": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Java default": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Chromium": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Java 25": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only rustls (default provider)": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Firefox 162": {
+     "missed": 0,
+     "false_alarms": 0
+    }
+   }
+  },
+  "all/everyone": {
+   "edits": 59,
+   "had_pq": 57,
+   "losses": 2,
+   "lost_by_some_not_all_default": 0,
+   "checks": {
+    "text search": {
+     "missed": 2,
+     "false_alarms": 0
+    },
+    "every change": {
+     "missed": 0,
+     "false_alarms": 57
+    },
+    "static": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "12-client set": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only OpenSSL 3.5 s_client": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only curl 8.5 (OpenSSL 3.5)": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Python 3.13 (OpenSSL 3.5)": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Node 22": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Go 1.27 crypto/tls": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Java default": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Chromium": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Java 25": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only rustls (default provider)": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Firefox 162": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only OpenSSL retry (X25519 share only)": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only OpenSSL classical-first": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only OpenSSL hybrid-only": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only OpenSSL P-256 share, hybrid by retry": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Go CNSA (P-384 hybrid)": {
+     "missed": 2,
+     "false_alarms": 0
+    },
+    "only Go FIPS (P-256 hybrid)": {
+     "missed": 2,
+     "false_alarms": 0
+    },
+    "only Go X25519 family only": {
+     "missed": 0,
+     "false_alarms": 0
+    }
+   }
+  },
+  "since_openssl_3.5/default": {
+   "edits": 32,
+   "had_pq": 32,
+   "losses": 1,
+   "lost_by_some_not_all_default": 0,
+   "checks": {
+    "text search": {
+     "missed": 1,
+     "false_alarms": 0
+    },
+    "every change": {
+     "missed": 0,
+     "false_alarms": 31
+    },
+    "static": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "12-client set": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only OpenSSL 3.5 s_client": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only curl 8.5 (OpenSSL 3.5)": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Python 3.13 (OpenSSL 3.5)": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Node 22": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Go 1.27 crypto/tls": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Java default": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Chromium": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Java 25": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only rustls (default provider)": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Firefox 162": {
+     "missed": 0,
+     "false_alarms": 0
+    }
+   }
+  },
+  "since_openssl_3.5/everyone": {
+   "edits": 32,
+   "had_pq": 32,
+   "losses": 1,
+   "lost_by_some_not_all_default": 0,
+   "checks": {
+    "text search": {
+     "missed": 1,
+     "false_alarms": 0
+    },
+    "every change": {
+     "missed": 0,
+     "false_alarms": 31
+    },
+    "static": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "12-client set": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only OpenSSL 3.5 s_client": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only curl 8.5 (OpenSSL 3.5)": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Python 3.13 (OpenSSL 3.5)": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Node 22": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Go 1.27 crypto/tls": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Java default": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Chromium": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Java 25": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only rustls (default provider)": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Firefox 162": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only OpenSSL retry (X25519 share only)": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only OpenSSL classical-first": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only OpenSSL hybrid-only": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only OpenSSL P-256 share, hybrid by retry": {
+     "missed": 0,
+     "false_alarms": 0
+    },
+    "only Go CNSA (P-384 hybrid)": {
+     "missed": 1,
+     "false_alarms": 0
+    },
+    "only Go FIPS (P-256 hybrid)": {
+     "missed": 1,
+     "false_alarms": 0
+    },
+    "only Go X25519 family only": {
+     "missed": 0,
+     "false_alarms": 0
+    }
+   }
+  }
+ }
+}

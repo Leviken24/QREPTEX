@@ -1,0 +1,42 @@
+{
+ "all": {
+  "classical-only group list written over a default that had PQ": {
+   "edits": 92,
+   "hits_default_clients": 92
+  },
+  "hybrid named, but in a flat ':' list": {
+   "edits": 50,
+   "hits_default_clients": 3
+  },
+  "TLS 1.3 switched off": {
+   "edits": 19,
+   "hits_default_clients": 19
+  },
+  "other (listener or server layout)": {
+   "edits": 1,
+   "hits_default_clients": 1
+  },
+  "hybrid group removed": {
+   "edits": 1,
+   "hits_default_clients": 1
+  }
+ },
+ "since_openssl_3.5": {
+  "classical-only group list written over a default that had PQ": {
+   "edits": 57,
+   "hits_default_clients": 57
+  },
+  "hybrid named, but in a flat ':' list": {
+   "edits": 50,
+   "hits_default_clients": 3
+  },
+  "TLS 1.3 switched off": {
+   "edits": 1,
+   "hits_default_clients": 1
+  },
+  "hybrid group removed": {
+   "edits": 1,
+   "hits_default_clients": 1
+  }
+ }
+}

@@ -1,0 +1,462 @@
+[
+ {
+  "universe": "one hybrid",
+  "population": "default clients",
+  "edits": "any edit",
+  "configs": 1264,
+  "clients": 15,
+  "behaviour_classes": [
+   [
+    "OpenSSL 3.5 s_client",
+    "Python 3.13 (OpenSSL 3.5)",
+    "Node 22",
+    "Java default",
+    "Chromium",
+    "Java 25"
+   ],
+   [
+    "curl 8.5 (OpenSSL 3.5)"
+   ],
+   [
+    "Go 1.27 crypto/tls",
+    "rustls (default provider)"
+   ],
+   [
+    "Firefox 162"
+   ]
+  ],
+  "never_pq": [
+   "OpenSSL 3.0 s_client",
+   "Go 1.27 tlsmlkem=0",
+   "Java 17",
+   "Java 21",
+   "GnuTLS 3.8.3"
+  ],
+  "distinct_vectors": 8,
+  "minimum_size": 3,
+  "solutions": 12,
+  "example": [
+   "OpenSSL 3.5 s_client",
+   "curl 8.5 (OpenSSL 3.5)",
+   "Go 1.27 crypto/tls"
+  ],
+  "single_client_sound": []
+ },
+ {
+  "universe": "one hybrid",
+  "population": "default clients",
+  "edits": "single atomic edit",
+  "configs": 1264,
+  "clients": 15,
+  "behaviour_classes": [
+   [
+    "OpenSSL 3.5 s_client",
+    "Python 3.13 (OpenSSL 3.5)",
+    "Node 22",
+    "Java default",
+    "Chromium",
+    "Java 25"
+   ],
+   [
+    "curl 8.5 (OpenSSL 3.5)"
+   ],
+   [
+    "Go 1.27 crypto/tls",
+    "rustls (default provider)"
+   ],
+   [
+    "Firefox 162"
+   ]
+  ],
+  "never_pq": [
+   "OpenSSL 3.0 s_client",
+   "Go 1.27 tlsmlkem=0",
+   "Java 17",
+   "Java 21",
+   "GnuTLS 3.8.3"
+  ],
+  "distinct_vectors": 8,
+  "minimum_size": 3,
+  "solutions": 12,
+  "example": [
+   "OpenSSL 3.5 s_client",
+   "curl 8.5 (OpenSSL 3.5)",
+   "Go 1.27 crypto/tls"
+  ],
+  "single_client_sound": []
+ },
+ {
+  "universe": "one hybrid",
+  "population": "default + configured",
+  "edits": "any edit",
+  "configs": 1264,
+  "clients": 22,
+  "behaviour_classes": [
+   [
+    "OpenSSL 3.5 s_client",
+    "Python 3.13 (OpenSSL 3.5)",
+    "Node 22",
+    "Java default",
+    "Chromium",
+    "Java 25"
+   ],
+   [
+    "curl 8.5 (OpenSSL 3.5)"
+   ],
+   [
+    "Go 1.27 crypto/tls",
+    "rustls (default provider)"
+   ],
+   [
+    "Firefox 162"
+   ],
+   [
+    "OpenSSL retry (X25519 share only)"
+   ],
+   [
+    "OpenSSL classical-first"
+   ],
+   [
+    "OpenSSL hybrid-only"
+   ],
+   [
+    "OpenSSL P-256 share, hybrid by retry"
+   ],
+   [
+    "Go X25519 family only"
+   ]
+  ],
+  "never_pq": [
+   "OpenSSL 3.0 s_client",
+   "Go 1.27 tlsmlkem=0",
+   "Java 17",
+   "Java 21",
+   "GnuTLS 3.8.3",
+   "Go CNSA (P-384 hybrid)",
+   "Go FIPS (P-256 hybrid)"
+  ],
+  "distinct_vectors": 23,
+  "minimum_size": 8,
+  "solutions": 12,
+  "example": [
+   "OpenSSL 3.5 s_client",
+   "curl 8.5 (OpenSSL 3.5)",
+   "Go 1.27 crypto/tls",
+   "OpenSSL retry (X25519 share only)",
+   "OpenSSL classical-first",
+   "OpenSSL hybrid-only",
+   "OpenSSL P-256 share, hybrid by retry",
+   "Go X25519 family only"
+  ],
+  "single_client_sound": []
+ },
+ {
+  "universe": "one hybrid",
+  "population": "default + configured",
+  "edits": "single atomic edit",
+  "configs": 1264,
+  "clients": 22,
+  "behaviour_classes": [
+   [
+    "OpenSSL 3.5 s_client",
+    "Python 3.13 (OpenSSL 3.5)",
+    "Node 22",
+    "Java default",
+    "Chromium",
+    "Java 25"
+   ],
+   [
+    "curl 8.5 (OpenSSL 3.5)"
+   ],
+   [
+    "Go 1.27 crypto/tls",
+    "rustls (default provider)"
+   ],
+   [
+    "Firefox 162"
+   ],
+   [
+    "OpenSSL retry (X25519 share only)"
+   ],
+   [
+    "OpenSSL classical-first"
+   ],
+   [
+    "OpenSSL hybrid-only"
+   ],
+   [
+    "OpenSSL P-256 share, hybrid by retry"
+   ],
+   [
+    "Go X25519 family only"
+   ]
+  ],
+  "never_pq": [
+   "OpenSSL 3.0 s_client",
+   "Go 1.27 tlsmlkem=0",
+   "Java 17",
+   "Java 21",
+   "GnuTLS 3.8.3",
+   "Go CNSA (P-384 hybrid)",
+   "Go FIPS (P-256 hybrid)"
+  ],
+  "distinct_vectors": 23,
+  "minimum_size": 8,
+  "solutions": 12,
+  "example": [
+   "OpenSSL 3.5 s_client",
+   "curl 8.5 (OpenSSL 3.5)",
+   "Go 1.27 crypto/tls",
+   "OpenSSL retry (X25519 share only)",
+   "OpenSSL classical-first",
+   "OpenSSL hybrid-only",
+   "OpenSSL P-256 share, hybrid by retry",
+   "Go X25519 family only"
+  ],
+  "single_client_sound": []
+ },
+ {
+  "universe": "three hybrids",
+  "population": "default clients",
+  "edits": "any edit",
+  "configs": 151944,
+  "clients": 15,
+  "behaviour_classes": [
+   [
+    "OpenSSL 3.5 s_client",
+    "Python 3.13 (OpenSSL 3.5)",
+    "Node 22",
+    "Java default",
+    "Chromium",
+    "Java 25"
+   ],
+   [
+    "curl 8.5 (OpenSSL 3.5)"
+   ],
+   [
+    "Go 1.27 crypto/tls"
+   ],
+   [
+    "rustls (default provider)"
+   ],
+   [
+    "Firefox 162"
+   ]
+  ],
+  "never_pq": [
+   "OpenSSL 3.0 s_client",
+   "Go 1.27 tlsmlkem=0",
+   "Java 17",
+   "Java 21",
+   "GnuTLS 3.8.3"
+  ],
+  "distinct_vectors": 14,
+  "minimum_size": 5,
+  "solutions": 6,
+  "example": [
+   "OpenSSL 3.5 s_client",
+   "curl 8.5 (OpenSSL 3.5)",
+   "Go 1.27 crypto/tls",
+   "rustls (default provider)",
+   "Firefox 162"
+  ],
+  "single_client_sound": []
+ },
+ {
+  "universe": "three hybrids",
+  "population": "default clients",
+  "edits": "single atomic edit",
+  "configs": 151944,
+  "clients": 15,
+  "behaviour_classes": [
+   [
+    "OpenSSL 3.5 s_client",
+    "Python 3.13 (OpenSSL 3.5)",
+    "Node 22",
+    "Java default",
+    "Chromium",
+    "Java 25"
+   ],
+   [
+    "curl 8.5 (OpenSSL 3.5)"
+   ],
+   [
+    "Go 1.27 crypto/tls"
+   ],
+   [
+    "rustls (default provider)"
+   ],
+   [
+    "Firefox 162"
+   ]
+  ],
+  "never_pq": [
+   "OpenSSL 3.0 s_client",
+   "Go 1.27 tlsmlkem=0",
+   "Java 17",
+   "Java 21",
+   "GnuTLS 3.8.3"
+  ],
+  "distinct_vectors": 14,
+  "minimum_size": 5,
+  "solutions": 6,
+  "example": [
+   "OpenSSL 3.5 s_client",
+   "curl 8.5 (OpenSSL 3.5)",
+   "Go 1.27 crypto/tls",
+   "rustls (default provider)",
+   "Firefox 162"
+  ],
+  "single_client_sound": []
+ },
+ {
+  "universe": "three hybrids",
+  "population": "default + configured",
+  "edits": "any edit",
+  "configs": 151944,
+  "clients": 22,
+  "behaviour_classes": [
+   [
+    "OpenSSL 3.5 s_client",
+    "Python 3.13 (OpenSSL 3.5)",
+    "Node 22",
+    "Java default",
+    "Chromium",
+    "Java 25"
+   ],
+   [
+    "curl 8.5 (OpenSSL 3.5)"
+   ],
+   [
+    "Go 1.27 crypto/tls"
+   ],
+   [
+    "rustls (default provider)"
+   ],
+   [
+    "Firefox 162"
+   ],
+   [
+    "OpenSSL retry (X25519 share only)"
+   ],
+   [
+    "OpenSSL classical-first"
+   ],
+   [
+    "OpenSSL hybrid-only"
+   ],
+   [
+    "OpenSSL P-256 share, hybrid by retry"
+   ],
+   [
+    "Go CNSA (P-384 hybrid)"
+   ],
+   [
+    "Go FIPS (P-256 hybrid)"
+   ],
+   [
+    "Go X25519 family only"
+   ]
+  ],
+  "never_pq": [
+   "OpenSSL 3.0 s_client",
+   "Go 1.27 tlsmlkem=0",
+   "Java 17",
+   "Java 21",
+   "GnuTLS 3.8.3"
+  ],
+  "distinct_vectors": 156,
+  "minimum_size": 12,
+  "solutions": 6,
+  "example": [
+   "OpenSSL 3.5 s_client",
+   "curl 8.5 (OpenSSL 3.5)",
+   "Go 1.27 crypto/tls",
+   "rustls (default provider)",
+   "Firefox 162",
+   "OpenSSL retry (X25519 share only)",
+   "OpenSSL classical-first",
+   "OpenSSL hybrid-only",
+   "OpenSSL P-256 share, hybrid by retry",
+   "Go CNSA (P-384 hybrid)",
+   "Go FIPS (P-256 hybrid)",
+   "Go X25519 family only"
+  ],
+  "single_client_sound": []
+ },
+ {
+  "universe": "three hybrids",
+  "population": "default + configured",
+  "edits": "single atomic edit",
+  "configs": 151944,
+  "clients": 22,
+  "behaviour_classes": [
+   [
+    "OpenSSL 3.5 s_client",
+    "Python 3.13 (OpenSSL 3.5)",
+    "Node 22",
+    "Java default",
+    "Chromium",
+    "Java 25"
+   ],
+   [
+    "curl 8.5 (OpenSSL 3.5)"
+   ],
+   [
+    "Go 1.27 crypto/tls"
+   ],
+   [
+    "rustls (default provider)"
+   ],
+   [
+    "Firefox 162"
+   ],
+   [
+    "OpenSSL retry (X25519 share only)"
+   ],
+   [
+    "OpenSSL classical-first"
+   ],
+   [
+    "OpenSSL hybrid-only"
+   ],
+   [
+    "OpenSSL P-256 share, hybrid by retry"
+   ],
+   [
+    "Go CNSA (P-384 hybrid)"
+   ],
+   [
+    "Go FIPS (P-256 hybrid)"
+   ],
+   [
+    "Go X25519 family only"
+   ]
+  ],
+  "never_pq": [
+   "OpenSSL 3.0 s_client",
+   "Go 1.27 tlsmlkem=0",
+   "Java 17",
+   "Java 21",
+   "GnuTLS 3.8.3"
+  ],
+  "distinct_vectors": 156,
+  "minimum_size": 12,
+  "solutions": 6,
+  "example": [
+   "OpenSSL 3.5 s_client",
+   "curl 8.5 (OpenSSL 3.5)",
+   "Go 1.27 crypto/tls",
+   "rustls (default provider)",
+   "Firefox 162",
+   "OpenSSL retry (X25519 share only)",
+   "OpenSSL classical-first",
+   "OpenSSL hybrid-only",
+   "OpenSSL P-256 share, hybrid by retry",
+   "Go CNSA (P-384 hybrid)",
+   "Go FIPS (P-256 hybrid)",
+   "Go X25519 family only"
+  ],
+  "single_client_sound": []
+ }
+]

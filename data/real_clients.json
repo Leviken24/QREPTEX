@@ -1,0 +1,1136 @@
+[
+{
+"groups": "X25519MLKEM768:X25519:P-256",
+"server_pref": false,
+"client": "OpenSSL 3.5 s_client",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519MLKEM768:X25519:P-256",
+"server_pref": true,
+"client": "OpenSSL 3.5 s_client",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519:X25519MLKEM768",
+"server_pref": false,
+"client": "OpenSSL 3.5 s_client",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519:X25519MLKEM768",
+"server_pref": true,
+"client": "OpenSSL 3.5 s_client",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519/X25519MLKEM768:P-256",
+"server_pref": false,
+"client": "OpenSSL 3.5 s_client",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519/X25519MLKEM768:P-256",
+"server_pref": true,
+"client": "OpenSSL 3.5 s_client",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "P-384:X25519MLKEM768:X25519",
+"server_pref": false,
+"client": "OpenSSL 3.5 s_client",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-384:X25519MLKEM768:X25519",
+"server_pref": true,
+"client": "OpenSSL 3.5 s_client",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-256:X25519MLKEM768",
+"server_pref": false,
+"client": "OpenSSL 3.5 s_client",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-256:X25519MLKEM768",
+"server_pref": true,
+"client": "OpenSSL 3.5 s_client",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-384/X25519MLKEM768:X25519",
+"server_pref": false,
+"client": "OpenSSL 3.5 s_client",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "P-384/X25519MLKEM768:X25519",
+"server_pref": true,
+"client": "OpenSSL 3.5 s_client",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "SecP256r1MLKEM768:X25519:P-384",
+"server_pref": false,
+"client": "OpenSSL 3.5 s_client",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "SecP256r1MLKEM768:X25519:P-384",
+"server_pref": true,
+"client": "OpenSSL 3.5 s_client",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "SecP384r1MLKEM1024:X25519:P-256",
+"server_pref": false,
+"client": "OpenSSL 3.5 s_client",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "SecP384r1MLKEM1024:X25519:P-256",
+"server_pref": true,
+"client": "OpenSSL 3.5 s_client",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519:P-256:P-384",
+"server_pref": false,
+"client": "OpenSSL 3.5 s_client",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519:P-256:P-384",
+"server_pref": true,
+"client": "OpenSSL 3.5 s_client",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519MLKEM768:X25519:P-256",
+"server_pref": false,
+"client": "OpenSSL 3.0 s_client",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519MLKEM768:X25519:P-256",
+"server_pref": true,
+"client": "OpenSSL 3.0 s_client",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519:X25519MLKEM768",
+"server_pref": false,
+"client": "OpenSSL 3.0 s_client",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519:X25519MLKEM768",
+"server_pref": true,
+"client": "OpenSSL 3.0 s_client",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519/X25519MLKEM768:P-256",
+"server_pref": false,
+"client": "OpenSSL 3.0 s_client",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519/X25519MLKEM768:P-256",
+"server_pref": true,
+"client": "OpenSSL 3.0 s_client",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "P-384:X25519MLKEM768:X25519",
+"server_pref": false,
+"client": "OpenSSL 3.0 s_client",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "P-384:X25519MLKEM768:X25519",
+"server_pref": true,
+"client": "OpenSSL 3.0 s_client",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "P-256:X25519MLKEM768",
+"server_pref": false,
+"client": "OpenSSL 3.0 s_client",
+"real": "P-256",
+"model": "P-256"
+},
+{
+"groups": "P-256:X25519MLKEM768",
+"server_pref": true,
+"client": "OpenSSL 3.0 s_client",
+"real": "P-256",
+"model": "P-256"
+},
+{
+"groups": "P-384/X25519MLKEM768:X25519",
+"server_pref": false,
+"client": "OpenSSL 3.0 s_client",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "P-384/X25519MLKEM768:X25519",
+"server_pref": true,
+"client": "OpenSSL 3.0 s_client",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "SecP256r1MLKEM768:X25519:P-384",
+"server_pref": false,
+"client": "OpenSSL 3.0 s_client",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "SecP256r1MLKEM768:X25519:P-384",
+"server_pref": true,
+"client": "OpenSSL 3.0 s_client",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "SecP384r1MLKEM1024:X25519:P-256",
+"server_pref": false,
+"client": "OpenSSL 3.0 s_client",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "SecP384r1MLKEM1024:X25519:P-256",
+"server_pref": true,
+"client": "OpenSSL 3.0 s_client",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519:P-256:P-384",
+"server_pref": false,
+"client": "OpenSSL 3.0 s_client",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519:P-256:P-384",
+"server_pref": true,
+"client": "OpenSSL 3.0 s_client",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519MLKEM768:X25519:P-256",
+"server_pref": false,
+"client": "curl 8.5 (OpenSSL 3.5)",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519MLKEM768:X25519:P-256",
+"server_pref": true,
+"client": "curl 8.5 (OpenSSL 3.5)",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519:X25519MLKEM768",
+"server_pref": false,
+"client": "curl 8.5 (OpenSSL 3.5)",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519:X25519MLKEM768",
+"server_pref": true,
+"client": "curl 8.5 (OpenSSL 3.5)",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519/X25519MLKEM768:P-256",
+"server_pref": false,
+"client": "curl 8.5 (OpenSSL 3.5)",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519/X25519MLKEM768:P-256",
+"server_pref": true,
+"client": "curl 8.5 (OpenSSL 3.5)",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "P-384:X25519MLKEM768:X25519",
+"server_pref": false,
+"client": "curl 8.5 (OpenSSL 3.5)",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-384:X25519MLKEM768:X25519",
+"server_pref": true,
+"client": "curl 8.5 (OpenSSL 3.5)",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-256:X25519MLKEM768",
+"server_pref": false,
+"client": "curl 8.5 (OpenSSL 3.5)",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-256:X25519MLKEM768",
+"server_pref": true,
+"client": "curl 8.5 (OpenSSL 3.5)",
+"real": "P-256",
+"model": "P-256"
+},
+{
+"groups": "P-384/X25519MLKEM768:X25519",
+"server_pref": false,
+"client": "curl 8.5 (OpenSSL 3.5)",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "P-384/X25519MLKEM768:X25519",
+"server_pref": true,
+"client": "curl 8.5 (OpenSSL 3.5)",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "SecP256r1MLKEM768:X25519:P-384",
+"server_pref": false,
+"client": "curl 8.5 (OpenSSL 3.5)",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "SecP256r1MLKEM768:X25519:P-384",
+"server_pref": true,
+"client": "curl 8.5 (OpenSSL 3.5)",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "SecP384r1MLKEM1024:X25519:P-256",
+"server_pref": false,
+"client": "curl 8.5 (OpenSSL 3.5)",
+"real": "P-256",
+"model": "P-256"
+},
+{
+"groups": "SecP384r1MLKEM1024:X25519:P-256",
+"server_pref": true,
+"client": "curl 8.5 (OpenSSL 3.5)",
+"real": "P-256",
+"model": "P-256"
+},
+{
+"groups": "X25519:P-256:P-384",
+"server_pref": false,
+"client": "curl 8.5 (OpenSSL 3.5)",
+"real": "P-256",
+"model": "P-256"
+},
+{
+"groups": "X25519:P-256:P-384",
+"server_pref": true,
+"client": "curl 8.5 (OpenSSL 3.5)",
+"real": "P-256",
+"model": "P-256"
+},
+{
+"groups": "X25519MLKEM768:X25519:P-256",
+"server_pref": false,
+"client": "Go 1.27 crypto/tls",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519MLKEM768:X25519:P-256",
+"server_pref": true,
+"client": "Go 1.27 crypto/tls",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519:X25519MLKEM768",
+"server_pref": false,
+"client": "Go 1.27 crypto/tls",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519:X25519MLKEM768",
+"server_pref": true,
+"client": "Go 1.27 crypto/tls",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519/X25519MLKEM768:P-256",
+"server_pref": false,
+"client": "Go 1.27 crypto/tls",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519/X25519MLKEM768:P-256",
+"server_pref": true,
+"client": "Go 1.27 crypto/tls",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "P-384:X25519MLKEM768:X25519",
+"server_pref": false,
+"client": "Go 1.27 crypto/tls",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-384:X25519MLKEM768:X25519",
+"server_pref": true,
+"client": "Go 1.27 crypto/tls",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "P-256:X25519MLKEM768",
+"server_pref": false,
+"client": "Go 1.27 crypto/tls",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-256:X25519MLKEM768",
+"server_pref": true,
+"client": "Go 1.27 crypto/tls",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-384/X25519MLKEM768:X25519",
+"server_pref": false,
+"client": "Go 1.27 crypto/tls",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "P-384/X25519MLKEM768:X25519",
+"server_pref": true,
+"client": "Go 1.27 crypto/tls",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "SecP256r1MLKEM768:X25519:P-384",
+"server_pref": false,
+"client": "Go 1.27 crypto/tls",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "SecP256r1MLKEM768:X25519:P-384",
+"server_pref": true,
+"client": "Go 1.27 crypto/tls",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "SecP384r1MLKEM1024:X25519:P-256",
+"server_pref": false,
+"client": "Go 1.27 crypto/tls",
+"real": "P384MLKEM1024",
+"model": "P384MLKEM1024"
+},
+{
+"groups": "SecP384r1MLKEM1024:X25519:P-256",
+"server_pref": true,
+"client": "Go 1.27 crypto/tls",
+"real": "P384MLKEM1024",
+"model": "P384MLKEM1024"
+},
+{
+"groups": "X25519:P-256:P-384",
+"server_pref": false,
+"client": "Go 1.27 crypto/tls",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "X25519:P-256:P-384",
+"server_pref": true,
+"client": "Go 1.27 crypto/tls",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "X25519MLKEM768:X25519:P-256",
+"server_pref": false,
+"client": "Node 22",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519MLKEM768:X25519:P-256",
+"server_pref": true,
+"client": "Node 22",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519:X25519MLKEM768",
+"server_pref": false,
+"client": "Node 22",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519:X25519MLKEM768",
+"server_pref": true,
+"client": "Node 22",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519/X25519MLKEM768:P-256",
+"server_pref": false,
+"client": "Node 22",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519/X25519MLKEM768:P-256",
+"server_pref": true,
+"client": "Node 22",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "P-384:X25519MLKEM768:X25519",
+"server_pref": false,
+"client": "Node 22",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-384:X25519MLKEM768:X25519",
+"server_pref": true,
+"client": "Node 22",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-256:X25519MLKEM768",
+"server_pref": false,
+"client": "Node 22",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-256:X25519MLKEM768",
+"server_pref": true,
+"client": "Node 22",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-384/X25519MLKEM768:X25519",
+"server_pref": false,
+"client": "Node 22",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "P-384/X25519MLKEM768:X25519",
+"server_pref": true,
+"client": "Node 22",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "SecP256r1MLKEM768:X25519:P-384",
+"server_pref": false,
+"client": "Node 22",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "SecP256r1MLKEM768:X25519:P-384",
+"server_pref": true,
+"client": "Node 22",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "SecP384r1MLKEM1024:X25519:P-256",
+"server_pref": false,
+"client": "Node 22",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "SecP384r1MLKEM1024:X25519:P-256",
+"server_pref": true,
+"client": "Node 22",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519:P-256:P-384",
+"server_pref": false,
+"client": "Node 22",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519:P-256:P-384",
+"server_pref": true,
+"client": "Node 22",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519MLKEM768:X25519:P-256",
+"server_pref": false,
+"client": "Chromium",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519MLKEM768:X25519:P-256",
+"server_pref": true,
+"client": "Chromium",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519:X25519MLKEM768",
+"server_pref": false,
+"client": "Chromium",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519:X25519MLKEM768",
+"server_pref": true,
+"client": "Chromium",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519/X25519MLKEM768:P-256",
+"server_pref": false,
+"client": "Chromium",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519/X25519MLKEM768:P-256",
+"server_pref": true,
+"client": "Chromium",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "P-384:X25519MLKEM768:X25519",
+"server_pref": false,
+"client": "Chromium",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-384:X25519MLKEM768:X25519",
+"server_pref": true,
+"client": "Chromium",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-256:X25519MLKEM768",
+"server_pref": false,
+"client": "Chromium",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-256:X25519MLKEM768",
+"server_pref": true,
+"client": "Chromium",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-384/X25519MLKEM768:X25519",
+"server_pref": false,
+"client": "Chromium",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "P-384/X25519MLKEM768:X25519",
+"server_pref": true,
+"client": "Chromium",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "SecP256r1MLKEM768:X25519:P-384",
+"server_pref": false,
+"client": "Chromium",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "SecP256r1MLKEM768:X25519:P-384",
+"server_pref": true,
+"client": "Chromium",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "SecP384r1MLKEM1024:X25519:P-256",
+"server_pref": false,
+"client": "Chromium",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "SecP384r1MLKEM1024:X25519:P-256",
+"server_pref": true,
+"client": "Chromium",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519:P-256:P-384",
+"server_pref": false,
+"client": "Chromium",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519:P-256:P-384",
+"server_pref": true,
+"client": "Chromium",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519MLKEM768:X25519:P-256",
+"server_pref": false,
+"client": "rustls (default provider)",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519MLKEM768:X25519:P-256",
+"server_pref": true,
+"client": "rustls (default provider)",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519:X25519MLKEM768",
+"server_pref": false,
+"client": "rustls (default provider)",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519:X25519MLKEM768",
+"server_pref": true,
+"client": "rustls (default provider)",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519/X25519MLKEM768:P-256",
+"server_pref": false,
+"client": "rustls (default provider)",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519/X25519MLKEM768:P-256",
+"server_pref": true,
+"client": "rustls (default provider)",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "P-384:X25519MLKEM768:X25519",
+"server_pref": false,
+"client": "rustls (default provider)",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-384:X25519MLKEM768:X25519",
+"server_pref": true,
+"client": "rustls (default provider)",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "P-256:X25519MLKEM768",
+"server_pref": false,
+"client": "rustls (default provider)",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-256:X25519MLKEM768",
+"server_pref": true,
+"client": "rustls (default provider)",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-384/X25519MLKEM768:X25519",
+"server_pref": false,
+"client": "rustls (default provider)",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "P-384/X25519MLKEM768:X25519",
+"server_pref": true,
+"client": "rustls (default provider)",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "SecP256r1MLKEM768:X25519:P-384",
+"server_pref": false,
+"client": "rustls (default provider)",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "SecP256r1MLKEM768:X25519:P-384",
+"server_pref": true,
+"client": "rustls (default provider)",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "SecP384r1MLKEM1024:X25519:P-256",
+"server_pref": false,
+"client": "rustls (default provider)",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "SecP384r1MLKEM1024:X25519:P-256",
+"server_pref": true,
+"client": "rustls (default provider)",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519:P-256:P-384",
+"server_pref": false,
+"client": "rustls (default provider)",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "X25519:P-256:P-384",
+"server_pref": true,
+"client": "rustls (default provider)",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "X25519MLKEM768:X25519:P-256",
+"server_pref": false,
+"client": "Java 25",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519MLKEM768:X25519:P-256",
+"server_pref": true,
+"client": "Java 25",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519:X25519MLKEM768",
+"server_pref": false,
+"client": "Java 25",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519:X25519MLKEM768",
+"server_pref": true,
+"client": "Java 25",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519/X25519MLKEM768:P-256",
+"server_pref": false,
+"client": "Java 25",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519/X25519MLKEM768:P-256",
+"server_pref": true,
+"client": "Java 25",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "P-384:X25519MLKEM768:X25519",
+"server_pref": false,
+"client": "Java 25",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-384:X25519MLKEM768:X25519",
+"server_pref": true,
+"client": "Java 25",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-256:X25519MLKEM768",
+"server_pref": false,
+"client": "Java 25",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-256:X25519MLKEM768",
+"server_pref": true,
+"client": "Java 25",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-384/X25519MLKEM768:X25519",
+"server_pref": false,
+"client": "Java 25",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "P-384/X25519MLKEM768:X25519",
+"server_pref": true,
+"client": "Java 25",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "SecP256r1MLKEM768:X25519:P-384",
+"server_pref": false,
+"client": "Java 25",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "SecP256r1MLKEM768:X25519:P-384",
+"server_pref": true,
+"client": "Java 25",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "SecP384r1MLKEM1024:X25519:P-256",
+"server_pref": false,
+"client": "Java 25",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "SecP384r1MLKEM1024:X25519:P-256",
+"server_pref": true,
+"client": "Java 25",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519:P-256:P-384",
+"server_pref": false,
+"client": "Java 25",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519:P-256:P-384",
+"server_pref": true,
+"client": "Java 25",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519MLKEM768:X25519:P-256",
+"server_pref": false,
+"client": "Firefox 162",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519MLKEM768:X25519:P-256",
+"server_pref": true,
+"client": "Firefox 162",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519:X25519MLKEM768",
+"server_pref": false,
+"client": "Firefox 162",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "X25519:X25519MLKEM768",
+"server_pref": true,
+"client": "Firefox 162",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519/X25519MLKEM768:P-256",
+"server_pref": false,
+"client": "Firefox 162",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519/X25519MLKEM768:P-256",
+"server_pref": true,
+"client": "Firefox 162",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "P-384:X25519MLKEM768:X25519",
+"server_pref": false,
+"client": "Firefox 162",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-384:X25519MLKEM768:X25519",
+"server_pref": true,
+"client": "Firefox 162",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-256:X25519MLKEM768",
+"server_pref": false,
+"client": "Firefox 162",
+"real": "X25519MLKEM768",
+"model": "X25519MLKEM768"
+},
+{
+"groups": "P-256:X25519MLKEM768",
+"server_pref": true,
+"client": "Firefox 162",
+"real": "P-256",
+"model": "P-256"
+},
+{
+"groups": "P-384/X25519MLKEM768:X25519",
+"server_pref": false,
+"client": "Firefox 162",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "P-384/X25519MLKEM768:X25519",
+"server_pref": true,
+"client": "Firefox 162",
+"real": "P-384",
+"model": "P-384"
+},
+{
+"groups": "SecP256r1MLKEM768:X25519:P-384",
+"server_pref": false,
+"client": "Firefox 162",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "SecP256r1MLKEM768:X25519:P-384",
+"server_pref": true,
+"client": "Firefox 162",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "SecP384r1MLKEM1024:X25519:P-256",
+"server_pref": false,
+"client": "Firefox 162",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "SecP384r1MLKEM1024:X25519:P-256",
+"server_pref": true,
+"client": "Firefox 162",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519:P-256:P-384",
+"server_pref": false,
+"client": "Firefox 162",
+"real": "X25519",
+"model": "X25519"
+},
+{
+"groups": "X25519:P-256:P-384",
+"server_pref": true,
+"client": "Firefox 162",
+"real": "X25519",
+"model": "X25519"
+}
+]

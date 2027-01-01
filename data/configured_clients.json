@@ -1,0 +1,83 @@
+{
+ "OpenSSL retry (X25519 share only)": {
+  "shares": [
+   "X25519"
+  ],
+  "groups": [
+   "X25519",
+   "X25519MLKEM768"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "OpenSSL classical-first": {
+  "shares": [
+   "X25519",
+   "X25519MLKEM768"
+  ],
+  "groups": [
+   "X25519",
+   "X25519MLKEM768"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "OpenSSL hybrid-only": {
+  "shares": [
+   "X25519MLKEM768"
+  ],
+  "groups": [
+   "X25519MLKEM768"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "OpenSSL P-256 share, hybrid by retry": {
+  "shares": [
+   "P-256"
+  ],
+  "groups": [
+   "P-256",
+   "X25519",
+   "X25519MLKEM768"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Go CNSA (P-384 hybrid)": {
+  "shares": [
+   "P384MLKEM1024",
+   "P-384"
+  ],
+  "groups": [
+   "P384MLKEM1024",
+   "P-384"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Go FIPS (P-256 hybrid)": {
+  "shares": [
+   "P256MLKEM768",
+   "P-256"
+  ],
+  "groups": [
+   "P256MLKEM768",
+   "P-256"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Go X25519 family only": {
+  "shares": [
+   "X25519MLKEM768",
+   "X25519"
+  ],
+  "groups": [
+   "X25519MLKEM768",
+   "X25519"
+  ],
+  "tls13": true,
+  "tls12": true
+ }
+}
