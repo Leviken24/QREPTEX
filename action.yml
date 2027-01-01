@@ -1,0 +1,16 @@
+name: Qryptex post-quantum downgrade check
+description: Fails when a change to an nginx or HAProxy file would take post-quantum key exchange away from some TLS client.
+inputs:
+  path: { description: "Settings file to check, relative to the repository root", required: true }
+  base: { description: "Commit or branch to compare with", default: "origin/${{ github.base_ref }}" }
+  clients: { description: "default, all or cloudflare", default: default }
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with: { python-version: "3.12" }
+    - shell: bash
+      run: pip install --quiet "$GITHUB_ACTION_PATH"
+    - shell: bash
+      env: { P: "${{ inputs.path }}", B: "${{ inputs.base }}", C: "${{ inputs.clients }}" }
+      run: qryptex git "$B" HEAD --path "$P" --static --clients "$C"

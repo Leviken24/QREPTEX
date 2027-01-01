@@ -34,4 +34,4 @@ for un, U in (("one hybrid", U1), ("three hybrids", U3)):
                  "single_client_sound": [names[i] for i in range(len(names)) if sound(1 << i, P)]}
             out.append(r)
             print(json.dumps({k: v for k, v in r.items() if k != "never_pq"}, indent=None)); print()
-json.dump(out, open(wire.__file__.rsplit("/", 2)[0] + "/data/witness_study.json", "w"), indent=1)
+json.dump(out, open(wire.__file__.rsplit("/", 2)[0] + "/qryptex/data/witness_study.json", "w"), indent=1)

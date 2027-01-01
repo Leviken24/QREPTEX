@@ -1,6 +1,6 @@
-# Example: fail a pull request that costs clients post-quantum key exchange. Adjust --path.
+# Copy to .github/workflows/ in your own repository and change the path.
 name: post-quantum downgrade check
-on: { pull_request: { paths: ["**/*.conf"] } }
+on: { pull_request: { paths: ["**/*.conf", "**/*.cfg"] } }
 permissions: { contents: read }
 jobs:
   qryptex:
@@ -8,5 +8,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
-      - run: pip install crossplane
-      - run: python -m qryptex git "origin/${{ github.base_ref }}" HEAD --path nginx.conf --static --clients all
+      - uses: Leviken24/QREPTEX@main
+        with: { path: nginx.conf }

@@ -21,4 +21,4 @@ T = {"OpenSSL retry (X25519 share only)": s + ["*X25519:X25519MLKEM768"],
      "Go X25519 family only": [W + "/gocfgbin", "PORT", "x"]}
 out = {k: capture(v, o35) for k, v in T.items()}
 for k, v in out.items(): print(k, json.dumps(v))
-json.dump(out, open(here + "/../data/configured_clients.json", "w"), indent=1)
+json.dump(out, open(here + "/../qryptex/data/configured_clients.json", "w"), indent=1)

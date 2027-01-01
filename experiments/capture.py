@@ -46,4 +46,4 @@ if os.path.exists(W + "/rustls"): T.append(("rustls (default provider)", [W + "/
 out = {}
 for t in T:
     out[t[0]] = capture(*t[1:]); print(t[0], json.dumps(out[t[0]]))
-json.dump(out, open(os.path.join(os.path.dirname(__file__), "../data/captured_clients.json"), "w"), indent=1)
+json.dump(out, open(os.path.join(os.path.dirname(__file__), "../qryptex/data/captured_clients.json"), "w"), indent=1)

@@ -59,6 +59,12 @@ def test_files(tmp_path, old, new, code):
     assert main(["files", conf(tmp_path, "a", server=old), conf(tmp_path, "b", server=new)]) == code
 
 
+@pytest.mark.parametrize("mode", [["--static"], pytest.param([], marks=live)])
+def test_hybrid_only_warns_that_older_clients_are_locked_out(tmp_path, capsys, mode):
+    assert main(["files", *mode, conf(tmp_path, "a"), conf(tmp_path, "b", server="ssl_ecdh_curve X25519MLKEM768;")]) == 0
+    assert "Java 21" in capsys.readouterr().out
+
+
 @live
 def test_pinned_go_client_misses_what_browsers_lose(tmp_path):
     a = view.extract(conf(tmp_path, "a", server="ssl_ecdh_curve X25519:X25519MLKEM768;"))

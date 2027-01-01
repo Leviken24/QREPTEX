@@ -11,7 +11,7 @@ def cause(r):
     if b != a: return "classical-only group list written over a default that had PQ"
     return "other (listener or server layout)"
 rows = [r for r in json.load(open(R + "/%sreplay.json" % O)) if r["lost"]]; out = {}
-D = {c for c in json.load(open(R + "/captured_clients.json"))}
+D = {c for c in json.load(open(R + "/../qryptex/data/captured_clients.json"))}
 for n, f in (("all", lambda r: 1), ("since_openssl_3.5", lambda r: r["latest"] >= "2025-04-08")):
     S = [r for r in rows if f(r)]; out[n] = {}
     for c, k in collections.Counter(cause(r) for r in S).most_common():

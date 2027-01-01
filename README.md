@@ -1,42 +1,99 @@
 # Qryptex
 
-Blocks nginx and HAProxy configuration changes that silently cost TLS clients post-quantum key exchange.
+[![tests](https://github.com/Leviken24/QREPTEX/actions/workflows/tests.yml/badge.svg)](https://github.com/Leviken24/QREPTEX/actions/workflows/tests.yml)
 
-When such protection is lost nothing breaks: the handshake succeeds, the site works, and the grade stays the same.
-Qryptex compares what a population of clients negotiates before and after a change, and fails the change if any client
-that had a post-quantum group no longer gets one.
+**Catches web server changes that quietly remove quantum-safe encryption.**
 
-    python -m qryptex files old.conf new.conf                 # replay both on a local nginx
-    python -m qryptex files --static old.conf new.conf        # no nginx needed, uses the OpenSSL model
-    python -m qryptex git origin/main HEAD --path nginx.conf  # a pull request, includes followed
-    python -m qryptex snapshot host:443 -o before.json        # a server YOU operate
-    python -m qryptex diff before.json after.json
+New web servers protect visitors with encryption that future quantum computers shouldn't be able to break. One line in a settings file can
+take it away. The site keeps working, so nobody notices. Qryptex compares your settings before and after a change, checks what each
+browser and tool would get, and stops the change if anyone loses that protection.
 
-Exit status: 0 no loss, 1 loss, 2 could not decide. `--clients` picks `default` (out-of-the-box clients), `witness`
-(the minimum set that is still sound for them), `all` (adds configured clients), `witness-all`, or `cloudflare` if the
-server sits behind Cloudflare. That client is built from Cloudflare's documentation, not recorded.
+![The demo page: six of nine visitors lose quantum-safe encryption after one switch is added](docs/demo.png)
 
-Requires Python 3.10+ and `crossplane`. Replay also needs nginx on OpenSSL 3.5 or later (`QRYPTEX_NGINX`), or HAProxy
-on the same (`QRYPTEX_HAPROXY`).
+## Try it
+**In the browser:** download this repository and open `docs/index.html`. It needs no server, and your settings stay on your computer.
 
-## Layout
-- `qryptex/` the tool. `wire.py` probes, `model.py` OpenSSL's selection rule, `witness.py` exact minimum probe sets,
-  `view.py` nginx parsing, `static.py` prediction without nginx.
-- `experiments/` every measurement, `data/` its output, `PROTOCOL.md` the replay rules fixed before the data was seen.
-- `docs/example-workflow.yml` a GitHub Actions check to copy. `docs/theory.md` the soundness theorem and its proof.
+**On the command line** (Python 3.10 or later):
 
-## What the edit histories show
-| Public nginx edits since OpenSSL 3.5 | Edits | Cost an out-of-the-box client its post-quantum group |
+```console
+$ pip install git+https://github.com/Leviken24/QREPTEX
+$ qryptex files --static examples/before.conf examples/risky.conf
+  LOST       port 443   Chromium                           pq -> classical  (no name sent, shop.example)
+  LOST       port 443   Firefox 162                        pq -> classical  (no name sent, shop.example)
+  ...
+BLOCK  10 clients would lose post-quantum key exchange.
+```
+
+**On every pull request:** copy this into `.github/workflows/`.
+
+```yaml
+on: pull_request
+jobs:
+  qryptex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: Leviken24/QREPTEX@main
+        with: { path: nginx.conf }
+```
+
+## The mistake it catches
+| The line someone adds | What happens on OpenSSL 3.5 |
+|---|---|
+| `ssl_ecdh_curve secp384r1;` | Old hardening advice. It replaces a default that was already quantum-safe, so everyone loses it. |
+| `ssl_prefer_server_ciphers on;` | With `X25519` listed first, Chrome and Firefox lose it, while Go and curl keep it. |
+| `ssl_ecdh_curve X25519MLKEM768:X25519;` | Looks right and works in browsers. Clients that first send only an X25519 key, as Cloudflare's documentation describes, lose it. |
+| `ssl_ecdh_curve X25519MLKEM768/X25519:P-256:P-384;` | **Safe.** The `/` makes the server ask for the quantum-safe group first. Writing no line at all is also safe on nginx. |
+
+## How it works
+```mermaid
+flowchart LR
+  A[Settings before] --> C{What does each<br>client get?}
+  B[Settings after] --> C
+  D[15 recorded clients<br>Chromium, Firefox, curl, Go, Java...] --> C
+  C -->|nobody loses| E[Pass]
+  C -->|someone loses| F[Block, and name them]
+```
+
+- **Recorded clients.** Each client's real first message was captured, because clients that support the same encryption can still get different results.
+- **Two ways to check.** `--static` predicts the result without a server. Without it, Qryptex starts your settings on a local nginx or HAProxy and performs real TLS handshakes.
+- **A proven shortlist.** No single client is enough to test with. [A short proof](docs/theory.md) shows when a set of clients is, and the smallest
+  set for the 15 recorded ones has five.
+
+## Does this happen in real projects?
+We replayed real nginx changes from public repositories, made after OpenSSL 3.5 came out.
+
+| Files | Changes | Took protection from an out-of-the-box client |
 |---|---|---|
-| Ordinary TLS files | 280 | 0 |
-| Files that set a TLS group list | 388 | 62 (16%) |
+| That set their own encryption group list | 388 | **62 (16%)** |
+| Ordinary HTTPS files | 280 | **0** |
 
-Behind Cloudflare, 102 or 103 of the same 388 edits (26%) are predicted to cost the Cloudflare-to-server leg its post-quantum group until
-Cloudflare has scanned the server and chosen to send the hybrid first.
+So the danger is for people who write their own list, often to make a site safer. The rules were fixed before the data was read: see [PROTOCOL.md](PROTOCOL.md).
 
-So the risk sits with people who write a group list, often to harden a site. It is not a property of nginx edits in general. Rules and
-intervals are in `PROTOCOL.md`.
+**How far to trust it.** The predictor matched live nginx in all 22,000 test connections and live HAProxy in all 11,000. The demo page is tested
+against the Python tool on 1,200 generated settings files.
+
+## More commands
+```
+qryptex files old.conf new.conf                  # test on a real local nginx or HAProxy
+qryptex git origin/main HEAD --path nginx.conf   # compare two commits, included files too
+qryptex snapshot host:443 -o before.json         # record a server you operate
+qryptex diff before.json after.json
+```
+Exit status is 0 for no loss, 1 for a loss and 2 for "could not decide". `--clients` takes `default`, `all` (adds custom setups), `cloudflare`,
+or `witness` (the shortlist). Real handshakes need nginx or HAProxy on OpenSSL 3.5 or later; set `QRYPTEX_NGINX` or `QRYPTEX_HAPROXY` to its path.
 
 ## Limits
-nginx and HAProxy on OpenSSL 3.5+ only. HAProxy `crt-list` and conditional blocks are reported as undecided. QUIC listeners, `stream` servers and session resumption are not modelled. An endpoint that exists only
-before the change is printed as GONE but does not fail the check. Safari was not recorded.
+- Only servers on OpenSSL 3.5 or later. HAProxy `crt-list` and conditional blocks are reported as undecided.
+- QUIC, `stream` servers and session resumption are not modelled.
+- Only the recorded clients are covered. Safari is not among them, and the Cloudflare client is built from documentation, not recorded.
+- An address that exists only before the change is printed as GONE, and clients that can no longer connect as LOCKED OUT. Neither fails the check.
+
+## What is where
+`qryptex/` the tool · `docs/` the demo page and the proof · `tests/` · `experiments/` every measurement, with results in `data/`
+
+## Related work
+[Han, *Nothing Breaks*](https://arxiv.org/abs/2609.07849) named this problem and showed that no single client can check for it.
+[pqassay](https://github.com/roei10101/pqassay) is another pull request check that uses several clients. Qryptex adds the condition for when a set
+of clients is enough, the smallest such sets, and the replay of real changes.

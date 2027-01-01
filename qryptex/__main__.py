@@ -25,17 +25,28 @@ def probe_set(name):
 def report(res, as_json):
     if as_json:
         print(json.dumps(res, indent=1))
-    else:
+        return 1 if res["lost"] else 0
+    color = sys.stdout.isatty() and "NO_COLOR" not in os.environ
+    paint = lambda t, c: "\033[%sm%s\033[0m" % (c, t) if color else t
+    def rows(rs, tag, c):
         groups = {}
-        for r in res["lost"]:
-            groups.setdefault((r["listener"], r["before"], r["after"], r["client"]), []).append(r["sni"] or "(no SNI)")
-        for (l, b, a, c), names in groups.items():
-            print("LOST  port %s  %-38s %s -> %s  [%s]" % (l, c, b, a, ", ".join(names[:3]) + (" +%d" % (len(names) - 3) if len(names) > 3 else "")))
-        for v in res["vanished"]:
-            print("GONE  endpoint %s exists only before the change" % v)
-        print("%s: %d client/endpoint pairs lost post-quantum key exchange, %d gained it"
-              % ("BLOCK" if res["lost"] else "PASS", len(res["lost"]), len(res["gained"])))
-    return 1 if res["lost"] else 0
+        for r in rs:
+            groups.setdefault((r["listener"], r["client"], str(r["before"]), str(r["after"])), []).append(r["sni"] or "no name sent")
+        for (l, cl, b, a), names in groups.items():
+            more = " +%d" % (len(names) - 3) if len(names) > 3 else ""
+            print("  %s port %-5s %-34s %s -> %s  (%s%s)" % (paint("%-10s" % tag, c), l, cl, b, a, ", ".join(names[:3]), more))
+    rows(res["lost"], "LOST", "31")
+    rows(res["locked_out"], "LOCKED OUT", "33")
+    for v in res["vanished"]:
+        print("  %s endpoint %s exists only before the change" % (paint("GONE      ", "33"), v))
+    lost = sorted({r["client"] for r in res["lost"]})
+    if lost:
+        print(paint("BLOCK", "1;31") + "  %d client%s would lose post-quantum key exchange." % (len(lost), "s" * (len(lost) > 1)))
+    else:
+        print(paint("PASS", "1;32") + "  No client loses post-quantum key exchange." + (" %d gain it." % len({r["client"] for r in res["gained"]}) if res["gained"] else ""))
+    if res["locked_out"]:
+        print("Warning: clients marked LOCKED OUT could connect before the change and cannot after it.")
+    return 1 if lost else 0
 
 
 def checkout(ref, d):

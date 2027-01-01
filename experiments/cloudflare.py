@@ -39,7 +39,7 @@ for un, U in (("one hybrid", U3[:1] + U3[3:]), ("three hybrids", U3)):
             out["witness"].append(r); print({k: v for k, v in r.items() if k != "example"}, [x for x in r["example"] if "Cloudflare" in x], flush=True)
 # 3. live check on nginx and HAProxy
 C = {"%s #%d" % (n, i): mk(STATES[n], o) for n in STATES for i, o in enumerate(reps[n])}
-json.dump(C, open(R + "/data/documented_clients.json", "w"), indent=1)
+json.dump(C, open(R + "/qryptex/data/documented_clients.json", "w"), indent=1)
 random.seed(7); N = 600; sp = list(model.config_space(ALL5)); T = [(random.choice(sp), random.random() < .5, True) for _ in range(N)]; ports = free_ports(N)
 body = "ssl_certificate {dir}/c.pem; ssl_certificate_key {dir}/k.pem;\n" + "\n".join("server{listen 127.0.0.1:%d ssl;ssl_ecdh_curve %s;ssl_prefer_server_ciphers %s;ssl_protocols TLSv1.2 TLSv1.3;}" % (p, model.render_groups(t), "on" if o else "off") for p, (t, o, _) in zip(ports, T))
 with Nginx(body), ThreadPoolExecutor(8) as ex:

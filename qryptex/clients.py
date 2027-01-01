@@ -1,5 +1,5 @@
 import json, os
-D = os.path.join(os.path.dirname(__file__), "..", "data")
+D = os.path.join(os.path.dirname(__file__), "data")
 def load(name):
     return {k: v for k, v in json.load(open(os.path.join(D, name + "_clients.json"))).items() if "error" not in v}
 def default(): return load("captured")

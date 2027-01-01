@@ -24,7 +24,7 @@ def measure_view(view, clients, binary=None):
 
 def compare(before, after):
     """Losses, gains, and endpoints that vanished. An endpoint that vanished is reported, never passed silently."""
-    lost, gained = [], []
+    lost, gained, locked_out = [], [], []
     gone = sorted({str(t) for t, _ in before} - {str(t) for t, _ in after})
     for k, b in before.items():
         a = after.get(k)
@@ -36,4 +36,6 @@ def compare(before, after):
             lost.append(row)
         elif b["outcome"] != "pq" and a["outcome"] == "pq":
             gained.append(row)
-    return {"lost": lost, "gained": gained, "vanished": gone}
+        if b["outcome"] == "classical" and a["outcome"] == "fail":
+            locked_out.append(row)
+    return {"lost": lost, "gained": gained, "vanished": gone, "locked_out": locked_out}

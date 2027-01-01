@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Qryptex lock checker</title>
+<meta name="claude:search" content="An interactive checker for nginx and HAProxy settings. Paste the settings before and after a change and see which browsers and tools would lose quantum-safe encryption. Shows one padlock per visitor, explains the cause and offers a safe version. Also known as a post-quantum TLS configuration linter.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Paste a web server's settings before and after a change, and see who loses quantum-safe encryption.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=Spline+Sans+Mono&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0f0d,#eef7f2);--soft:light-dark(#4c5651,#a9bab1);--line:light-dark(#0b0f0d,#5d7469);--ok:#00a86b;--okink:#04140d;--bad:light-dark(#ffd6e0,#ffb3c6);--badink:#4a0418;--off:light-dark(#e9ecea,#1b2b23);--code:light-dark(#f5f7f6,#0a2017)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;margin:0 0 14px;max-width:17em;text-wrap:balance}
+h2{font-size:clamp(25px,3vw,34px);line-height:1.1;font-weight:800;margin:0 0 20px}
+h3{font-size:19px;margin:0 0 6px}p{margin:0 0 12px;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+.top{background:var(--ok);color:var(--okink);padding-bottom:30px}.top p{font-size:19px;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,.btn{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;padding:10px 16px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true],.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid #007a4e;outline-offset:3px}.top :focus-visible{outline-color:#04140d}
+.eds{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
+label b{display:block;margin-bottom:6px}
+textarea{width:100%;height:176px;resize:vertical;font:16px/1.5 "Spline Sans Mono",ui-monospace,monospace;padding:14px;border:2px solid var(--line);border-radius:6px;background:var(--code);color:var(--ink);white-space:pre;overflow:auto}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:#00804f;flex:none}
+#verdict{padding:22px max(5vw,16px);background:var(--off)}#verdict.bad{background:var(--bad);color:var(--badink)}#verdict.ok{background:var(--ok);color:var(--okink)}
+#verdict strong{display:block;font-size:clamp(25px,3.4vw,38px);line-height:1.1;font-weight:800;margin-bottom:8px}#verdict p:last-child{margin:0}
+#verdict button{margin-top:6px;background:#fff;color:#0b0f0d;border-color:#0b0f0d}
+#who{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px;list-style:none;padding:0;margin:0}
+#who li{outline:2px solid var(--line);background:var(--bg);padding:16px;display:grid;gap:10px}#who li.lost{background:var(--bad);color:var(--badink)}
+#who .k{display:flex;align-items:center;gap:8px}#who svg{width:50px;height:60px}#who .n{font-weight:800;line-height:1.2}#who .s{font-size:14px;line-height:1.35}
+.fill{background:var(--bg)}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.pink{background:var(--bad);color:var(--badink)}
+.bar{margin:0 0 20px;max-width:900px}.bar div{height:34px;background:#fff8;margin-top:6px;border:2px solid var(--badink)}.bar i{display:block;height:100%;background:var(--badink)}
+pre{background:var(--code);border:2px solid var(--line);border-radius:6px;padding:14px;overflow-x:auto;font:15px/1.55 "Spline Sans Mono",ui-monospace,monospace;margin:0 0 18px}
+code{font-family:"Spline Sans Mono",ui-monospace,monospace;font-size:.92em;overflow-wrap:anywhere}small{font-size:14px;color:var(--soft)}.pink small{color:inherit}
+@media(max-width:760px){.eds,.three{grid-template-columns:1fr}textarea{height:190px}#who{grid-template-columns:1fr 1fr}#who li{padding:12px}#who svg{width:40px;height:48px}}
+</style></head><body>
+<header class="band top"><div class="in"><h1>Will this settings change weaken your website’s lock?</h1>
+<p>Websites now come with a lock that future quantum computers shouldn’t be able to pick. One line in a settings file can remove it, and nothing looks broken. Paste your settings before and after a change to check.</p></div></header>
+<main>
+<section class="band" style="padding-bottom:24px"><div class="in">
+<div class="row" id="presets" role="group" aria-label="Examples"></div>
+<div class="eds"><label><b>Before the change</b><textarea id="before" spellcheck="false" autocapitalize="off"></textarea></label>
+<label><b>After the change</b><textarea id="after" spellcheck="false" autocapitalize="off"></textarea></label></div>
+<label class="chk"><input type="checkbox" id="cf"> My website is behind Cloudflare</label>
+<small>Everything runs in your browser. Your settings are not sent anywhere. Works with nginx and HAProxy.</small></div></section>
+<section id="verdict" aria-live="polite"><div class="in" id="v"></div></section>
+<section class="band"><div class="in"><h2>Each visitor’s lock, before and after</h2><ul id="who"></ul><p style="margin-top:14px"><small id="note"></small></p></div></section>
+<section class="band" style="padding-top:0"><div class="in"><h2>Why this happens</h2><div class="three">
+<div><h3>Two kinds of lock</h3><p>A browser and a website agree on a lock for each visit. The older kind could be picked by a future quantum computer, even for traffic recorded today. The new kind is called X25519MLKEM768.</p></div>
+<div><h3>New servers already have it</h3><p>A server using OpenSSL 3.5 offers the new lock without any settings. Writing your own list of locks replaces that safe default, so an old “hardening” line can make things worse.</p></div>
+<div><h3>Visitors differ</h3><p>Each browser introduces itself differently, so the same line can protect one and not another. Testing with your own browser isn’t always enough.</p></div></div></div></section>
+<section class="band pink"><div class="in"><h2>It happens to people who write their own list</h2>
+<p>We replayed real changes from public projects, made since OpenSSL 3.5 came out. These are the shares that took the new lock away from at least one ordinary visitor.</p>
+<div class="bar"><b>62 of 388 changes, in projects with their own list of locks</b><div><i style="width:16%"></i></div></div>
+<div class="bar"><b>0 of 280 changes, in ordinary projects</b><div><i style="width:0"></i></div></div>
+<small>Public files on GitHub, not live websites. The method and its limits are in the project’s PROTOCOL.md.</small></div></section>
+<section class="band"><div class="in"><h2>Stop it before it goes live</h2><p>The command-line tool checks a change the same way, and fails the build if anyone would lose the lock. With nginx installed, it can test on a real server instead of predicting.</p>
+<pre>pip install git+https://github.com/Leviken24/QREPTEX
+qryptex files --static old.conf new.conf</pre>
+<a class="btn main" href="https://github.com/Leviken24/QREPTEX">See the code on GitHub</a>
+<p style="margin-top:22px"><small>This page predicts what servers on OpenSSL 3.5 or later do. It doesn’t read included files, and it knows only the visitors listed. Safari was not recorded. Cloudflare’s behaviour is taken from its documentation.</small></p></div></section>
+</main>
+<script src="clients.js"></script><script src="qryptex.js"></script>
+<script>{
+const $=i=>document.getElementById(i),Q=Qryptex,esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
+const SHOW=[["Chrome","Chromium"],["Firefox","Firefox 162"],["Java 25","Java 25"],["Node.js","Node 22"],["Python","Python 3.13 (OpenSSL 3.5)"],["Go","Go 1.27 crypto/tls"],["Rust (rustls)","rustls (default provider)"],["curl","curl 8.5 (OpenSSL 3.5)"],["OpenSSL","OpenSSL 3.5 s_client"]];
+const CF=Object.keys(CLIENTS).filter(k=>k.startsWith("Cloudflare origin, not yet scanned"));
+const OLD=[["Java 17 and 21","Java 21"],["older OpenSSL","OpenSSL 3.0 s_client"],["GnuTLS","GnuTLS 3.8.3"]];
+const ng=(x="")=>`server {\n    listen 443 ssl;\n    server_name shop.example;\n${x}}\n`,ha=(x="")=>`global\n    maxconn 2000\n${x}\nfrontend web\n    bind :443 ssl crt /etc/ssl/site.pem\n`;
+const SAFE="X25519MLKEM768/X25519:P-256:P-384";
+const P=[["Old hardening advice",ng(),ng("    ssl_ecdh_curve secp384r1;\n")],
+["New lock, listed badly",ng(),ng("    ssl_ecdh_curve X25519MLKEM768:X25519:P-256;\n"),1],
+["One harmless-looking switch",ng("    ssl_ecdh_curve X25519:X25519MLKEM768;\n"),ng("    ssl_ecdh_curve X25519:X25519MLKEM768;\n    ssl_prefer_server_ciphers on;\n")],
+["HAProxy",ha(),ha("    ssl-default-bind-curves X25519:P-256\n")],
+["New lock only",ng(),ng("    ssl_ecdh_curve X25519MLKEM768;\n")],
+["A safe change",ng(),ng("    ssl_ecdh_curve "+SAFE+";\n")]];
+$("presets").innerHTML="<b>Try an example:</b>"+P.map((p,i)=>`<button type="button" data-i="${i}">${esc(p[0])}</button>`).join("");
+const lock=s=>{const on=s==="pq",c=on?"#00a86b":s==="fail"?"none":"#fff";return `<svg viewBox="0 0 50 60" role="img" aria-label="${on?"new lock":s==="fail"?"cannot connect":"old lock"}"><path d="${on?"M13 30V18a12 12 0 0 1 24 0v12":"M13 30V16a12 12 0 0 1 23-5"}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="5" y="28" width="40" height="29" rx="5" fill="${c}" stroke="currentColor" stroke-width="3"${s==="fail"?' stroke-dasharray="5 4"':""}/>${on?'<path d="M16 42l6 6 12-12" fill="none" stroke="#04140d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>':s==="fail"?'<path d="M18 36l14 14M32 36L18 50" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>':'<circle cx="25" cy="40" r="4" fill="#0b0f0d"/><path d="M25 42v8" stroke="#0b0f0d" stroke-width="4" stroke-linecap="round"/>'}</svg>`};
+const rank={fail:0,classical:1,pq:2};
+function compare(a,b,keys){ // worst change across every endpoint the two versions share, and every way the client may behave
+  let worst=null;
+  for(const [e,s] of a)if(b.has(e))for(const k of keys){const x=[Q.outcome(s,CLIENTS[k]),Q.outcome(b.get(e),CLIENTS[k])],d=x=>(x[0]==="pq"&&x[1]!=="pq"?100:0)+(rank[x[0]]-rank[x[1]])*10+(2-rank[x[1]]);if(!worst||d(x)>d(worst))worst=x}
+  return worst}
+function fix(t,kind){
+  if(kind==="nginx")return t.replace(/(ssl_ecdh_curve\s+)[^;]+;/g,"$1"+SAFE+";").replace(/(ssl_conf_command\s+(?:groups|curves)\s+)[^;]+;/gi,"$1"+SAFE+";").replace(/(ssl_protocols\s+)([^;]+);/g,(m,a,v)=>/tlsv1\.3/i.test(v)?m:a+v.trim()+" TLSv1.3;");
+  return t.replace(/(ssl-default-bind-curves\s+|\scurves\s+|\secdhe\s+)\S+/g,(m,a)=>a.replace("ecdhe","curves")+SAFE).replace(/\s(no-tlsv13|force-tlsv1[012]|ssl-max-ver\s+TLSv1\.[012])(?=\s|$)/gm,"")}
+function cause(b){
+  for(const s of b.values()){if(!s.tls13)return "The new setting switches off TLS 1.3, and the new lock only works with it."}
+  for(const s of b.values()){if(!s.tuples.flat().some(g=>Q.PQ.has(g)))return "The new setting lists only older locks. That list replaces the safe default."}
+  return "The new lock is still in the list, but some visitors are now given an older one first. The order, and the / or : between names, decide this."}
+function list(n){return n.length<2?n.join(""):n.slice(0,-1).join(", ")+" and "+n.at(-1)}
+let good=null;
+function run(){
+  const v=$("verdict"),out=(c,h,p,btn)=>{v.className=c;$("v").innerHTML=`<strong>${esc(h)}</strong><p>${esc(p)}</p>${btn?'<button type="button" id="fix">Show me a safe version</button>':""}`};
+  let a,b;good=null;
+  try{a=Q.endpoints($("before").value)}catch(e){if(!(e instanceof Q.Unusable))throw e;$("who").innerHTML="";$("note").textContent="";return out("","Can’t check the settings before the change",e.message+".")}
+  try{b=Q.endpoints($("after").value)}catch(e){if(!(e instanceof Q.Unusable))throw e;$("who").innerHTML="";$("note").textContent="";return out("","Can’t check the settings after the change",e.message+".")}
+  if(a.kind!==b.kind||![...a.map.keys()].some(k=>b.map.has(k))){$("who").innerHTML="";$("note").textContent="";return out("","Nothing to compare",a.kind!==b.kind?"One side is nginx and the other is HAProxy.":"The two versions don’t share a port and a name.")}
+  const W=[...SHOW.map(([n,k])=>[n,[k]]),...($("cf").checked?[["Cloudflare to your server",CF]]:[])].map(([n,k])=>[n,...compare(a.map,b.map,k)]);
+  const word={pq:"new lock",classical:"older lock",fail:"can’t connect"},lost=W.filter(w=>w[1]==="pq"&&w[2]!=="pq");
+  $("who").innerHTML=W.map(([n,x,y])=>{const l=x==="pq"&&y!=="pq";return `<li class="${l?"lost":""}"><span class="n">${esc(n)}</span><span class="k">${lock(x)}<span aria-hidden="true">→</span>${lock(y)}</span><span class="s">${l?(y==="fail"?"Can’t connect any more":"Loses the new lock"):x===y?"Still: "+word[y]:"Now: "+word[y]}</span></li>`}).join("");
+  $("note").textContent="Ticked green means the new lock. An open lock is the older kind: still encrypted today, but at risk later."+(a.map.size>1?" With several sites or ports, each visitor shows the worst result.":"");
+  const shut=OLD.filter(([n,k])=>{const r=compare(a.map,b.map,[k]);return r[0]!=="fail"&&r[1]==="fail"}).map(o=>o[0]);
+  if(lost.length||shut.length){const t=fix($("after").value,b.kind);try{const c=Q.endpoints(t);if(c.kind===b.kind&&!W.some(([n],i)=>{const r=compare(a.map,c.map,i<SHOW.length?[SHOW[i][1]]:CF);return r&&r[0]==="pq"&&r[1]!=="pq"})&&!OLD.some(([n,k])=>{const r=compare(a.map,c.map,[k]);return r[0]!=="fail"&&r[1]==="fail"}))good=t}catch(e){if(!(e instanceof Q.Unusable))throw e}
+    const g=good!==null&&good!==$("after").value,also=shut.length?" Older visitors such as "+list(shut)+" could no longer connect at all.":"";
+    if(!lost.length)out("bad","Don’t ship this. Some older visitors could no longer connect.","No one listed below loses the new lock, but "+list(shut)+" don’t know it, and the new setting leaves them nothing else.",g);
+    else out("bad",lost.length===W.length?"Don’t ship this. Every visitor here loses the new lock.":`Don’t ship this. ${list(lost.map(l=>l[0]))} ${lost.length>1?"lose":"loses"} the new lock.`,cause(b.map)+also,g)}
+  else if(!W.some(w=>w[2]==="pq"))out("","No one loses anything, but no one has the new lock","These settings didn’t give any of these visitors the new lock before the change either.");
+  else out("ok","Safe to ship. No one here loses the new lock.",W.some(w=>w[1]!=="pq"&&w[2]==="pq")?"Some visitors even gain it.":"Every visitor who had it still does.")}
+const mark=i=>document.querySelectorAll("#presets button").forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
+const load=i=>{$("before").value=P[i][1];$("after").value=P[i][2];$("cf").checked=!!P[i][3];mark(i);run()};
+$("presets").onclick=e=>{const b=e.target.closest("button");if(b)load(+b.dataset.i)};
+for(const i of["before","after"])$(i).oninput=()=>{mark(-1);run()};$("cf").onchange=run;
+$("v").onclick=e=>{if(e.target.id==="fix"&&good!==null){$("after").value=good;mark(-1);run()}};
+load(0)}</script>
+</body></html>
