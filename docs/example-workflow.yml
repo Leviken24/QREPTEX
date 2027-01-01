@@ -1,6 +1,6 @@
-# Copy to .github/workflows/ in your own repository and change the path.
-name: post-quantum downgrade check
-on: { pull_request: { paths: ["**/*.conf", "**/*.cfg"] } }
+# Copy to .github/workflows/ in your own repository. It checks every changed nginx, Apache or HAProxy file.
+name: quantum-safe encryption check
+on: pull_request
 permissions: { contents: read }
 jobs:
   qryptex:
@@ -9,4 +9,3 @@ jobs:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - uses: Leviken24/QREPTEX@main
-        with: { path: nginx.conf }

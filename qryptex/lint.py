@@ -1,0 +1,112 @@
+"""Find and repair the lines that cost clients post-quantum key exchange in the files as they are now."""
+import os, re
+from . import clients as C, formats, model, view
+from .wire import PQ
+
+HYBRID, CLASSICAL = "X25519MLKEM768", ["X25519", "P-256", "P-384"]
+LIST = {formats.NGINX: re.compile(r"(?P<pre>(?:^|[\s;{])(?:ssl_ecdh_curve|ssl_conf_command\s+(?:groups|curves))\s+)(?P<q>[\"']?)(?P<v>[^\"';\s]+)(?P=q)(?=\s*;)", re.I),
+        formats.HAPROXY: re.compile(r"(?P<pre>(?:^\s*ssl-default-bind-curves|\s(?:curves|ecdhe))\s+)(?P<q>[\"']?)(?P<v>[^\"'\s]+)(?P=q)"),
+        formats.APACHE: re.compile(r"(?P<pre>^\s*SSLOpenSSLConfCmd\s+\"?(?:groups|curves)\"?\s+)(?P<q>[\"']?)(?P<v>[^\"'\s]+)(?P=q)", re.I)}
+PROTO = {formats.NGINX: re.compile(r"(?P<pre>(?:^|[\s;{])ssl_protocols\s+)(?P<v>[^;#]+?)(?=\s*;)"),
+         formats.APACHE: re.compile(r"(?P<pre>^\s*SSLProtocol\s+)(?P<v>.+?)(?=\s*$)", re.I)}
+PREF = {formats.NGINX: re.compile(r"(?:^|[\s;{])ssl_prefer_server_ciphers\s+on\s*;", re.I | re.M), formats.APACHE: re.compile(r"^\s*SSLHonorCipherOrder\s+on\b", re.I | re.M)}
+HA_OFF = re.compile(r"\s+(?:no-tlsv13|force-tlsv1[012]|ssl-max-ver\s+TLSv1\.[012])(?=\s|$)")
+NAME = re.compile(r"(\.(conf|cfg|vhost|nginx)$)|nginx|haproxy|apache|httpd|sites-(available|enabled)", re.I)
+HINT = re.compile(r"ssl_(ecdh_curve|protocols|certificate|conf_command)|listen\s+\S*443|\bbind\b.*\bssl\b|ssl-default-bind|SSLEngine|SSLProtocol|SSLOpenSSLConfCmd|SSLCertificateFile", re.I)
+SKIP = {".git", "node_modules", "vendor", ".venv", "venv", "__pycache__"}
+
+
+def safe_list(value):
+    """The same groups, with the hybrid alone in the first tuple. Classical choices are kept as written."""
+    names = [t for t in re.split(r"[:/]", value) if t]
+    known = [(t, model.ALIAS.get(t.lstrip("?*").lower())) for t in names]
+    old = [t for t, g in known if g and g not in PQ] or CLASSICAL
+    extra = [t.lstrip("?*") for t, g in known if g in PQ and g != HYBRID]
+    return "/".join([HYBRID] + ([":".join(extra)] if extra else []) + [":".join(t.lstrip("?*") for t in old)])
+
+
+def _quiet(line, k):
+    """Blank out comments without moving anything."""
+    if k == formats.APACHE:
+        return "" if line.lstrip().startswith("#") else line
+    return re.sub(r"(^|\s)#.*", lambda m: m.group(1) + " " * (len(m.group(0)) - len(m.group(1))), line)
+
+
+def check_text(text, k):
+    """[{line, level, problem, fixed}] where `fixed` is the repaired line."""
+    lines = text.split("\n"); out = []; quiet = [_quiet(l, k) for l in lines]; body = "\n".join(quiet)
+    pref = "prefer-client-ciphers" not in body if k == formats.HAPROXY else bool(PREF[k].search(body))
+    capable = {n: c for n, c in C.default().items() if set(c["groups"]) & PQ}; retry = C.documented()
+    def add(i, level, problem, fixed):
+        out.append({"line": i + 1, "level": level, "problem": problem, "fixed": fixed})
+    for i, l in enumerate(quiet):
+        fixed = lines[i]; found = []
+        m = LIST[k].search(l)
+        if m and not view.TEMPLATE.search(m.group("v")) and m.group("v").lower() != "auto":
+            try: tup = model.parse_groups(m.group("v"))
+            except ValueError as ex: tup = None; found.append(("error", "OpenSSL 3.5 rejects this list: %s" % ex, False))
+            if tup:
+                flat = {g for t in tup for g in t}; srv = (tup, pref, True)
+                lost = [n for n, c in capable.items() if model.outcome(srv, c) != "pq"]
+                if not flat & PQ: found.append(("error", "no quantum-safe group in this list, and the list replaces a default that has one", True))
+                elif lost: found.append(("error", "the order gives %d of %d clients an older group: %s" % (len(lost), len(capable), ", ".join(lost[:4]) + ("..." if len(lost) > 4 else "")), True))
+                elif any(model.outcome(srv, c) != "pq" for c in retry.values()): found.append(("warning", "clients that first send only an X25519 key keep the older group, as Cloudflare does by its documentation", True))
+                if flat <= PQ: found.append(("warning", "clients without a quantum-safe group cannot connect at all", True))
+                if any(f[2] for f in found): fixed = fixed[:m.start("v")] + safe_list(m.group("v")) + fixed[m.end("v"):]
+        if k == formats.HAPROXY:
+            w = l.split()
+            if w and (w[0] in ("bind", "ssl-default-bind-options")) and HA_OFF.search(l) and not re.search(r"ssl-max-ver\s+TLSv1\.3\b.*$", l[HA_OFF.search(l).end():]):
+                found.append(("error", "TLS 1.3 is switched off, and quantum-safe groups need it", True)); fixed = HA_OFF.sub("", fixed)
+        else:
+            m = PROTO[k].search(l)
+            if m and not view.TEMPLATE.search(m.group("v")):
+                from .apache import protocols
+                try: ok = "tlsv1.3" in (protocols(m.group("v").split()) if k == formats.APACHE else m.group("v").lower().split())
+                except ValueError: ok = True
+                except view.Unusable: ok = True
+                if not ok:
+                    found.append(("error", "TLS 1.3 is switched off, and quantum-safe groups need it", True))
+                    at = PROTO[k].search(_quiet(fixed, k)).end("v"); fixed = fixed[:at] + (" +TLSv1.3" if k == formats.APACHE else " TLSv1.3") + fixed[at:]
+        for level, problem, can in found:
+            add(i, level, problem, fixed if can and fixed != lines[i] else None)
+    return out
+
+
+def candidates(root):
+    if os.path.isfile(root):
+        yield root; return
+    for d, ds, fs in os.walk(root):
+        ds[:] = sorted(x for x in ds if x not in SKIP)
+        for f in sorted(fs):
+            p = os.path.join(d, f)
+            if NAME.search(os.path.relpath(p, root)) and not os.path.islink(p) and os.path.getsize(p) < 2_000_000 and is_config(p):
+                yield p
+
+
+def is_config(p):
+    try:
+        with open(p, errors="strict") as f:
+            return bool(HINT.search(f.read()))
+    except (OSError, UnicodeDecodeError):
+        return False
+
+
+def scan(root):
+    """(files read, findings, undecided) for a file or a folder."""
+    n, out, skipped = 0, [], []
+    for p in candidates(root):
+        k = formats.kind(p); n += 1
+        with open(p, newline="") as f:
+            out += [{"file": p, "server": k, **r} for r in check_text(f.read(), k)]
+        try: formats.extract(k, p, False)
+        except (view.Unusable, ValueError) as ex: skipped.append({"file": p, "reason": str(ex)})
+    return n, out, skipped
+
+
+def fixed_text(text, k):
+    lines = text.split("\n")
+    for _ in range(4):        # a line can hold more than one problem
+        todo = {r["line"]: r["fixed"] for r in check_text("\n".join(lines), k) if r["fixed"]}
+        if not todo: break
+        for i, l in todo.items(): lines[i - 1] = l
+    return "\n".join(lines)

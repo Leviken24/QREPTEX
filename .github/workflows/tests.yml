@@ -15,3 +15,5 @@ jobs:
         run: |
           qryptex files --static examples/before.conf examples/safe.conf
           ! qryptex files --static examples/before.conf examples/risky.conf
+          qryptex scan examples/safe.conf
+          ! qryptex scan examples/risky.conf

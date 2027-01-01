@@ -1,7 +1,7 @@
-name: Qryptex post-quantum downgrade check
-description: Fails when a change to an nginx or HAProxy file would take post-quantum key exchange away from some TLS client.
+name: Qryptex quantum-safe encryption check
+description: Blocks a change to nginx, Apache or HAProxy settings that would take quantum-safe encryption away from some visitor, and marks the line.
 inputs:
-  path: { description: "Settings file to check, relative to the repository root", required: true }
+  path: { description: "One settings file to check, with the files it includes. Leave it out to check every changed settings file.", default: "" }
   base: { description: "Commit or branch to compare with", default: "origin/${{ github.base_ref }}" }
   clients: { description: "default, all or cloudflare", default: default }
 runs:
@@ -13,4 +13,4 @@ runs:
       run: pip install --quiet "$GITHUB_ACTION_PATH"
     - shell: bash
       env: { P: "${{ inputs.path }}", B: "${{ inputs.base }}", C: "${{ inputs.clients }}" }
-      run: qryptex git "$B" HEAD --path "$P" --static --clients "$C"
+      run: qryptex git "$B" HEAD ${P:+--path "$P"} --static --github --allow-undecided --clients "$C"

@@ -4,9 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qryptex"
-version = "0.1.0"
-description = "Blocks nginx and HAProxy changes that silently remove post-quantum TLS protection"
+version = "0.2.0"
+description = "Blocks nginx, Apache and HAProxy changes that silently remove quantum-safe TLS protection"
 readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.10"
 dependencies = ["crossplane"]
 

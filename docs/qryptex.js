@@ -1,5 +1,5 @@
-/* Browser version of Qryptex's predictor: nginx and HAProxy settings in, post-quantum outcome per client out.
-   Ported from qryptex/model.py, view.py, static.py and haproxy.py; tests/test_demo.py checks that the two agree. */
+/* Browser version of Qryptex's predictor: nginx, Apache and HAProxy settings in, post-quantum outcome per client out.
+   Ported from qryptex/model.py, view.py, static.py, apache.py and haproxy.py; tests/test_demo.py checks that the two agree. */
 (function (root) {
   const DEFAULT = "X25519MLKEM768/X25519:P-256/X448:P-384:P-521/ffdhe2048:ffdhe3072";
   const PQ = new Set(CODES.pq), ALIAS = CODES.alias;
@@ -197,10 +197,101 @@
     return out;
   }
 
+  // ---- Apache
+  const isApache = text => /^\s*(<VirtualHost\b|SSL(Engine|Protocol|CipherSuite|HonorCipherOrder|OpenSSLConfCmd|CertificateFile)\s)/im.test(text);
+  const ALL = ["tlsv1", "tlsv1.1", "tlsv1.2", "tlsv1.3"];
+  function protocols(args) {
+    let on = new Set();
+    for (const a of args) {
+      const sign = "+-".includes(a[0]) ? a[0] : "", w = (sign ? a.slice(1) : a).toLowerCase();
+      const set = w === "all" ? ALL : [...ALL, "sslv3"].includes(w) ? [w] : w === "sslv2" ? [] : null;
+      if (!set) throw new Unusable("unknown protocol “" + a + "”");
+      if (sign === "-") set.forEach(x => on.delete(x)); else { if (!sign) on = new Set(); set.forEach(x => on.add(x)); }
+    }
+    return [...on];
+  }
+  function apacheWords(l) {
+    const out = []; let cur = null, q = null;
+    for (const c of l) {
+      if (q) { if (c === q) q = null; else cur += c; }
+      else if (c === '"' || c === "'") { q = c; cur = cur || ""; }
+      else if (/\s/.test(c)) { if (cur !== null) out.push(cur); cur = null; }
+      else cur = (cur || "") + c;
+    }
+    if (q) throw new Unusable("a quote is never closed");
+    if (cur !== null) out.push(cur);
+    return out;
+  }
+  const addr = x => { const m = /^(.*):(\d+)$/.exec(x), h = m ? m[1] : x, p = m ? m[2] : "443"; return ["*", "_default_", "", "[::]", "0.0.0.0"].includes(h) ? p : h + ":" + p; };
+  function extractApache(text) {
+    const base = {}, hosts = [], stack = []; let cur = null, buf = "";
+    for (const raw of text.split("\n")) {
+      if (raw.endsWith("\\")) { buf += raw.slice(0, -1); continue; }
+      const l = (buf + raw).trim(); buf = "";
+      if (!l || l.startsWith("#")) continue;
+      if (l.startsWith("</")) {
+        const tag = l.slice(2).replace(/[> ]+$/, "").toLowerCase(), top = stack.pop();
+        if (!top || top[0] !== tag) throw new Unusable("</" + tag + "> has no start");
+        if (tag === "virtualhost") cur = null;
+        continue;
+      }
+      if (l.startsWith("<")) {
+        const m = /^<(\S+?)(?:\s+(.*?))?\s*>$/.exec(l);
+        if (!m) throw new Unusable("can’t read “" + l.slice(0, 40) + "”");
+        const tag = m[1].toLowerCase(), arg = (m[2] || "").trim();
+        stack.push([tag, arg.replace(/^"+|"+$/g, "").toLowerCase()]);
+        if (tag === "virtualhost") {
+          if (cur) throw new Unusable("one VirtualHost is inside another");
+          cur = { listen: arg.replaceAll('"', "").split(/\s+/).filter(Boolean), names: [] }; hosts.push(cur);
+        }
+        continue;
+      }
+      const w = apacheWords(l); if (!w.length) continue;
+      const d = w[0].toLowerCase(), a = w.slice(1);
+      if (d === "servername" && cur) cur.names.push(...a.map(x => x.toLowerCase().replace(/^[a-z]+:\/\//, "").split(":")[0]));
+      if (d === "serveralias" && cur) cur.names.push(...a.map(x => x.toLowerCase()));
+      if (d === "use" || d === "sslpolicy") throw new Unusable(w[0] + " is not supported");
+      if (!["sslengine", "sslprotocol", "sslhonorcipherorder", "sslopensslconfcmd", "sslcertificatefile"].includes(d) || !a.length) continue;
+      for (const [tag, arg] of stack) if (["ifdefine", "ifversion", "if", "macro", "iffile", "ifdirective", "ifsection"].includes(tag) || (tag === "ifmodule" && !["mod_ssl.c", "ssl_module"].includes(arg))) throw new Unusable(w[0] + " inside <" + tag + "> is not supported");
+      if (d !== "sslcertificatefile" && a.some(x => /\$\{|\{\{|\{%|<%/.test(x))) throw new Unusable("template value in " + w[0]);
+      const o = cur || base, v = a[0].toLowerCase();
+      if (d === "sslengine") o.engine = v !== "off";
+      else if (d === "sslprotocol") o.protocol = protocols(a);
+      else if (d === "sslhonorcipherorder") o.pref = v === "on";
+      else if (d === "sslcertificatefile") o.cert = true;
+      else if (a.length > 1) {
+        if (v === "groups" || v === "curves") o.groups = a[1];
+        else if (["protocol", "minprotocol", "maxprotocol", "options"].includes(v)) throw new Unusable("SSLOpenSSLConfCmd " + a[0] + " is not supported");
+      }
+    }
+    if (stack.length) throw new Unusable("<" + stack.at(-1)[0] + "> is never closed");
+    const keys = ["groups", "protocol", "pref"], pick = h => Object.fromEntries(keys.map(k => [k, h[k] ?? base[k]])), out = [];
+    for (const h of hosts) {
+      const on = h.engine ?? base.engine, ls = h.listen.map(addr);
+      if (on === false || (on === undefined && !(ls.some(x => x.endsWith("443")) || h.cert || keys.some(k => k in h)))) continue;
+      out.push({ listen: ls, names: h.names, ...pick(h) });
+    }
+    if (!hosts.length && keys.some(k => k in base)) out.push({ listen: ["443"], names: [], ...pick({}) });
+    return out;
+  }
+  /* A name's groups come from the first virtual host on its address. Its own block only decides TLS versions, and may add server order. */
+  function apacheEndpoints(view) {
+    const by = new Map(), out = new Map();
+    for (const h of view) { parseGroups(h.groups); for (const l of new Set(h.listen)) { if (!by.has(l)) by.set(l, []); by.get(l).push(h); } }
+    const probe = n => { n = n.replaceAll("*", "wild").replaceAll("?", "x"); return /^[a-z0-9._-]{1,253}$/.test(n) && !n.endsWith(".") ? n : null; };
+    const match = (x, n) => x === n || (/[*?]/.test(x) && new RegExp("^" + x.replace(/[.+^${}()|[\]\\]/g, "\\$&").replaceAll("*", ".*").replaceAll("?", ".") + "$").test(n));
+    for (const [l, hs] of by) for (const n of new Set([null, ...hs.flatMap(h => h.names.map(probe)).filter(x => x !== null)])) {
+      const f = hs[0], h = n === null ? f : hs.find(h => h.names.some(x => match(x, n))) || f, p = h.protocol ?? f.protocol;
+      out.set(JSON.stringify([l, n]), { tuples: parseGroups(f.groups), serverOrder: !!(f.pref || h.pref), tls13: !p || p.includes("tlsv1.3") });
+    }
+    return out;
+  }
+
   function endpoints(text) {
-    const hap = isHaproxy(text), view = hap ? extractHaproxy(text) : extractNginx(text);
+    const kind = isHaproxy(text) ? "HAProxy" : isApache(text) ? "Apache" : "nginx";
+    const [read, map] = { HAProxy: [extractHaproxy, haproxyEndpoints], Apache: [extractApache, apacheEndpoints], nginx: [extractNginx, nginxEndpoints] }[kind], view = read(text);
     if (!view.length) throw new Unusable("no HTTPS server found");
-    return { kind: hap ? "HAProxy" : "nginx", map: hap ? haproxyEndpoints(view) : nginxEndpoints(view) };
+    return { kind, map: map(view) };
   }
   root.Qryptex = { Unusable, parseGroups, select, outcome, endpoints, PQ };
 })(globalThis);

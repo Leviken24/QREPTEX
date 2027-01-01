@@ -1,0 +1,33 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=Spline+Sans+Mono&display=block"><style>
+*{box-sizing:border-box}body{margin:0;width:1280px;height:720px;overflow:hidden;background:#00a86b;color:#04140d;font:24px/1.4 "Schibsted Grotesk"}
+.s{position:absolute;inset:0;opacity:0}#cap{position:absolute;left:0;right:0;bottom:0;height:104px;background:#04140d;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 70px;font-size:29px;line-height:1.25;font-weight:600}
+h1{font-size:76px;line-height:1.04;font-weight:800;margin:0;max-width:15em}
+.win{position:absolute;border:3px solid #04140d;border-radius:10px;background:#fff;overflow:hidden}.bar{height:44px;background:#e9ecea;border-bottom:3px solid #04140d;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:18px}.bar i{width:13px;height:13px;border-radius:9px;background:#04140d}.bar span{margin-left:12px}
+.win img{display:block;width:100%}.badge{position:absolute;border:3px solid #04140d;border-radius:10px;padding:16px 22px;background:#fff}.badge b{display:block;font-size:34px;line-height:1.15;font-weight:800}.badge code,.mono,pre{font-family:"Spline Sans Mono"}
+.term{background:#04140d;color:#eef7f2}.term .bar{background:#12281f;color:#eef7f2}.term .bar i{background:#5d7469}pre{margin:0;padding:18px 22px;font-size:18px;line-height:1.5;white-space:pre-wrap}.r{color:#ff8fa9}.g{color:#3fe0a0}.R{background:#ffb3c6;color:#4a0418;padding:1px 8px;font-weight:700}.G{background:#3fe0a0;color:#04140d;padding:1px 8px;font-weight:700}.p{color:#3fe0a0}
+.n{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:44px}.n b{display:block;font-size:62px;line-height:1.1;font-weight:800}
+</style><div id=root></div><div id=cap></div><script>
+const T=TERM,SITE=SITEPOS,esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const ansi=s=>esc(s).replace(/\x1b\[1;31m(.*?)\x1b\[0m/g,'<span class=R>$1</span>').replace(/\x1b\[1;32m(.*?)\x1b\[0m/g,'<span class=G>$1</span>').replace(/\x1b\[31m(.*?)\x1b\[0m/g,'<span class=r>$1</span>').replace(/\x1b\[32m(.*?)\x1b\[0m/g,'<span class=g>$1</span>').replace(/\x1b\[\d+m/g,'');
+const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+const win=(k,l,t,w,h,title,body)=>`<div class="win ${k}" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px"><div class=bar><i></i><i></i><i></i><span>${title}</span></div>${body}</div>`;
+const cmd=(i,t,fs=18)=>{const c=T[i],n=Math.floor(t*28),typed=c.cmd.slice(0,n),t0=c.cmd.length/28+.5;const L=c.out.replace(/\n+$/,'').split('\n'),k=Math.floor((t-t0)*12);return win('term',50,46,1180,544,'Terminal',`<pre style="font-size:${fs}px"><span class=p>$</span> ${esc(typed)}${t<t0?'<span class=p>▌</span>':''}\n${t<t0?'':ansi(L.slice(0,k+1).join('\n'))}</pre>`)};
+const conf=t=>{const line='    ssl_ecdh_curve secp384r1;';const n=Math.max(0,Math.floor((t-1)*18));return win('term',50,46,1180,544,'nginx.conf, the shop’s settings file',`<pre style="font-size:28px">server {\n    listen 443 ssl;\n    server_name shop.example;\n    ssl_protocols TLSv1.2 TLSv1.3;\n<span class=${n>=line.length?'R':'r'}>${line.slice(0,n)}</span>${t>1&&n<line.length?'<span class=p>▌</span>':''}\n}</pre>`)};
+const shop=(f,ok)=>t=>win('',50,40,830,514,'https://shop.example',`<img src="${f}.jpg">`)+`<div class=badge style="left:${840-30*ease(t-.7)+30}px;top:170px;width:380px;opacity:${ease((t-.7)*2)};background:${ok?'#fff':'#ffd6e0'}">${ok?'Quantum-safe lock':'Older lock'}<b class=mono>${ok?'X25519MLKEM768':'P-384'}</b><div style="font-size:18px;margin-top:8px">as reported by the browser</div></div>`;
+const title=(a,b='')=>t=>`<div style="position:absolute;left:80px;top:${150-12*ease(t*1.4)}px;width:1120px"><h1>${a}</h1>${b}</div>`;
+const site=t=>{const y=t<3?0:t<7?ease((t-3)/1)*SITE.who:SITE.who+ease((t-7)/1)*(SITE.why-SITE.who-20);return win('',50,20,1180,584,'The website: paste your settings and see who is affected',`<div style="height:540px;overflow:hidden"><img src="site.png" style="transform:translateY(${-y}px)"></div>`)};
+const SC=[
+[5,title('One line can quietly weaken a website’s encryption.'),'Qryptex is a tool that catches that line before it goes live.'],
+[7,shop('before',1),'This shop has the newest kind of lock. Future quantum computers shouldn’t be able to pick it.'],
+[6,conf,'Someone follows old security advice and adds one line.'],
+[7,shop('after',0),'The shop looks exactly the same. But the browser now gets an older lock.'],
+[9.5,t=>cmd(0,t,16.5),'Qryptex starts both versions on a real server and connects as ten different visitors. All ten lose out.'],
+[8.5,t=>cmd(1,t,20),'It finds the exact line and explains the problem in words.'],
+[8.5,t=>cmd(2,t,20),'It repairs the line and keeps the lock the owner chose as a fallback.'],
+[6,t=>cmd(3,t,20),'Tested again on the real server: nobody loses anything.'],
+[11.5,site,t=>t<3.2?'Anyone can try it on the website, with nothing to install.':t<7.2?'It shows what happens to each visitor.':'And it shows, step by step, how each lock was picked.'],
+[7,title('Checked against real servers',`<div class=n><div><b>70,708</b>test connections predicted, none wrong</div><div><b>3</b>servers: nginx, Apache, HAProxy</div><div><b>62 of 388</b>real changes to lock lists weakened someone</div></div>`),'It also runs on GitHub, where it blocks a risky change and marks the line.'],
+[5,title('Qryptex','<p style="font-size:34px;margin:22px 0 0">Try it, or read the code:<br><b>github.com/Leviken24/QREPTEX</b></p>'),'Built by Leviken24. Free to use, MIT licence.']];
+const DUR=SC.reduce((a,s)=>a+s[0],0);const root=document.getElementById('root'),cap=document.getElementById('cap');
+function render(t){let i=0;while(i<SC.length-1&&t>=SC[i][0])t-=SC[i++][0];const [d,f,c]=SC[i];root.style.opacity=i===SC.length-1?ease(t*4):Math.min(ease(t*4),ease((d-t)*4));root.innerHTML=f(t);cap.textContent=typeof c==='function'?c(t):c}
+</script>

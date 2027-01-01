@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),g=await b.newPage({viewport:{width:1180,height:620},deviceScaleFactor:1.5});await g.goto('file://'+process.cwd()+'/../../docs/index.html');
+await g.locator('#presets button').nth(2).click();await g.evaluate(()=>document.fonts.ready);const y=await g.evaluate(()=>{const t=q=>document.querySelector(q).getBoundingClientRect().top+scrollY;return {try:t('#try'),who:t('#verdict'),why:t('#why')}});
+const top=y.try;await g.screenshot({path:'site.png',fullPage:true,clip:{x:0,y:top,width:1180,height:y.why-top+640}});console.log(JSON.stringify({who:y.who-top,why:y.why-top}));await b.close()})()
