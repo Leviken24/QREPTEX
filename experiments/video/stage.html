@@ -1,34 +1,162 @@
-<!doctype html><meta charset=utf-8><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=Spline+Sans+Mono&display=block"><style>
-*{box-sizing:border-box}body{margin:0;width:1280px;height:720px;overflow:hidden;background:#00a86b;color:#04140d;font:24px/1.4 "Schibsted Grotesk"}
-.s{position:absolute;inset:0;opacity:0}#cap{position:absolute;left:0;right:0;bottom:0;height:104px;background:#04140d;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 70px;font-size:29px;line-height:1.25;font-weight:600}
-h1{font-size:76px;line-height:1.04;font-weight:800;margin:0;max-width:15em}
-.win{position:absolute;border:3px solid #04140d;border-radius:10px;background:#fff;overflow:hidden}.bar{height:44px;background:#e9ecea;border-bottom:3px solid #04140d;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:18px}.bar i{width:13px;height:13px;border-radius:9px;background:#04140d}.bar span{margin-left:12px}
-.win img{display:block;width:100%}.badge{position:absolute;border:3px solid #04140d;border-radius:10px;padding:16px 22px;background:#fff}.badge b{display:block;font-size:34px;line-height:1.15;font-weight:800}.badge code,.mono,pre{font-family:"Spline Sans Mono"}
-.term{background:#04140d;color:#eef7f2}.term .bar{background:#12281f;color:#eef7f2}.term .bar i{background:#5d7469}pre{margin:0;padding:18px 22px;font-size:18px;line-height:1.5;white-space:pre-wrap}.r{color:#ff8fa9}.g{color:#3fe0a0}.R{background:#ffb3c6;color:#4a0418;padding:1px 8px;font-weight:700}.G{background:#3fe0a0;color:#04140d;padding:1px 8px;font-weight:700}.p{color:#3fe0a0}
-.n{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:44px}.n b{display:block;font-size:62px;line-height:1.1;font-weight:800}
+<!doctype html><meta charset=utf-8><title>Demo video stage</title><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=Spline+Sans+Mono:wght@400;600&display=block"><style>
+*{box-sizing:border-box}body{margin:0;width:1280px;height:720px;overflow:hidden;background:#00a86b;color:#04140d;font:22px/1.4 "Schibsted Grotesk"}
+#cap{position:absolute;left:0;right:0;top:0;height:136px;background:#04140d;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 70px;font-size:39px;line-height:1.18;font-weight:800;text-wrap:balance}
+#root{position:absolute;left:0;top:136px;width:1280px;height:584px;overflow:hidden}#root>svg{position:absolute;inset:0}
+.win{position:absolute;border:3px solid #04140d;border-radius:12px;background:#fff;overflow:hidden;box-shadow:10px 10px 0 #04140d33}.bar{height:40px;background:#e9ecea;border-bottom:3px solid #04140d;display:flex;align-items:center;gap:9px;padding:0 16px;font-size:18px;white-space:nowrap}.bar i{width:12px;height:12px;border-radius:9px;background:#04140d}.bar span{margin-left:10px}.win img{display:block;width:100%}
+.tag{position:absolute;border:3px solid #04140d;border-radius:10px;padding:12px 20px;background:#fff;display:flex;gap:14px;align-items:center;font-size:20px;line-height:1.2}.tag b{display:block;font:600 27px/1.2 "Spline Sans Mono"}.tag svg{width:46px;height:56px;flex:none}
+.term{background:#04140d;color:#eef7f2}.term .bar{background:#12281f}.term .bar i{background:#5d7469}pre{margin:0;padding:20px 26px;font:24px/1.5 "Spline Sans Mono";white-space:pre-wrap}.r{color:#ff8fa9}.g{color:#3fe0a0}.R{background:#ffb3c6;color:#4a0418;padding:2px 8px;font-weight:600}.G{background:#3fe0a0;color:#04140d;padding:2px 8px;font-weight:600}
+.grid{position:absolute;left:60px;right:60px;top:34px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.cell{border:3px solid #04140d;border-radius:10px;background:#fff;height:132px;padding:12px 14px;font-weight:800;font-size:20px;line-height:1.15;position:relative}.cell svg{position:absolute;left:14px;bottom:10px;width:46px;height:56px}.cell em{position:absolute;right:12px;bottom:12px;font-style:normal;font-weight:600;font-size:17px;text-align:right;line-height:1.15;width:110px}
+.big{font-weight:800;line-height:1}
 </style><div id=root></div><div id=cap></div><script>
-const T=[{"cmd": "qryptex files old/nginx.conf shop/nginx.conf", "out": "  \u001b[31mLOST      \u001b[0m port 443   OpenSSL 3.5 s_client               X25519MLKEM768 -> P-384  (no name sent, shop.example)\n  \u001b[31mLOST      \u001b[0m port 443   curl 8.5 (OpenSSL 3.5)             X25519MLKEM768 -> P-384  (no name sent, shop.example)\n  \u001b[31mLOST      \u001b[0m port 443   Python 3.13 (OpenSSL 3.5)          X25519MLKEM768 -> P-384  (no name sent, shop.example)\n  \u001b[31mLOST      \u001b[0m port 443   Node 22                            X25519MLKEM768 -> P-384  (no name sent, shop.example)\n  \u001b[31mLOST      \u001b[0m port 443   Go 1.27 crypto/tls                 X25519MLKEM768 -> P-384  (no name sent, shop.example)\n  \u001b[31mLOST      \u001b[0m port 443   Java default                       X25519MLKEM768 -> P-384  (no name sent, shop.example)\n  \u001b[31mLOST      \u001b[0m port 443   Chromium                           X25519MLKEM768 -> P-384  (no name sent, shop.example)\n  \u001b[31mLOST      \u001b[0m port 443   Java 25                            X25519MLKEM768 -> P-384  (no name sent, shop.example)\n  \u001b[31mLOST      \u001b[0m port 443   rustls (default provider)          X25519MLKEM768 -> P-384  (no name sent, shop.example)\n  \u001b[31mLOST      \u001b[0m port 443   Firefox 162                        X25519MLKEM768 -> P-384  (no name sent, shop.example)\n\u001b[1;31mBLOCK\u001b[0m  10 clients would lose post-quantum key exchange.\n", "sec": 0.9, "exit": 1}, {"cmd": "qryptex scan shop", "out": "\u001b[31mERROR  \u001b[0m  shop/nginx.conf:8\n         no quantum-safe group in this list, and the list replaces a default that has one\n         \u001b[32mfix: ssl_ecdh_curve X25519MLKEM768/secp384r1;\u001b[0m\n\u001b[1;31mRISK\u001b[0m  1 file read, 1 error, 0 warnings\nRun `qryptex fix shop` to see the repairs. They need OpenSSL 3.5 or later on the server.\n", "sec": 0.05, "exit": 1}, {"cmd": "qryptex fix shop --write", "out": "\u001b[31m--- shop/nginx.conf\u001b[0m\n\u001b[32m+++ shop/nginx.conf (fixed)\u001b[0m\n\u001b[0m@@ -7,3 +7,3 @@\u001b[0m\n\u001b[0m     ssl_protocols TLSv1.2 TLSv1.3;\u001b[0m\n\u001b[31m-    ssl_ecdh_curve secp384r1;\u001b[0m\n\u001b[32m+    ssl_ecdh_curve X25519MLKEM768/secp384r1;\u001b[0m\n\u001b[0m }\u001b[0m\n1 file changed.\nThe server needs OpenSSL 3.5 or later: older versions refuse these lists. Test with `nginx -t`, `apachectl configtest` or `haproxy -c` first.\n", "sec": 0.05, "exit": 0}, {"cmd": "qryptex files old/nginx.conf shop/nginx.conf", "out": "\u001b[1;32mPASS\u001b[0m  No client loses post-quantum key exchange.\n", "sec": 0.87, "exit": 0}],SITE={"who":543.765625,"why":1334.21875},esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const V={
+ "lines": [
+  {
+   "scene": "talk",
+   "text": "When you open a website, your browser and the site agree on a secret lock.",
+   "start": 0.9,
+   "end": 5.045
+  },
+  {
+   "scene": "talk",
+   "text": "It keeps your passwords and card numbers private.",
+   "start": 5.345,
+   "end": 8.006
+  },
+  {
+   "scene": "steal",
+   "text": "But someone can record that locked traffic today, and keep it.",
+   "start": 8.756,
+   "end": 12.163
+  },
+  {
+   "scene": "steal",
+   "text": "Years from now, a quantum computer may be able to open it.",
+   "start": 12.463,
+   "end": 15.783
+  },
+  {
+   "scene": "new",
+   "text": "So browsers and servers now have a new lock, designed to resist that.",
+   "start": 16.533,
+   "end": 20.614
+  },
+  {
+   "scene": "shop",
+   "text": "Here is a real test. This shop runs on a real server, and the browser reports the new lock.",
+   "start": 21.364,
+   "end": 27.23
+  },
+  {
+   "scene": "edit",
+   "text": "Then someone follows old security advice, and adds one line to the settings.",
+   "start": 27.98,
+   "end": 32.525
+  },
+  {
+   "scene": "same",
+   "text": "The shop looks exactly the same. But it is back on the old lock.",
+   "start": 33.275,
+   "end": 37.096
+  },
+  {
+   "scene": "logo",
+   "text": "No warning. No error. That is the problem Qryptex solves.",
+   "start": 37.846,
+   "end": 41.635
+  },
+  {
+   "scene": "grid",
+   "text": "It runs both versions of the settings on a real server, and connects as 15 different visitors.",
+   "start": 42.385,
+   "end": 47.969
+  },
+  {
+   "scene": "grid",
+   "text": "Ten of them lose the new lock.",
+   "start": 48.269,
+   "end": 49.931
+  },
+  {
+   "scene": "scan",
+   "text": "It points to the exact line, and says what is wrong.",
+   "start": 50.681,
+   "end": 53.495
+  },
+  {
+   "scene": "fix",
+   "text": "It repairs the line.",
+   "start": 54.245,
+   "end": 55.471
+  },
+  {
+   "scene": "pass",
+   "text": "Then it tests again. Nobody loses anything.",
+   "start": 56.221,
+   "end": 58.78
+  },
+  {
+   "scene": "hub",
+   "text": "On GitHub, it runs by itself. A risky change is stopped before it goes live.",
+   "start": 59.53,
+   "end": 64.646
+  },
+  {
+   "scene": "proof",
+   "text": "We compared its predictions with more than 70,000 real test connections. Every one matched.",
+   "start": 65.396,
+   "end": 71.2
+  },
+  {
+   "scene": "site",
+   "text": "You can try it on the website, with your own settings. Nothing to install.",
+   "start": 71.95,
+   "end": 76.185
+  },
+  {
+   "scene": "end",
+   "text": "One line can weaken a website. Qryptex catches it.",
+   "start": 76.935,
+   "end": 80.197
+  }
+ ],
+ "length": 83.397
+},T=[{"cmd": "qryptex files old/nginx.conf shop/nginx.conf", "out": "  \u001b[31mLOST      \u001b[0m port 443   OpenSSL 3.5 s_client               X25519MLKEM768 -> P-384  (no name sent, shop.example)\n  \u001b[31mLOST      \u001b[0m port 443   curl 8.5 (OpenSSL 3.5)             X25519MLKEM768 -> P-384  (no name sent, shop.example)\n  \u001b[31mLOST      \u001b[0m port 443   Python 3.13 (OpenSSL 3.5)          X25519MLKEM768 -> P-384  (no name sent, shop.example)\n  \u001b[31mLOST      \u001b[0m port 443   Node 22                            X25519MLKEM768 -> P-384  (no name sent, shop.example)\n  \u001b[31mLOST      \u001b[0m port 443   Go 1.27 crypto/tls                 X25519MLKEM768 -> P-384  (no name sent, shop.example)\n  \u001b[31mLOST      \u001b[0m port 443   Java default                       X25519MLKEM768 -> P-384  (no name sent, shop.example)\n  \u001b[31mLOST      \u001b[0m port 443   Chromium                           X25519MLKEM768 -> P-384  (no name sent, shop.example)\n  \u001b[31mLOST      \u001b[0m port 443   Java 25                            X25519MLKEM768 -> P-384  (no name sent, shop.example)\n  \u001b[31mLOST      \u001b[0m port 443   rustls (default provider)          X25519MLKEM768 -> P-384  (no name sent, shop.example)\n  \u001b[31mLOST      \u001b[0m port 443   Firefox 162                        X25519MLKEM768 -> P-384  (no name sent, shop.example)\n\u001b[1;31mBLOCK\u001b[0m  10 clients would lose post-quantum key exchange.\n", "sec": 0.9, "exit": 1}, {"cmd": "qryptex scan shop", "out": "\u001b[31mERROR  \u001b[0m  shop/nginx.conf:8\n         no quantum-safe group in this list, and the list replaces a default that has one\n         \u001b[32mfix: ssl_ecdh_curve X25519MLKEM768/secp384r1;\u001b[0m\n\u001b[1;31mRISK\u001b[0m  1 file read, 1 error, 0 warnings\nRun `qryptex fix shop` to see the repairs. They need OpenSSL 3.5 or later on the server.\n", "sec": 0.05, "exit": 1}, {"cmd": "qryptex fix shop --write", "out": "\u001b[31m--- shop/nginx.conf\u001b[0m\n\u001b[32m+++ shop/nginx.conf (fixed)\u001b[0m\n\u001b[0m@@ -7,3 +7,3 @@\u001b[0m\n\u001b[0m     ssl_protocols TLSv1.2 TLSv1.3;\u001b[0m\n\u001b[31m-    ssl_ecdh_curve secp384r1;\u001b[0m\n\u001b[32m+    ssl_ecdh_curve X25519MLKEM768/secp384r1;\u001b[0m\n\u001b[0m }\u001b[0m\n1 file changed.\nThe server needs OpenSSL 3.5 or later: older versions refuse these lists. Test with `nginx -t`, `apachectl configtest` or `haproxy -c` first.\n", "sec": 0.05, "exit": 0}, {"cmd": "qryptex files old/nginx.conf shop/nginx.conf", "out": "\u001b[1;32mPASS\u001b[0m  No client loses post-quantum key exchange.\n", "sec": 0.87, "exit": 0}],SITE={"who":543.765625,"why":1334.21875};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),cl=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=cl(x);return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k,pop=x=>{x=cl(x);return x===0?0:1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)};
+// lock: state ok | old | open
+const lk=(ok,lift=0,body)=>`<path d="M13 31V${18-lift*5}a12 12 0 0 1 24 0v${13-lift*8}" fill="none" stroke="#04140d" stroke-width="5" stroke-linecap="round"/><rect x="5" y="29" width="40" height="28" rx="5" fill="${body||(ok?'#00c47d':'#ffb3c6')}" stroke="#04140d" stroke-width="3"/>${ok?'<path d="M16 42l6 6 12-12" fill="none" stroke="#04140d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>':'<circle cx="25" cy="40" r="4" fill="#04140d"/><path d="M25 42v8" stroke="#04140d" stroke-width="4" stroke-linecap="round"/>'}`;
+const lock=(ok,lift=0)=>`<svg viewBox="0 0 50 60" style="overflow:visible">${lk(ok,lift)}</svg>`;
+const at=(x,y,s,c,o=1)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}">${c}</g>`;
+const svg=c=>`<svg viewBox="0 0 1280 584" width="1280" height="584">${c}</svg>`,txt=(x,y,s,c,a='middle',e='')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="800" text-anchor="${a}" fill="#04140d" ${e}>${c}</text>`;
+const laptop=`<rect x="0" y="0" width="250" height="160" rx="12" fill="#04140d"/><rect x="12" y="12" width="226" height="136" rx="4" fill="#fff7e8"/><rect x="12" y="12" width="226" height="30" fill="#e4572e"/><text x="24" y="33" font-size="17" font-weight="800" fill="#fff">Corner Shop</text><rect x="28" y="58" width="56" height="62" rx="5" fill="#fff" stroke="#04140d" stroke-width="2"/><circle cx="56" cy="88" r="14" fill="#e4572e"/><rect x="97" y="58" width="56" height="62" rx="5" fill="#fff" stroke="#04140d" stroke-width="2"/><path d="M108 78q16 30 36 6q-4 18-20 18T108 78z" fill="#f5c518"/><rect x="166" y="58" width="56" height="62" rx="5" fill="#fff" stroke="#04140d" stroke-width="2"/><rect x="183" y="72" width="22" height="36" rx="4" fill="#8fc7e8"/><path d="M-30 160h310l-18 22h-274z" fill="#04140d"/><path d="M-30 160h310l-4 5h-302z" fill="#3d5148"/>`;
+const server=`<rect width="170" height="200" rx="12" fill="#04140d"/>${[0,1,2].map(i=>`<rect x="14" y="${16+i*59}" width="142" height="48" rx="6" fill="#dfe8e3"/><path d="M14 ${52+i*59}h142v6a6 6 0 0 1-6 6h-130a6 6 0 0 1-6-6z" fill="#b9c9c0"/><circle cx="36" cy="${36+i*59}" r="6" fill="#00a86b"/><circle cx="56" cy="${36+i*59}" r="6" fill="#04140d"/><rect x="86" y="${31+i*59}" width="54" height="10" rx="5" fill="#04140d"/>`).join('')}`;
+const env=`<rect x="-32" y="-22" width="64" height="44" rx="5" fill="#fff" stroke="#04140d" stroke-width="3"/><path d="M-30 -18L0 6L30 -18" fill="none" stroke="#04140d" stroke-width="3" stroke-linejoin="round"/>`;
+const safeEnv=env+at(-13,-12,.52,lk(false,0,'#fff7e8'));
+const quantum=`<rect x="-110" y="0" width="220" height="16" rx="6" fill="#04140d"/>${[[100,20,34],[78,70,28],[54,116,24],[32,158,20]].map(([w,y,h],i)=>`<rect x="${-w}" y="${y}" width="${2*w}" height="14" rx="7" fill="#f5c518" stroke="#04140d" stroke-width="3"/>${[-.7,-.25,.25,.7].map(k=>`<path d="M${w*k} ${y+14}v${h+6}" stroke="#04140d" stroke-width="4"/>`).join('')}`).join('')}<rect x="-26" y="196" width="52" height="34" rx="6" fill="#f5c518" stroke="#04140d" stroke-width="3"/>`;
+const win=(k,l,t,w,h,title,body,o=1)=>`<div class="win ${k}" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px;opacity:${o}"><div class=bar><i></i><i></i><i></i><span>${title}</span></div>${body}</div>`;
+const tag=(l,t,w,ok,top,name,o)=>`<div class=tag style="left:${l}px;top:${t+18*(1-o)}px;width:${w}px;opacity:${o};background:${ok?'#fff':'#ffd6e0'}">${lock(ok)}<div>${top}<b>${name}</b></div></div>`;
 const ansi=s=>esc(s).replace(/\x1b\[1;31m(.*?)\x1b\[0m/g,'<span class=R>$1</span>').replace(/\x1b\[1;32m(.*?)\x1b\[0m/g,'<span class=G>$1</span>').replace(/\x1b\[31m(.*?)\x1b\[0m/g,'<span class=r>$1</span>').replace(/\x1b\[32m(.*?)\x1b\[0m/g,'<span class=g>$1</span>').replace(/\x1b\[\d+m/g,'');
-const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
-const win=(k,l,t,w,h,title,body)=>`<div class="win ${k}" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px"><div class=bar><i></i><i></i><i></i><span>${title}</span></div>${body}</div>`;
-const cmd=(i,t,fs=18)=>{const c=T[i],n=Math.floor(t*28),typed=c.cmd.slice(0,n),t0=c.cmd.length/28+.5;const L=c.out.replace(/\n+$/,'').split('\n'),k=Math.floor((t-t0)*12);return win('term',50,46,1180,544,'Terminal',`<pre style="font-size:${fs}px"><span class=p>$</span> ${esc(typed)}${t<t0?'<span class=p>▌</span>':''}\n${t<t0?'':ansi(L.slice(0,k+1).join('\n'))}</pre>`)};
-const conf=t=>{const line='    ssl_ecdh_curve secp384r1;';const n=Math.max(0,Math.floor((t-1)*18));return win('term',50,46,1180,544,'nginx.conf, the shop’s settings file',`<pre style="font-size:28px">server {\n    listen 443 ssl;\n    server_name shop.example;\n    ssl_protocols TLSv1.2 TLSv1.3;\n<span class=${n>=line.length?'R':'r'}>${line.slice(0,n)}</span>${t>1&&n<line.length?'<span class=p>▌</span>':''}\n}</pre>`)};
-const shop=(f,ok)=>t=>win('',50,40,830,514,'https://shop.example',`<img src="${f}.jpg">`)+`<div class=badge style="left:${840-30*ease(t-.7)+30}px;top:170px;width:380px;opacity:${ease((t-.7)*2)};background:${ok?'#fff':'#ffd6e0'}">${ok?'Quantum-safe lock':'Older lock'}<b class=mono>${ok?'X25519MLKEM768':'P-384'}</b><div style="font-size:18px;margin-top:8px">as reported by the browser</div></div>`;
-const LOCK=t=>`<svg viewBox="0 0 50 60" style="overflow:visible;position:absolute;right:90px;top:${95-10*ease(t)}px;width:330px"><path d="M13 30V${18-4*ease((t-1.5)*1.5)}a12 12 0 0 1 24 0v${12-9*ease((t-1.5)*1.5)}" fill="none" stroke="#04140d" stroke-width="5" stroke-linecap="round"/><rect x="5" y="28" width="40" height="29" rx="5" fill="#fff" stroke="#04140d" stroke-width="3"/><path opacity="${1-ease((t-1.5)*1.5)}" d="M16 42l6 6 12-12" fill="none" stroke="#04140d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const title=(a,b='')=>t=>`<div style="position:absolute;left:80px;top:${150-12*ease(t*1.4)}px;width:1120px"><h1>${a}</h1>${b}</div>`;
-const site=t=>{const y=t<3?0:t<7?ease((t-3)/1)*SITE.who:SITE.who+ease((t-7)/1)*(SITE.why-SITE.who-20);return win('',50,20,1180,584,'The website: paste your settings and see who is affected',`<div style="height:540px;overflow:hidden"><img src="site.png" style="transform:translateY(${-y}px)"></div>`)};
-const SC=[
-[5,t=>LOCK(t)+title('One line can quietly weaken a website’s encryption.')(t).replace('width:1120px','width:700px'),'Qryptex is a tool that catches that line before it goes live.'],
-[7,shop('before',1),'This shop has the newest kind of lock. Future quantum computers shouldn’t be able to pick it.'],
-[6,conf,'Someone follows old security advice and adds one line.'],
-[7,shop('after',0),'The shop looks exactly the same. But the browser now gets an older lock.'],
-[9.5,t=>cmd(0,t,16.5),'Qryptex starts both versions on a real server and connects as 15 different visitors. Ten lose the new lock.'],
-[8.5,t=>cmd(1,t,20),'It finds the exact line and explains the problem in words.'],
-[8.5,t=>cmd(2,t,20),'It repairs the line and keeps the lock the owner chose as a fallback.'],
-[6,t=>cmd(3,t,20),'Tested again on the real server: nobody loses anything.'],
-[11.5,site,t=>t<3.2?'Anyone can try it on the website, with nothing to install.':t<7.2?'It shows what happens to each visitor.':'And it shows, step by step, how each lock was picked.'],
-[7,title('Checked against real servers',`<div class=n><div><b>70,708</b>test connections predicted, none wrong</div><div><b>3</b>servers: nginx, Apache, HAProxy</div><div><b>62 of 388</b>real edits in projects with their own lock list took the new lock from someone. In ordinary projects, 0 of 280</div></div>`),'It also runs on GitHub, where it blocks a risky change and marks the line.'],
-[5,t=>LOCK(0)+title('Qryptex','<p style="font-size:34px;margin:22px 0 0">Try it, or read the code:<br><b>github.com/Leviken24/QREPTEX</b></p>')(t).replace('width:1120px','width:720px'),'Built by Leviken24. Free to use, MIT licence.']];
-const DUR=SC.reduce((a,s)=>a+s[0],0);const root=document.getElementById('root'),cap=document.getElementById('cap');
-function render(t){let i=0;while(i<SC.length-1&&t>=SC[i][0])t-=SC[i++][0];const [d,f,c]=SC[i];root.style.opacity=i===SC.length-1?ease(t*4):Math.min(ease(t*4),ease((d-t)*4));root.innerHTML=f(t);cap.textContent=typeof c==='function'?c(t):c}
+const term=(c,lines,t,cps=34)=>{const n=Math.floor(t*cps),t0=c.length/cps+.25,k=Math.floor((t-t0)*9);return `<pre><span class=g>$</span> ${esc(c.slice(0,n))}${t<t0?'<span class=g>▌</span>':''}\n${t<t0?'':ansi(lines.slice(0,k+1).join('\n'))}</pre>`};
+const road=`<path d="M330 330H930" stroke="#04140d" stroke-width="6" stroke-dasharray="2 18" stroke-linecap="round"/>`;
+const N=[["Chrome",1],["Firefox",1],["Java 25",1],["Java (default)",1],["Node.js",1],["Python",1],["Go",1],["Rust (rustls)",1],["curl",1],["OpenSSL 3.5",1],["Java 21",0],["Java 17",0],["OpenSSL 3.0",0],["GnuTLS",0],["Go, new lock off",0]];
+const grid=(t,after,t2)=>`<div class=grid>${N.map(([n,pq],i)=>{const on=pop((t-i*.09)*2.6),f=after&&pq?cl((t2-i*.1)*4):0,ok=pq&&f<.5,s=f>0&&f<1?Math.abs(1-2*f):1;return `<div class=cell style="opacity:${cl(on)};transform:scale(${mix(.7,1,on)*1}) scaleX(${Math.max(.05,s)});background:${pq&&f>=.5?'#ffd6e0':pq?'#fff':'#dfe8e3'}">${n}${lock(ok)}<em>${ok?'new lock':pq?'loses the new lock':'old lock all along'}</em></div>`}).join('')}</div>`;
+const scan=T[1].out.trimEnd().split('\n').slice(0,4),fix=T[2].out.trimEnd().split('\n');
+const SC={
+talk:(t,s)=>{const d=pop((t-.4)*1.5),c=ease((t-2.6)*2.5),p=t-s[1]+.2;return svg(road+[0,1,2].map(i=>{const x=((Math.max(0,p)*.34+i/3)%1);return p>0?at(mix(340,920,x),330,1,env,cl(Math.min(x,1-x)*8)):''}).join('')+at(80,230,1,laptop)+at(960,226,1,server)+at(640-25*3.6,mix(-260,150,d),3.6,lk(true,1-c,'#fff'))+txt(205,460,26,'Your browser')+txt(1045,466,26,'The website')+(p>0?txt(640,440,26,'Locked messages','middle',`opacity="${cl(p*2)}"`):''))},
+steal:(t,s)=>{const q=t-s[1]+.1,k=ease(q*1.6);if(k<1){const n=Math.min(6,Math.floor(Math.max(0,t-.5)*1.7));var a=svg(`<g opacity="${1-k}">`+at(80,90,1,laptop)+at(960,80,1,server)+`<path d="M360 180H930" stroke="#04140d" stroke-width="6" stroke-dasharray="2 18" stroke-linecap="round"/>`+[0,1,2].map(i=>{const x=((t*.3+i/3)%1);return at(mix(360,920,x),180,1,safeEnv,cl(Math.min(x,1-x)*8))}).join('')+[...Array(6).keys()].map(i=>{const z=ease((t-.5-i*.55)*1.5);return z>0?at(640+(i%3-1)*76,mix(185,350+Math.floor(i/3)*52,z),1,safeEnv):''}).join('')+`<path d="M500 320v140h280V320" fill="none" stroke="#04140d" stroke-width="12" stroke-linejoin="round"/>`+txt(640,505,28,'Copied and kept')+`</g>`)}else a='';
+ const o=ease((q-1.9)*1.8);return a+svg(`<g opacity="${k}">`+at(330,120,1.25,quantum)+txt(330,470,28,'A future quantum computer')+`<path d="M490 270h${mix(0,190,ease((q-.7)*1.4))}" stroke="#f5c518" stroke-width="12" stroke-linecap="round"/>`+at(880,300,3.1,`<path d="M-32 -22L0 -46L32 -22" fill="#dfe8e3" stroke="#04140d" stroke-width="3" opacity="${o}"/>`+`<g transform="translate(0 ${-34*o})" opacity="${o}"><rect x="-25" y="-20" width="50" height="40" rx="3" fill="#ffd6e0" stroke="#04140d" stroke-width="2"/><text y="-9" font-size="7.4" font-weight="800" text-anchor="middle" fill="#4a0418">Card number</text><text y="1" font-size="7" text-anchor="middle" fill="#4a0418">•••• 1234</text></g>`+`<rect x="-32" y="-22" width="64" height="44" rx="5" fill="#fff" stroke="#04140d" stroke-width="3"/><path d="M-30 -18L0 6L30 -18" fill="none" stroke="#04140d" stroke-width="3" stroke-linejoin="round"/>`+at(-13,-12-14*o,.52,lk(false,o,'#fff7e8'),1-o))+`</g>`)},
+new:t=>{const k=pop((t-.9)*1.7);return svg(at(mix(540,250,ease((t-.5)*1.6)),110,4,lk(false,0,'#fff7e8'))+txt(mix(640,350,ease((t-.5)*1.6)),420,32,'Old lock')+`<g opacity="${cl(k)}">`+at(930-25*mix(3,5.4,k),70,mix(3,5.4,k),lk(true,0,'#fff'))+txt(930,470,38,'New lock')+`<text x="930" y="512" font-size="25" text-anchor="middle" font-family="Spline Sans Mono">X25519MLKEM768</text></g>`+`<path d="M500 240h${mix(0,180,ease((t-1)*2))}" stroke="#04140d" stroke-width="10" stroke-linecap="round"/>${t>1.5?'<path d="M655 212l32 28l-32 28" fill="none" stroke="#04140d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>':''}`)},
+shop:(t,s,d)=>win('',90,mix(70,30,ease(t*2)),800,490,'https://shop.example',`<img src="before.jpg">`)+tag(800,210,420,1,'The browser says','X25519MLKEM768',ease((t-3)*2)),
+edit:t=>{const l='    ssl_ecdh_curve secp384r1;',n=Math.max(0,Math.floor((t-2)*17));return win('term',140,30,1000,430,'The shop’s settings file',`<pre style="font-size:31px">server {\n    listen 443 ssl;\n    server_name shop.example;\n    ssl_protocols TLSv1.2 TLSv1.3;\n${n?`<span class=${n>=l.length?'R':'r'}>${l.slice(0,n)}</span>`:''}${t>1.6&&n<l.length?'<span class=r>▌</span>':''}\n}</pre>`)},
+same:t=>{const o=ease((t-2.6)*2);return win('',40,30,585,374,'Before',`<img src="before.jpg">`)+win('',655,30,585,374,'After',`<img src="after.jpg">`)+tag(110,360,440,1,'New lock','X25519MLKEM768',1)+tag(725,360,440,0,'Old lock','P-384',o)},
+logo:(t,s)=>{const k=pop((t-1.9)*1.8);return svg(at(640-25*4.4,mix(160,20,cl(k)),4.4,lk(t>1.9,t>1.9?0:0,t>1.9?'#fff':'#ffb3c6'))+`<text x="640" y="430" font-size="${mix(60,118,cl(k))}" font-weight="800" text-anchor="middle" opacity="${cl(k)}">Qryptex</text>`)},
+grid:(t,s)=>grid(t,1,t-s[1]),
+scan:t=>{const h=t>2.1;return win('term',60,30,1160,430,'Real output from the tool',`<div style="font-size:0">${term('qryptex scan shop',scan,t,30)}</div>`).replace('<pre>','<pre style="font-size:22px">')+(h?svg(`<rect x="198" y="${123}" width="250" height="40" rx="8" fill="none" stroke="#f5c518" stroke-width="5" opacity="${cl((t-2.1)*4)}"/>`):'')},
+fix:t=>{const a='ssl_ecdh_curve secp384r1;',b='ssl_ecdh_curve X25519MLKEM768/secp384r1;',k=ease((t-.5)*2);return win('term',60,60,1160,330,'shop/nginx.conf',`<pre style="font-size:31px;line-height:2"><span class=r style="text-decoration:${k>.5?'line-through':'none'}">- ${a}</span>\n<span class=G style="opacity:${ease((t-.8)*2.5)}">+ ${b}</span></pre>`)},
+pass:t=>grid(t+2,0,0)+`<div class=tag style="left:390px;top:${mix(600,232,pop((t-1.5)*1.8))}px;width:500px;padding:26px 30px;background:#04140d;color:#fff"><svg viewBox="0 0 50 60" style="width:70px;height:84px;background:#00a86b;border-radius:8px;padding:6px">${lk(true,0,'#fff')}</svg><div style="font-size:26px">Real result<b style="font-size:42px;color:#3fe0a0">PASS</b></div></div>`,
+hub:t=>{const k=pop((t-2.3)*1.8);return win('',100,30,1080,440,'What the real GitHub check reported on this change (redrawn)',`<pre style="font-size:24px;padding:18px 26px;color:#04140d">7      ssl_protocols TLSv1.2 TLSv1.3;\n<span style="background:#d5f5e6">8 +    ssl_ecdh_curve secp384r1;                              </span></pre><div style="margin:0 26px;border:3px solid #a3143c;border-radius:10px;padding:16px 22px;background:#ffe9ee;opacity:${ease((t-1.3)*2)}"><b style="color:#a3143c">Error on line 8</b><br>no quantum-safe group in this list, and the list replaces a default that has one</div>`)+`<div style="position:absolute;right:120px;top:360px;transform:rotate(-5deg) scale(${mix(2,1,cl(k))});opacity:${cl(k)};border:7px solid #a3143c;color:#a3143c;background:#fff;border-radius:12px;padding:6px 28px;font-size:54px;font-weight:800">Stopped</div>`},
+proof:t=>{const n=Math.round(70708*ease((t-.3)/3));return svg(txt(640,190,150,n.toLocaleString('en-US'),'middle')+txt(640,245,30,'real test connections compared')+[['nginx','22,000'],['Apache','37,708'],['HAProxy','11,000']].map(([a,b],i)=>{const k=pop((t-1.2-i*.35)*2),x=230+i*410;return `<g opacity="${cl(k)}" transform="translate(0 ${30*(1-cl(k))})"><rect x="${x-170}" y="300" width="340" height="120" rx="12" fill="#fff" stroke="#04140d" stroke-width="3"/>${txt(x,355,34,a)}<text x="${x}" y="396" font-size="25" text-anchor="middle">${b}, none wrong</text></g>`}).join(''))},
+site:t=>{const y=t<1.6?0:t<3.6?ease((t-1.6)/.9)*SITE.who:SITE.who+ease((t-3.6)/.9)*(SITE.why-SITE.who-16);return win('',70,24,1140,520,'The Qryptex website',`<img src="site.png" style="transform:translateY(${-y*1134/1180}px)">`)},
+end:t=>svg(at(150,mix(60,40,ease(t)),6.4,lk(true,0,'#fff'))+txt(560,190,112,'Qryptex','start')+`<g opacity="${ease((t-1.2)*2)}"><text x="562" y="270" font-size="30">Try it, or read the code:</text>${txt(562,318,34,'leviken24.github.io/QREPTEX','start')}${txt(562,366,34,'github.com/Leviken24/QREPTEX','start')}<text x="562" y="420" font-size="24">Built by Leviken24. Free to use.</text></g>`)};
+const root=document.getElementById('root'),cap=document.getElementById('cap'),G=[];V.lines.forEach((l,i)=>{const g=G.at(-1);if(g&&g.n===l.scene)g.l.push(l);else G.push({n:l.scene,l:[l]})});G.forEach((g,i)=>{g.a=i?g.l[0].start-.35:0});G.forEach((g,i)=>g.b=i<G.length-1?G[i+1].a:V.length);
+function render(t){const g=G.find(g=>t<g.b)||G.at(-1),u=t-g.a,line=[...V.lines].reverse().find(l=>t>=l.start-.2&&l.scene===g.n)||g.l[0];root.innerHTML=SC[g.n](u,g.l.map(l=>l.start-g.a),g.b-g.a);root.style.opacity=t<.3||g.n==='end'&&0?ease(t/.3):Math.min(ease(u*6),t>V.length-.01?1:g.n==='end'?1:ease((g.b-t)*6));cap.textContent=line.text}
 </script>
