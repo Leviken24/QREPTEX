@@ -1,11 +1,14 @@
-# The tool checking its own repository. See the open example pull request for what a blocked change looks like.
-name: qryptex
-on: pull_request
+# The tool checking its own repository. The example/risky-change branch shows what a blocked change looks like.
+name: quantum-safe check
+on:
+  pull_request:
+  push: { branches: ["example/**"] }
 permissions: { contents: read }
 jobs:
-  quantum-safe:
+  qryptex:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - uses: ./
+        with: { base: origin/main }
