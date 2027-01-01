@@ -17,6 +17,8 @@ def probe_set(name):
         return C.default()
     if name == "all":
         return C.everyone()
+    if name == "cloudflare":
+        return {**C.default(), **C.documented()}
     return {k: v for k, v in C.everyone().items() if k in C.witness(name)}
 
 
@@ -56,7 +58,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog="qryptex", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="cmd", required=True)
     def common(x):
-        x.add_argument("--clients", default="default", help="default | witness | witness-all | all")
+        x.add_argument("--clients", default="default", help="default | witness | witness-all | all | cloudflare")
         x.add_argument("--static", action="store_true", help="predict with the OpenSSL model instead of running nginx")
         x.add_argument("--json", action="store_true"); x.add_argument("--nginx", help="nginx binary to replay on"); x.add_argument("--haproxy", help="haproxy binary to replay on")
         return x

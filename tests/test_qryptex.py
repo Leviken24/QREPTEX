@@ -108,6 +108,12 @@ def test_flat_hybrid_list_is_worse_than_the_default_for_retry_clients(tmp_path):
     assert main(["files", a, c, "--clients", "all"]) == 0   # '/' keeps it
 
 
+def test_site_behind_cloudflare_loses_what_browsers_keep(tmp_path):
+    a, b = conf(tmp_path, "a"), conf(tmp_path, "b", server="ssl_ecdh_curve X25519MLKEM768:X25519:P-256;")
+    assert main(["files", "--static", a, b]) == 0
+    assert main(["files", "--static", a, b, "--clients", "cloudflare"]) == 1
+
+
 HAP = os.environ.get("QRYPTEX_HAPROXY", "/home/user/src/haproxy/haproxy")
 needs_haproxy = pytest.mark.skipif(not os.path.exists(HAP), reason="needs haproxy on OpenSSL >= 3.5")
 

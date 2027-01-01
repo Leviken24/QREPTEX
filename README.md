@@ -13,7 +13,8 @@ that had a post-quantum group no longer gets one.
     python -m qryptex diff before.json after.json
 
 Exit status: 0 no loss, 1 loss, 2 could not decide. `--clients` picks `default` (out-of-the-box clients), `witness`
-(the minimum set that is still sound for them), `all` (adds configured clients) or `witness-all`.
+(the minimum set that is still sound for them), `all` (adds configured clients), `witness-all`, or `cloudflare` if the
+server sits behind Cloudflare. That client is built from Cloudflare's documentation, not recorded.
 
 Requires Python 3.10+ and `crossplane`. Replay also needs nginx on OpenSSL 3.5 or later (`QRYPTEX_NGINX`), or HAProxy
 on the same (`QRYPTEX_HAPROXY`).
@@ -29,6 +30,9 @@ on the same (`QRYPTEX_HAPROXY`).
 |---|---|---|
 | Ordinary TLS files | 280 | 0 |
 | Files that set a TLS group list | 388 | 62 (16%) |
+
+Behind Cloudflare, 102 or 103 of the same 388 edits (26%) are predicted to cost the Cloudflare-to-server leg its post-quantum group until
+Cloudflare has scanned the server and chosen to send the hybrid first.
 
 So the risk sits with people who write a group list, often to harden a site. It is not a property of nginx edits in general. Rules and
 intervals are in `PROTOCOL.md`.

@@ -4,6 +4,9 @@ def load(name):
     return {k: v for k, v in json.load(open(os.path.join(D, name + "_clients.json"))).items() if "error" not in v}
 def default(): return load("captured")
 def everyone(): return {**load("captured"), **load("configured")}
+def documented():
+    """Cloudflare's connection to an origin, built from its documentation by experiments/cloudflare.py, not recorded."""
+    return load("documented")
 def witness(name="witness"):
     """Offline minimum sets from experiments/witness_study.py (three-hybrid universe, any edit)."""
     want = {"witness": "default clients", "witness-all": "default + configured"}[name]

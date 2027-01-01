@@ -83,3 +83,14 @@ edit to an *ordinary* TLS-serving nginx file cost a client post-quantum key exch
 - Added after seeing the result: only 11 of the 280 recent edits have a group list on either side, and 5 change it. That is the likely reason for the gap.
 - Two faults in the static predictor were found and fixed: a `server_name` ending in a dot never matches, and nginx ignores case in
   `ssl_protocols`. Both samples were rerun and every count above stayed the same.
+
+---
+# A Cloudflare-type client (exploratory, added after the samples were read)
+Built from Cloudflare's documentation, not recorded; sources and rules are in `experiments/cloudflare.py`, output in `data/cloudflare.json`.
+- Before a zone is scanned (Free, Pro, Business) Cloudflare sends an X25519 share and only advertises the hybrid. The order of the advertised
+  groups is not documented, so all 120 orders were tried: 8 distinct behaviours, which differ on 414 of 6,330 server settings.
+- Of the 388 recent group-sample edits, 378 could be predicted. 102 or 103, depending on that order, cost this client its post-quantum group; 43 or 44 of
+  those cost no default client anything. Once a scan has chosen the hybrid the number is 61. In the general sample it is 1 of 280, and 0 after such a scan.
+- The five-client set is not sound for this client. Covering it in every possible order takes 8 probes (three hybrids).
+- The model matched live nginx in 15,000 probes and live HAProxy in 7,500. This checks the servers, not that Cloudflare behaves as documented.
+- Enterprise zones with no requirement set do not offer the hybrid, so no server edit can cost them one.

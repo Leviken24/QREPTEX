@@ -1,0 +1,385 @@
+{
+ "order": {
+  "Cloudflare origin, not yet scanned": {
+   "server_settings": 6330,
+   "distinct_behaviours": 8,
+   "settings_where_order_matters": 414
+  },
+  "Cloudflare origin, scan chose the hybrid": {
+   "server_settings": 6330,
+   "distinct_behaviours": 1,
+   "settings_where_order_matters": 0
+  },
+  "Cloudflare origin, scan chose P-256": {
+   "server_settings": 6330,
+   "distinct_behaviours": 8,
+   "settings_where_order_matters": 414
+  },
+  "Cloudflare origin, scan chose P-384": {
+   "server_settings": 6330,
+   "distinct_behaviours": 8,
+   "settings_where_order_matters": 414
+  }
+ },
+ "witness": [
+  {
+   "universe": "one hybrid",
+   "population": "default clients",
+   "cloudflare": "none",
+   "clients": 15,
+   "minimum_size": 3,
+   "example": [
+    "OpenSSL 3.5 s_client",
+    "curl 8.5 (OpenSSL 3.5)",
+    "Go 1.27 crypto/tls"
+   ],
+   "published_set_still_sound": true
+  },
+  {
+   "universe": "one hybrid",
+   "population": "default clients",
+   "cloudflare": "not yet scanned",
+   "clients": 23,
+   "minimum_size": 6,
+   "example": [
+    "OpenSSL 3.5 s_client",
+    "curl 8.5 (OpenSSL 3.5)",
+    "Go 1.27 crypto/tls",
+    "Cloudflare origin, not yet scanned #0",
+    "Cloudflare origin, not yet scanned #1",
+    "Cloudflare origin, not yet scanned #5"
+   ],
+   "published_set_still_sound": false
+  },
+  {
+   "universe": "one hybrid",
+   "population": "default clients",
+   "cloudflare": "all Cloudflare states",
+   "clients": 40,
+   "minimum_size": 10,
+   "example": [
+    "OpenSSL 3.5 s_client",
+    "curl 8.5 (OpenSSL 3.5)",
+    "Go 1.27 crypto/tls",
+    "Cloudflare origin, not yet scanned #0",
+    "Cloudflare origin, not yet scanned #2",
+    "Cloudflare origin, scan chose the hybrid #0",
+    "Cloudflare origin, scan chose P-256 #0",
+    "Cloudflare origin, scan chose P-256 #2",
+    "Cloudflare origin, scan chose P-384 #0",
+    "Cloudflare origin, scan chose P-384 #2"
+   ],
+   "published_set_still_sound": false
+  },
+  {
+   "universe": "one hybrid",
+   "population": "default + configured",
+   "cloudflare": "none",
+   "clients": 22,
+   "minimum_size": 8,
+   "example": [
+    "OpenSSL 3.5 s_client",
+    "curl 8.5 (OpenSSL 3.5)",
+    "Go 1.27 crypto/tls",
+    "OpenSSL retry (X25519 share only)",
+    "OpenSSL classical-first",
+    "OpenSSL hybrid-only",
+    "OpenSSL P-256 share, hybrid by retry",
+    "Go X25519 family only"
+   ],
+   "published_set_still_sound": true
+  },
+  {
+   "universe": "one hybrid",
+   "population": "default + configured",
+   "cloudflare": "not yet scanned",
+   "clients": 30,
+   "minimum_size": 10,
+   "example": [
+    "OpenSSL 3.5 s_client",
+    "curl 8.5 (OpenSSL 3.5)",
+    "Go 1.27 crypto/tls",
+    "OpenSSL retry (X25519 share only)",
+    "OpenSSL classical-first",
+    "OpenSSL hybrid-only",
+    "OpenSSL P-256 share, hybrid by retry",
+    "Go X25519 family only",
+    "Cloudflare origin, not yet scanned #1",
+    "Cloudflare origin, not yet scanned #5"
+   ],
+   "published_set_still_sound": false
+  },
+  {
+   "universe": "one hybrid",
+   "population": "default + configured",
+   "cloudflare": "all Cloudflare states",
+   "clients": 47,
+   "minimum_size": 13,
+   "example": [
+    "curl 8.5 (OpenSSL 3.5)",
+    "Go 1.27 crypto/tls",
+    "OpenSSL retry (X25519 share only)",
+    "OpenSSL classical-first",
+    "OpenSSL hybrid-only",
+    "OpenSSL P-256 share, hybrid by retry",
+    "Go X25519 family only",
+    "Cloudflare origin, not yet scanned #2",
+    "Cloudflare origin, scan chose the hybrid #0",
+    "Cloudflare origin, scan chose P-256 #0",
+    "Cloudflare origin, scan chose P-256 #2",
+    "Cloudflare origin, scan chose P-384 #0",
+    "Cloudflare origin, scan chose P-384 #2"
+   ],
+   "published_set_still_sound": false
+  },
+  {
+   "universe": "three hybrids",
+   "population": "default clients",
+   "cloudflare": "none",
+   "clients": 15,
+   "minimum_size": 5,
+   "example": [
+    "OpenSSL 3.5 s_client",
+    "curl 8.5 (OpenSSL 3.5)",
+    "Go 1.27 crypto/tls",
+    "rustls (default provider)",
+    "Firefox 162"
+   ],
+   "published_set_still_sound": true
+  },
+  {
+   "universe": "three hybrids",
+   "population": "default clients",
+   "cloudflare": "not yet scanned",
+   "clients": 23,
+   "minimum_size": 8,
+   "example": [
+    "OpenSSL 3.5 s_client",
+    "curl 8.5 (OpenSSL 3.5)",
+    "Go 1.27 crypto/tls",
+    "rustls (default provider)",
+    "Firefox 162",
+    "Cloudflare origin, not yet scanned #0",
+    "Cloudflare origin, not yet scanned #1",
+    "Cloudflare origin, not yet scanned #5"
+   ],
+   "published_set_still_sound": false
+  },
+  {
+   "universe": "three hybrids",
+   "population": "default clients",
+   "cloudflare": "all Cloudflare states",
+   "clients": 40,
+   "minimum_size": 12,
+   "example": [
+    "OpenSSL 3.5 s_client",
+    "curl 8.5 (OpenSSL 3.5)",
+    "Go 1.27 crypto/tls",
+    "rustls (default provider)",
+    "Firefox 162",
+    "Cloudflare origin, not yet scanned #0",
+    "Cloudflare origin, not yet scanned #2",
+    "Cloudflare origin, scan chose the hybrid #0",
+    "Cloudflare origin, scan chose P-256 #0",
+    "Cloudflare origin, scan chose P-256 #2",
+    "Cloudflare origin, scan chose P-384 #0",
+    "Cloudflare origin, scan chose P-384 #2"
+   ],
+   "published_set_still_sound": false
+  },
+  {
+   "universe": "three hybrids",
+   "population": "default + configured",
+   "cloudflare": "none",
+   "clients": 22,
+   "minimum_size": 12,
+   "example": [
+    "OpenSSL 3.5 s_client",
+    "curl 8.5 (OpenSSL 3.5)",
+    "Go 1.27 crypto/tls",
+    "rustls (default provider)",
+    "Firefox 162",
+    "OpenSSL retry (X25519 share only)",
+    "OpenSSL classical-first",
+    "OpenSSL hybrid-only",
+    "OpenSSL P-256 share, hybrid by retry",
+    "Go CNSA (P-384 hybrid)",
+    "Go FIPS (P-256 hybrid)",
+    "Go X25519 family only"
+   ],
+   "published_set_still_sound": true
+  },
+  {
+   "universe": "three hybrids",
+   "population": "default + configured",
+   "cloudflare": "not yet scanned",
+   "clients": 30,
+   "minimum_size": 14,
+   "example": [
+    "OpenSSL 3.5 s_client",
+    "curl 8.5 (OpenSSL 3.5)",
+    "Go 1.27 crypto/tls",
+    "rustls (default provider)",
+    "Firefox 162",
+    "OpenSSL retry (X25519 share only)",
+    "OpenSSL classical-first",
+    "OpenSSL hybrid-only",
+    "OpenSSL P-256 share, hybrid by retry",
+    "Go CNSA (P-384 hybrid)",
+    "Go FIPS (P-256 hybrid)",
+    "Go X25519 family only",
+    "Cloudflare origin, not yet scanned #1",
+    "Cloudflare origin, not yet scanned #5"
+   ],
+   "published_set_still_sound": false
+  },
+  {
+   "universe": "three hybrids",
+   "population": "default + configured",
+   "cloudflare": "all Cloudflare states",
+   "clients": 47,
+   "minimum_size": 17,
+   "example": [
+    "curl 8.5 (OpenSSL 3.5)",
+    "Go 1.27 crypto/tls",
+    "rustls (default provider)",
+    "Firefox 162",
+    "OpenSSL retry (X25519 share only)",
+    "OpenSSL classical-first",
+    "OpenSSL hybrid-only",
+    "OpenSSL P-256 share, hybrid by retry",
+    "Go CNSA (P-384 hybrid)",
+    "Go FIPS (P-256 hybrid)",
+    "Go X25519 family only",
+    "Cloudflare origin, not yet scanned #2",
+    "Cloudflare origin, scan chose the hybrid #0",
+    "Cloudflare origin, scan chose P-256 #0",
+    "Cloudflare origin, scan chose P-256 #2",
+    "Cloudflare origin, scan chose P-384 #0",
+    "Cloudflare origin, scan chose P-384 #2"
+   ],
+   "published_set_still_sound": false
+  }
+ ],
+ "live": {
+  "nginx_probes": 15000,
+  "nginx_mismatches": 0,
+  "haproxy_probes": 7500,
+  "haproxy_mismatches": 0
+ },
+ "replay": {
+  "group sample": {
+   "edits": 388,
+   "predicted": 378,
+   "losses": {
+    "any state": 112,
+    "Cloudflare origin, scan chose the hybrid #0": 61,
+    "Cloudflare origin, scan chose P-384 #2": 106,
+    "Cloudflare origin, scan chose P-256 #2": 104,
+    "Cloudflare origin, scan chose P-256 #0": 96,
+    "Cloudflare origin, scan chose P-256 #4": 103,
+    "Cloudflare origin, not yet scanned #1": 102,
+    "Cloudflare origin, scan chose P-256 #6": 99,
+    "Cloudflare origin, not yet scanned #2": 103,
+    "Cloudflare origin, not yet scanned #3": 103,
+    "Cloudflare origin, scan chose P-384 #3": 106,
+    "Cloudflare origin, scan chose P-256 #5": 99,
+    "Cloudflare origin, scan chose P-384 #6": 101,
+    "Cloudflare origin, scan chose P-384 #5": 101,
+    "Cloudflare origin, not yet scanned #0": 102,
+    "Cloudflare origin, scan chose P-256 #7": 97,
+    "Cloudflare origin, scan chose P-256 #3": 104,
+    "Cloudflare origin, scan chose P-256 #1": 103,
+    "Cloudflare origin, not yet scanned #6": 103,
+    "Cloudflare origin, scan chose P-384 #0": 92,
+    "Cloudflare origin, scan chose P-384 #4": 106,
+    "Cloudflare origin, not yet scanned #7": 102,
+    "Cloudflare origin, scan chose P-384 #1": 106,
+    "Cloudflare origin, not yet scanned #4": 102,
+    "Cloudflare origin, not yet scanned #5": 103,
+    "Cloudflare origin, scan chose P-384 #7": 92
+   },
+   "losses_no_default_client_sees": {
+    "any state": 51,
+    "Cloudflare origin, scan chose P-384 #2": 47,
+    "Cloudflare origin, scan chose P-256 #2": 45,
+    "Cloudflare origin, scan chose P-256 #0": 37,
+    "Cloudflare origin, scan chose P-256 #4": 44,
+    "Cloudflare origin, not yet scanned #1": 43,
+    "Cloudflare origin, scan chose P-256 #6": 40,
+    "Cloudflare origin, not yet scanned #2": 44,
+    "Cloudflare origin, not yet scanned #3": 44,
+    "Cloudflare origin, scan chose P-384 #3": 47,
+    "Cloudflare origin, scan chose P-256 #5": 40,
+    "Cloudflare origin, scan chose P-384 #6": 42,
+    "Cloudflare origin, scan chose P-384 #5": 42,
+    "Cloudflare origin, not yet scanned #0": 43,
+    "Cloudflare origin, scan chose P-256 #7": 38,
+    "Cloudflare origin, scan chose P-256 #3": 45,
+    "Cloudflare origin, scan chose P-256 #1": 44,
+    "Cloudflare origin, not yet scanned #6": 44,
+    "Cloudflare origin, scan chose P-384 #4": 47,
+    "Cloudflare origin, not yet scanned #7": 43,
+    "Cloudflare origin, scan chose P-384 #1": 47,
+    "Cloudflare origin, not yet scanned #4": 43,
+    "Cloudflare origin, not yet scanned #5": 44,
+    "Cloudflare origin, scan chose P-384 #0": 33,
+    "Cloudflare origin, scan chose P-384 #7": 33
+   }
+  },
+  "general sample": {
+   "edits": 280,
+   "predicted": 280,
+   "losses": {
+    "any state": 1,
+    "Cloudflare origin, scan chose P-384 #2": 1,
+    "Cloudflare origin, scan chose P-256 #2": 1,
+    "Cloudflare origin, scan chose P-256 #0": 1,
+    "Cloudflare origin, scan chose P-256 #4": 1,
+    "Cloudflare origin, not yet scanned #1": 1,
+    "Cloudflare origin, scan chose P-256 #6": 1,
+    "Cloudflare origin, not yet scanned #2": 1,
+    "Cloudflare origin, not yet scanned #3": 1,
+    "Cloudflare origin, scan chose P-384 #3": 1,
+    "Cloudflare origin, scan chose P-256 #5": 1,
+    "Cloudflare origin, scan chose P-384 #6": 1,
+    "Cloudflare origin, scan chose P-384 #5": 1,
+    "Cloudflare origin, not yet scanned #0": 1,
+    "Cloudflare origin, scan chose P-256 #7": 1,
+    "Cloudflare origin, scan chose P-256 #3": 1,
+    "Cloudflare origin, scan chose P-256 #1": 1,
+    "Cloudflare origin, not yet scanned #6": 1,
+    "Cloudflare origin, scan chose P-384 #4": 1,
+    "Cloudflare origin, not yet scanned #7": 1,
+    "Cloudflare origin, scan chose P-384 #1": 1,
+    "Cloudflare origin, not yet scanned #4": 1,
+    "Cloudflare origin, not yet scanned #5": 1
+   },
+   "losses_no_default_client_sees": {
+    "any state": 1,
+    "Cloudflare origin, scan chose P-384 #2": 1,
+    "Cloudflare origin, scan chose P-256 #2": 1,
+    "Cloudflare origin, scan chose P-256 #0": 1,
+    "Cloudflare origin, scan chose P-256 #4": 1,
+    "Cloudflare origin, not yet scanned #1": 1,
+    "Cloudflare origin, scan chose P-256 #6": 1,
+    "Cloudflare origin, not yet scanned #2": 1,
+    "Cloudflare origin, not yet scanned #3": 1,
+    "Cloudflare origin, scan chose P-384 #3": 1,
+    "Cloudflare origin, scan chose P-256 #5": 1,
+    "Cloudflare origin, scan chose P-384 #6": 1,
+    "Cloudflare origin, scan chose P-384 #5": 1,
+    "Cloudflare origin, not yet scanned #0": 1,
+    "Cloudflare origin, scan chose P-256 #7": 1,
+    "Cloudflare origin, scan chose P-256 #3": 1,
+    "Cloudflare origin, scan chose P-256 #1": 1,
+    "Cloudflare origin, not yet scanned #6": 1,
+    "Cloudflare origin, scan chose P-384 #4": 1,
+    "Cloudflare origin, not yet scanned #7": 1,
+    "Cloudflare origin, scan chose P-384 #1": 1,
+    "Cloudflare origin, not yet scanned #4": 1,
+    "Cloudflare origin, not yet scanned #5": 1
+   }
+  }
+ }
+}

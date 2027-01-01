@@ -1,0 +1,352 @@
+{
+ "Cloudflare origin, not yet scanned #0": {
+  "shares": [
+   "X25519"
+  ],
+  "groups": [
+   "X25519MLKEM768",
+   "X25519",
+   "P-256",
+   "P-384",
+   "P-521"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, not yet scanned #1": {
+  "shares": [
+   "X25519"
+  ],
+  "groups": [
+   "X25519",
+   "P-256",
+   "X25519MLKEM768",
+   "P-384",
+   "P-521"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, not yet scanned #2": {
+  "shares": [
+   "X25519"
+  ],
+  "groups": [
+   "X25519",
+   "P-256",
+   "P-384",
+   "X25519MLKEM768",
+   "P-521"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, not yet scanned #3": {
+  "shares": [
+   "X25519"
+  ],
+  "groups": [
+   "X25519",
+   "P-256",
+   "P-384",
+   "P-521",
+   "X25519MLKEM768"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, not yet scanned #4": {
+  "shares": [
+   "X25519"
+  ],
+  "groups": [
+   "X25519",
+   "P-256",
+   "P-521",
+   "X25519MLKEM768",
+   "P-384"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, not yet scanned #5": {
+  "shares": [
+   "X25519"
+  ],
+  "groups": [
+   "X25519",
+   "P-384",
+   "X25519MLKEM768",
+   "P-256",
+   "P-521"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, not yet scanned #6": {
+  "shares": [
+   "X25519"
+  ],
+  "groups": [
+   "X25519",
+   "P-384",
+   "P-521",
+   "X25519MLKEM768",
+   "P-256"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, not yet scanned #7": {
+  "shares": [
+   "X25519"
+  ],
+  "groups": [
+   "X25519",
+   "P-521",
+   "X25519MLKEM768",
+   "P-256",
+   "P-384"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, scan chose the hybrid #0": {
+  "shares": [
+   "X25519MLKEM768"
+  ],
+  "groups": [
+   "X25519MLKEM768",
+   "X25519",
+   "P-256",
+   "P-384",
+   "P-521"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, scan chose P-256 #0": {
+  "shares": [
+   "P-256"
+  ],
+  "groups": [
+   "X25519MLKEM768",
+   "X25519",
+   "P-256",
+   "P-384",
+   "P-521"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, scan chose P-256 #1": {
+  "shares": [
+   "P-256"
+  ],
+  "groups": [
+   "X25519",
+   "X25519MLKEM768",
+   "P-256",
+   "P-384",
+   "P-521"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, scan chose P-256 #2": {
+  "shares": [
+   "P-256"
+  ],
+  "groups": [
+   "X25519",
+   "P-256",
+   "P-384",
+   "X25519MLKEM768",
+   "P-521"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, scan chose P-256 #3": {
+  "shares": [
+   "P-256"
+  ],
+  "groups": [
+   "X25519",
+   "P-256",
+   "P-384",
+   "P-521",
+   "X25519MLKEM768"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, scan chose P-256 #4": {
+  "shares": [
+   "P-256"
+  ],
+  "groups": [
+   "X25519",
+   "P-256",
+   "P-521",
+   "X25519MLKEM768",
+   "P-384"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, scan chose P-256 #5": {
+  "shares": [
+   "P-256"
+  ],
+  "groups": [
+   "P-256",
+   "P-384",
+   "X25519MLKEM768",
+   "X25519",
+   "P-521"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, scan chose P-256 #6": {
+  "shares": [
+   "P-256"
+  ],
+  "groups": [
+   "P-256",
+   "P-384",
+   "P-521",
+   "X25519MLKEM768",
+   "X25519"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, scan chose P-256 #7": {
+  "shares": [
+   "P-256"
+  ],
+  "groups": [
+   "P-256",
+   "P-521",
+   "X25519MLKEM768",
+   "X25519",
+   "P-384"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, scan chose P-384 #0": {
+  "shares": [
+   "P-384"
+  ],
+  "groups": [
+   "X25519MLKEM768",
+   "X25519",
+   "P-256",
+   "P-384",
+   "P-521"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, scan chose P-384 #1": {
+  "shares": [
+   "P-384"
+  ],
+  "groups": [
+   "X25519",
+   "X25519MLKEM768",
+   "P-256",
+   "P-384",
+   "P-521"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, scan chose P-384 #2": {
+  "shares": [
+   "P-384"
+  ],
+  "groups": [
+   "X25519",
+   "P-256",
+   "X25519MLKEM768",
+   "P-384",
+   "P-521"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, scan chose P-384 #3": {
+  "shares": [
+   "P-384"
+  ],
+  "groups": [
+   "X25519",
+   "P-256",
+   "P-384",
+   "P-521",
+   "X25519MLKEM768"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, scan chose P-384 #4": {
+  "shares": [
+   "P-384"
+  ],
+  "groups": [
+   "X25519",
+   "P-384",
+   "P-521",
+   "X25519MLKEM768",
+   "P-256"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, scan chose P-384 #5": {
+  "shares": [
+   "P-384"
+  ],
+  "groups": [
+   "P-256",
+   "X25519MLKEM768",
+   "X25519",
+   "P-384",
+   "P-521"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, scan chose P-384 #6": {
+  "shares": [
+   "P-384"
+  ],
+  "groups": [
+   "P-256",
+   "P-384",
+   "P-521",
+   "X25519MLKEM768",
+   "X25519"
+  ],
+  "tls13": true,
+  "tls12": true
+ },
+ "Cloudflare origin, scan chose P-384 #7": {
+  "shares": [
+   "P-384"
+  ],
+  "groups": [
+   "P-384",
+   "P-521",
+   "X25519MLKEM768",
+   "X25519",
+   "P-256"
+  ],
+  "tls13": true,
+  "tls12": true
+ }
+}
